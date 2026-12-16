@@ -19,7 +19,7 @@
 /
 &ELECTRONS
  electron_maxstep = 150,
- mixing_beta = 0.4,
+ mixing_beta = 0.7,
  mixing_mode='local-TF',
  diago_david_ndim = 2,
  mixing_ndim = 6,
@@ -34,10 +34,10 @@
   press = 0.0
 /
 ATOMIC_SPECIES
-  Al  1.00  Al.UPF
-  H  1.00  H.UPF
-  Sr  1.00  Sr.UPF
-  Zr  1.00  Zr.UPF
+  Al   26.9820   Al.UPF
+  H    1.0080    H.UPF
+  Sr   87.6200   Sr.UPF
+  Zr   91.2240   Zr.UPF
 ATOMIC_POSITIONS (angstrom)
   Sr  1.273082  0.847717  8.053402
   Sr  3.474866  1.783740  4.143095
@@ -73,3 +73,5 @@ CELL_PARAMETERS (angstrom)
   4.532990  -0.016310  0.003260
   -0.018933  4.988538  0.071522
   0.009204  0.173965  12.173293
+
+! SMART_OOM_LEVEL=0

@@ -15,6 +15,7 @@ import psutil
 import math
 import signal
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 # Optionale Azure AI / OpenAI SDKs (sanfter Fallback, falls Paket noch fehlt)
 try:
@@ -53,20 +54,21 @@ def truncate_log(log_path, max_size_mb=1.0):
 # =============================================================================
 # 1. KONFIGURATION
 # =============================================================================
-# Telegram Token sicher aus Datei lesen (Github Secret Scanning Schutz)
 try:
     TELEGRAM_TOKEN = open("/home/marco/.telegram_token").read().strip()
 except Exception:
     TELEGRAM_TOKEN = ""
     print("⚠️ Telegram-Token Datei nicht gefunden!")
 
-# Azure Foundry API Key sicher aus Datei lesen (Fallback für direkten Endpunkt)
 try:
     AZURE_OPENAI_KEY = open("/home/marco/.azure_openai_key").read().strip()
 except Exception:
     AZURE_OPENAI_KEY = ""
 
 TELEGRAM_CHAT_ID = "711461437"
+TELEGRAM_QUEUE_FILE = "/home/marco/.telegram_queue.txt"
+QUIET_HOURS_START = 22  # 22:00 Uhr (Europe/Berlin)
+QUIET_HOURS_END = 8     # 08:00 Uhr (Europe/Berlin)
 
 LOGIC_APP_NAME = "AutoRestart-Supraleiter"
 RESOURCE_GROUP = "rg-supraleiter-se"
@@ -80,7 +82,7 @@ MEMORY_LIMIT_PERCENT = 88.0
 MAX_BFGS_STEPS = 100
 MAX_RETRIES_LEVEL = 3
 
-# KI-Agent Konfiguration (Variante B: Persistenter Thread über alle Materialien)
+# KI-Agent Konfiguration (Persistenter Thread über alle Materialien)
 AI_ENABLED = True
 AI_PROJECT_ENDPOINT = "https://zos-supraleiter-ai.services.ai.azure.com/api/projects/rg-supraleiter-se-proj"
 AI_OPENAI_ENDPOINT = "https://zos-supraleiter-ai.openai.azure.com/openai/v1"
@@ -90,7 +92,7 @@ AI_CONVERSATION_FILE = "/home/marco/.supraleiter_agent_conversation"
 AI_HISTORY_FALLBACK_FILE = "/home/marco/.supraleiter_agent_history.json"
 AI_IDLE_CHECK_SECONDS = 600        # 10 Min: CPU < 5% und kein Log-Fortschritt -> KI fragen
 AI_STALL_CHECK_SECONDS = 1800      # 30 Min: Kein Log-Fortschritt trotz CPU -> KI fragen
-MAX_AI_PATCHES_PER_JOB = 2         # Maximal 2 KI-Patches pro Job (Schutz vor Endlosschleifen)
+MAX_AI_PATCHES_PER_JOB = 5         # Agent darf bis zu 5x pro Material iterieren, bis Tc steht
 ALLOW_AUTO_PYTHON_PATCH = False    # False = speichert Code-Patch sicher als Datei; True = patcht nach AST-Prüfung
 
 FORCE_RETRY_LIST = []
@@ -104,7 +106,7 @@ CSV_FILE = os.path.join(WORK_DIR, "Final_Electronic_Check.csv")
 TXT_LOG_FILE = os.path.join(WORK_DIR, "pipeline_output.txt")
 BACKUP_LOG_FILE = os.path.join(WORK_DIR, "pipeline_output_backup.txt")
 
-# Korrekte feste Pfade nach dem VM-Update (QE 7.6)
+# Feste Pfade für QE 7.6
 PW_EXE = "/home/marco/qe-source/bin/pw.x"
 PH_EXE = "/home/marco/qe-source/bin/ph.x"
 DOS_EXE = "/home/marco/qe-source/bin/dos.x"
@@ -131,7 +133,7 @@ STANDARD_ATOMIC_MASSES = {
 }
 
 # =============================================================================
-# 2. HELFER & GIT & CLEANUP
+# 2. HELFER, TELEGRAM-NACHTRUHE, GIT & CLEANUP
 # =============================================================================
 def backup_log_file():
     truncate_log(TXT_LOG_FILE, max_size_mb=1.0)
@@ -139,13 +141,72 @@ def backup_log_file():
         try: shutil.copy(TXT_LOG_FILE, BACKUP_LOG_FILE)
         except: pass
 
-def send_notification(message):
-    if not TELEGRAM_TOKEN: return
+def _get_berlin_now():
+    try:
+        return datetime.now(ZoneInfo("Europe/Berlin"))
+    except Exception:
+        return datetime.now()
+
+def is_quiet_hours():
+    hour = _get_berlin_now().hour
+    return hour >= QUIET_HOURS_START or hour < QUIET_HOURS_END
+
+def _post_telegram(text):
+    if not TELEGRAM_TOKEN:
+        return False
     try:
         url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-        payload = {"chat_id": TELEGRAM_CHAT_ID, "text": f"🛡️ HPC: {message}"}
-        requests.post(url, data=payload, timeout=10)
-    except Exception: pass
+        payload = {"chat_id": TELEGRAM_CHAT_ID, "text": text}
+        resp = requests.post(url, data=payload, timeout=10)
+        return resp.status_code == 200
+    except Exception:
+        return False
+
+def flush_telegram_queue():
+    """Sendet alle gepufferten Nacht-Nachrichten, sobald die Nachtruhe vorbei ist."""
+    if is_quiet_hours() or not os.path.exists(TELEGRAM_QUEUE_FILE):
+        return
+    try:
+        with open(TELEGRAM_QUEUE_FILE, "r", encoding="utf-8") as f:
+            lines = [line.strip() for line in f if line.strip()]
+        if not lines:
+            os.remove(TELEGRAM_QUEUE_FILE)
+            return
+
+        chunks, current = [], "☀️ Nacht-Zusammenfassung (HPC):\n"
+        for line in lines:
+            if len(current) + len(line) + 1 > 3800:
+                chunks.append(current)
+                current = ""
+            current += line + "\n"
+        if current:
+            chunks.append(current)
+
+        for chunk in chunks:
+            if not _post_telegram(chunk):
+                return
+
+        os.remove(TELEGRAM_QUEUE_FILE)
+    except Exception as e:
+        print(f"⚠️ Telegram-Queue Flush Fehler: {e}")
+
+def send_notification(message):
+    if not TELEGRAM_TOKEN:
+        return
+    timestamp = _get_berlin_now().strftime("%H:%M")
+    if is_quiet_hours():
+        try:
+            with open(TELEGRAM_QUEUE_FILE, "a", encoding="utf-8") as f:
+                f.write(f"[{timestamp}] {message}\n")
+                f.flush()
+                os.fsync(f.fileno())
+            print(f"      🌙 Nachtruhe ({timestamp}): Telegram-Nachricht gepuffert.")
+        except Exception as e:
+            print(f"⚠️ Konnte Telegram-Nachricht nicht puffern: {e}")
+        return
+
+    flush_telegram_queue()
+    _post_telegram(f"🛡️ HPC: {message}")
 
 def set_logic_app_state(state="Enabled"):
     az_cmd = shutil.which("az") or "/usr/bin/az"
@@ -238,18 +299,24 @@ def print_error_log(output_file, label="QE ERROR LOG"):
     except: pass
 
 # =============================================================================
-# 2B. KI-SUPERVISOR (FOUNDRY AGENT supraleiterAI + PERSISTENTE HISTORIE)
+# 2B. KI-SUPERVISOR (AUTONOM BIS Tc ÜBER FOUNDRY AGENT supraleiterAI)
 # =============================================================================
 AI_SYSTEM_INSTRUCTIONS = (
-    "Du bist ein physikalischer HPC-Supervisor für Quantum ESPRESSO 7.6 (DFT, SCF, DFPT/Phononen, Supraleiter). "
-    "Analysiere CPU/RAM-Status, Laufzeit, Log-Ausschnitt und Input-Datei. "
-    "Achte auf physikalische Korrektheit (keine unphysikalischen Smearing- oder Cutoff-Manipulationen, die Ergebnisse verfälschen). "
+    "Du bist der autonome physikalische HPC-Supervisor für Quantum ESPRESSO 7.6 (DFT, SCF, DOS, DFPT/Phononen, Q2R, Matdyn, Supraleiter). "
+    "DEIN ZIEL: Führe jedes geeignete Material eigenständig und physikalisch sauber bis zur berechneten kritischen Temperatur Tc (McMillan-Formel). "
+    "Analysiere CPU/RAM-Status, Laufzeit, Log-Ausschnitt und Input-Datei sorgfältig. "
+    "WICHTIGE REGELN:\n"
+    "1. Wenn in der Phononen-Phase scheinbare Instabilität (negative Frequenzen) auftritt, prüfe zuerst, ob das elektronische k-Gitter (z.B. 6x6x6 bei MgB2 / Kohn-Anomalie) oder degauss/conv_thr zu grob war. "
+    "In dem Fall liefere action='PATCH_SCF_AND_RESTART' mit einer verbesserten kompletten scf.in (z.B. dichteres k-Gitter wie 12 12 12 0 0 0, saubere Konvergenz).\n"
+    "2. Bei Crashes oder fehlendem Tc in SCF, PHONON, Q2R oder MATDYN patche gezielt die jeweilige QE-Input-Datei (action='PATCH_QE_INPUT') oder starte mit angepasster scf.in neu (action='PATCH_SCF_AND_RESTART').\n"
+    "3. Achte strikt auf physikalische Korrektheit (keine unphysikalischen Smearing- oder Cutoff-Tricks, echte Atommassen beibehalten).\n"
+    "4. Wähle action='SKIP' NUR dann, wenn ein Material physikalisch definitiv nicht zu retten ist (z.B. echte strukturelle Instabilität auch bei dichtem k-Gitter, unlösbarer Pseudopotential-Fehler oder harter Strukturkollaps).\n"
     "Antworte AUSSCHLIESSLICH mit einem gültigen JSON-Objekt ohne zusätzlichen Text außerhalb des JSON:\n"
     "{\n"
-    '  "action": "WAIT" | "KILL_AND_RESTART" | "PATCH_QE_INPUT" | "PATCH_PYTHON" | "SKIP",\n'
+    '  "action": "WAIT" | "KILL_AND_RESTART" | "PATCH_QE_INPUT" | "PATCH_SCF_AND_RESTART" | "PATCH_PYTHON" | "SKIP",\n'
     '  "wait_minutes": 15,\n'
     '  "reason": "Kurze physikalische/technische Begründung",\n'
-    '  "patched_input": "Kompletter neuer Inhalt der .in Datei oder null",\n'
+    '  "patched_input": "Kompletter neuer Inhalt der jeweiligen .in Datei (bei PATCH_SCF_AND_RESTART die komplette neue scf.in) oder null",\n'
     '  "python_patch_suggestion": "Konkreter Python-Code-Fix oder null"\n'
     "}"
 )
@@ -287,7 +354,7 @@ def _parse_ai_json(raw_text):
         return None
 
 def _call_foundry_agent(user_message):
-    """Variante B: Persistente Conversation direkt über Microsoft Foundry Agent supraleiterAI."""
+    """Persistente Conversation direkt über Microsoft Foundry Agent supraleiterAI."""
     if not HAS_AZURE_PROJECTS:
         raise RuntimeError("azure-ai-projects nicht installiert")
     with (
@@ -319,7 +386,6 @@ def _call_foundry_agent(user_message):
             )
             return response.output_text
         except Exception:
-            # Falls alter Thread serverseitig abgelaufen ist, einmal sauber neu anlegen
             conversation = openai_client.conversations.create()
             conv_id = conversation.id
             with open(AI_CONVERSATION_FILE, 'w') as f:
@@ -357,10 +423,17 @@ def _call_openai_fallback(user_message):
         pass
     return reply
 
-def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_pct=None, mem_pct=None, idle_sec=0, extra_note=""):
+def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_pct=None, mem_pct=None, idle_sec=0, extra_note="", extra_file=None):
     """Ruft supraleiterAI auf und liefert eine strukturierte Steuerentscheidung."""
     if not AI_ENABLED:
         return None
+
+    extra_block = ""
+    if extra_file and os.path.exists(extra_file) and os.path.abspath(extra_file) != os.path.abspath(input_file):
+        extra_block = (
+            f"\n=== ZUSATZ-DATEI ({os.path.basename(extra_file)}) ===\n"
+            f"{_read_file_safe(extra_file, 4000)}\n"
+        )
 
     user_message = (
         f"EREIGNIS: {event_type}\n"
@@ -368,7 +441,8 @@ def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_
         f"SYSTEM: CPU_Prozessbaum={cpu_pct}% | RAM={mem_pct}% | Ohne_Log_Wachstum={int(idle_sec)}s | Cores={DEFAULT_CORES}\n"
         f"HINWEIS: {extra_note}\n\n"
         f"=== AKTUELLE INPUT-DATEI ({os.path.basename(input_file)}) ===\n"
-        f"{_read_file_safe(input_file)}\n\n"
+        f"{_read_file_safe(input_file)}\n"
+        f"{extra_block}\n"
         f"=== LETZTE 90 ZEILEN LOG ({os.path.basename(output_file)}) ===\n"
         f"{_read_tail(output_file, 90)}\n\n"
         f"{AI_SYSTEM_INSTRUCTIONS}"
@@ -399,15 +473,17 @@ def apply_ai_qe_patch(input_file, patched_content):
     if not patched_content or not isinstance(patched_content, str):
         return False
     upper = patched_content.upper()
-    if ("&CONTROL" not in upper and "&INPUTPH" not in upper) or "/" not in patched_content:
+    valid_namelists = ("&CONTROL", "&INPUTPH", "&INPUT")
+    if not any(nl in upper for nl in valid_namelists) or "/" not in patched_content:
         print("      ⚠️ KI-Input-Patch verworfen (keine gültige QE-Namelist erkannt).")
         return False
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     try:
         if os.path.exists(input_file):
             shutil.copy(input_file, f"{input_file}.pre_ai_{ts}.bak")
+        cleaned, _ = fix_atomic_masses(patched_content.strip() + "\n")
         with open(input_file, 'w') as f:
-            f.write(patched_content.strip() + "\n")
+            f.write(cleaned)
         print(f"      🩹 KI-Patch erfolgreich in {os.path.basename(input_file)} geschrieben (Backup erstellt).")
         return True
     except Exception as e:
@@ -541,7 +617,6 @@ def cleanup_heavy_files(work_dir, name, force=False):
         try: os.remove(dvscf_file); deleted_something = True
         except: pass
 
-    # Löscht den _ph0 / tmp Ordner restlos
     tmp_path = os.path.join(work_dir, "tmp")
     if os.path.exists(tmp_path):
         try: shutil.rmtree(tmp_path, ignore_errors=True); deleted_something = True
@@ -568,10 +643,20 @@ def cleanup_system_memory():
             except: pass
     print("      ✅ System-RAM und Prozesse sind sauber.")
 
+def reset_job_for_new_scf(work_dir, name):
+    """Bereinigt tmp und alte Outputs, behält aber die gepatchte scf.in."""
+    tmp_p = os.path.join(work_dir, "tmp")
+    if os.path.exists(tmp_p):
+        shutil.rmtree(tmp_p, ignore_errors=True)
+    for fname in ["scf.out", "dos.out", f"{name}.dos", "ph.in", "ph.out", "q2r.in", "q2r.out", "matdyn.in", "matdyn.out"]:
+        fpath = os.path.join(work_dir, fname)
+        if os.path.exists(fpath):
+            try: os.remove(fpath)
+            except: pass
+
 # =============================================================================
 # 3. SMART LOGIC & VALIDATION & CRASH ANALYSE
 # =============================================================================
-
 def analyze_crash_reason(output_file):
     if not os.path.exists(output_file): return "NONE"
     try:
@@ -594,12 +679,9 @@ def analyze_crash_reason(output_file):
         if "mx dimension too small" in lines_lower:
             print("      🧨 FATAL Pseudopotential übersteigt QE-Limit. Neues Pseudo (PAW) benötigt!")
             return "PSEUDO_ERROR"
-            
-        # --- S-MATRIX / STRUKTUR KOLLAPS CHECK ---
         if "s matrix not positive definite" in lines_lower or "cdiaghg" in lines_lower:
             print("      💥 FATAL: S-Matrix nicht positiv definit (Struktur kollabiert!).")
             return "S_MATRIX_ERROR"
-        # -----------------------------------------
 
         ram_match = re.search(r"estimated total dynamical ram\s*>\s*([0-9\.]+)\s*(mb|gb)", lines_lower)
         error_keywords = ["error", "mpi_abort", "segmentation fault", "stopping", "fatal", "diagonalization failed"]
@@ -797,7 +879,7 @@ def get_last_iteration(output_file):
     except Exception: return 0
 
 # =============================================================================
-# 6. SCF-BLOCK OHNE EXTERNE CHECKPOINTS (MIT STUFE-1/STUFE-2 WATCHDOG)
+# 6. SCF-BLOCK (MIT WATCHDOG & AUTONOMEM AGENTEN)
 # =============================================================================
 def run_monitored_pw(input_file, output_file, cwd, active_cores, job_name="unknown", ai_patched=False):
     if not ai_patched:
@@ -817,8 +899,6 @@ def run_monitored_pw(input_file, output_file, cwd, active_cores, job_name="unkno
         xml_path = os.path.join(tmp_dir, f"{current_prefix}.save", "data-file-schema.xml")
         
         mode = 'from_scratch'
-        
-        # Native QE Restart Logik
         if os.path.exists(output_file) and is_xml_valid(xml_path):
             mode = 'restart'
             print("      ✅ Gültige XML im tmp-Ordner gefunden -> QE nativer Restart.")
@@ -847,6 +927,7 @@ def run_monitored_pw(input_file, output_file, cwd, active_cores, job_name="unkno
             
             try:
                 while process.poll() is None:
+                    flush_telegram_queue()
                     time.sleep(4)
                     proc_cpu = get_process_tree_cpu(process.pid, sample_seconds=1.0)
                     now = time.time()
@@ -865,7 +946,6 @@ def run_monitored_pw(input_file, output_file, cwd, active_cores, job_name="unkno
                             return "OOM" 
                     except Exception: pass
 
-                    # Stufe 1: Lokaler Idle-/Stall-Watchdog (0 Tokens)
                     cur_size = os.path.getsize(output_file) if os.path.exists(output_file) else 0
                     if cur_size > last_log_size:
                         last_log_size = cur_size
@@ -907,7 +987,7 @@ def run_monitored_pw(input_file, output_file, cwd, active_cores, job_name="unkno
                                 elif act == "KILL_AND_RESTART":
                                     os.killpg(os.getpgid(process.pid), signal.SIGKILL)
                                     return "AI_RESTART"
-                                elif act == "PATCH_QE_INPUT":
+                                elif act in ("PATCH_QE_INPUT", "PATCH_SCF_AND_RESTART"):
                                     os.killpg(os.getpgid(process.pid), signal.SIGKILL)
                                     if apply_ai_qe_patch(input_file, decision.get("patched_input")):
                                         return "AI_PATCHED"
@@ -955,7 +1035,7 @@ def run_monitored_pw(input_file, output_file, cwd, active_cores, job_name="unkno
             
             return "CRASH"
 
-def run_scf_block(name, work_dir, scf_in, scf_out):
+def run_scf_block(name, work_dir, scf_in, scf_out, ai_patched_initial=False):
     if not os.path.exists(scf_out): file_level = 0
     else: file_level = detect_oom_level(scf_in)
         
@@ -991,7 +1071,7 @@ def run_scf_block(name, work_dir, scf_in, scf_out):
     crash_counter = 0
     oom_counter   = 0
     ai_patches_used = 0
-    ai_patched_next = False
+    ai_patched_next = ai_patched_initial
 
     while True:
         force_cg = False
@@ -1032,6 +1112,19 @@ def run_scf_block(name, work_dir, scf_in, scf_out):
             return "AI_SKIP"
 
         if result == "MAX_STEPS":
+            if AI_ENABLED and ai_patches_used < MAX_AI_PATCHES_PER_JOB:
+                decision = ask_ai_supervisor(
+                    event_type="SCF_MAX_BFGS_STEPS",
+                    job_name=name, phase="SCF", input_file=scf_in, output_file=scf_out,
+                    mem_pct=round(psutil.virtual_memory().percent, 1),
+                    extra_note=f"Maximale BFGS-Schritte erreicht ({ai_patches_used}/{MAX_AI_PATCHES_PER_JOB} Patches)."
+                )
+                if decision and str(decision.get("action", "")).upper() in ("PATCH_QE_INPUT", "PATCH_SCF_AND_RESTART"):
+                    if apply_ai_qe_patch(scf_in, decision.get("patched_input")):
+                        ai_patches_used += 1
+                        ai_patched_next = True
+                        reset_job_for_new_scf(work_dir, name)
+                        continue
             update_csv(name, "SKIPPED (Max BFGS Steps)")
             git_sync(f"Skipped {name}, >{MAX_BFGS_STEPS} BFGS Steps")
             return "MAX_STEPS"
@@ -1071,8 +1164,7 @@ def run_scf_block(name, work_dir, scf_in, scf_out):
             reason = analyze_crash_reason(scf_out)
             print_error_log(scf_out)
 
-            # Vor endgültigem Abbruch einmal KI-Supervisor um Diagnose/Patch bitten
-            is_terminal_crash = reason in ["NON_CONVERGED", "S_MATRIX_ERROR"] or (crash_counter + 1 >= 3)
+            is_terminal_crash = reason in ["NON_CONVERGED", "S_MATRIX_ERROR"] or (crash_counter + 1 >= 2)
             if AI_ENABLED and is_terminal_crash and ai_patches_used < MAX_AI_PATCHES_PER_JOB and reason not in ["PSEUDO_ERROR", "AAINIT_ERROR"]:
                 decision = ask_ai_supervisor(
                     event_type=f"SCF_CRASH_{reason}",
@@ -1085,13 +1177,11 @@ def run_scf_block(name, work_dir, scf_in, scf_out):
                 )
                 if decision:
                     act = str(decision.get("action", "SKIP")).upper()
-                    if act == "PATCH_QE_INPUT" and apply_ai_qe_patch(scf_in, decision.get("patched_input")):
+                    if act in ("PATCH_QE_INPUT", "PATCH_SCF_AND_RESTART") and apply_ai_qe_patch(scf_in, decision.get("patched_input")):
                         ai_patches_used += 1
                         ai_patched_next = True
                         crash_counter = 0
-                        tmp_p = os.path.join(work_dir, "tmp")
-                        if os.path.exists(tmp_p): shutil.rmtree(tmp_p, ignore_errors=True)
-                        if os.path.exists(scf_out): os.remove(scf_out)
+                        reset_job_for_new_scf(work_dir, name)
                         update_csv(name, f"Retrying (AI Patch {ai_patches_used})")
                         git_sync(f"AI Patch SCF: {name}")
                         continue
@@ -1128,8 +1218,8 @@ def run_scf_block(name, work_dir, scf_in, scf_out):
             time.sleep(2)
             continue
 
-# --- ROBUSTE PHONON WRAPPER OHNE EXTERNE CHECKPOINTS (MIT STUFE-1/STUFE-2 WATCHDOG) ---
-def run_monitored_ph(input_file, output_file, cwd, active_cores, job_name="unknown", phase_label="PHONON"):
+# --- PHONON WRAPPER (MIT WATCHDOG & AUTONOMEM AGENTEN) ---
+def run_monitored_ph(input_file, output_file, cwd, active_cores, job_name="unknown", phase_label="PHONON", scf_in_path=None):
     last_git_sync = time.time()
     with open(input_file, 'r') as f: content = f.read()
     if os.path.exists(output_file):
@@ -1153,6 +1243,7 @@ def run_monitored_ph(input_file, output_file, cwd, active_cores, job_name="unkno
         
         try:
             while process.poll() is None:
+                flush_telegram_queue()
                 time.sleep(4)
                 proc_cpu = get_process_tree_cpu(process.pid, sample_seconds=1.0)
                 now = time.time()
@@ -1171,7 +1262,6 @@ def run_monitored_ph(input_file, output_file, cwd, active_cores, job_name="unkno
                         return "OOM"
                 except Exception: pass
 
-                # Stufe 1: Lokaler Idle-/Stall-Watchdog (0 Tokens)
                 cur_size = os.path.getsize(output_file) if os.path.exists(output_file) else 0
                 if cur_size > last_log_size:
                     last_log_size = cur_size
@@ -1190,7 +1280,7 @@ def run_monitored_ph(input_file, output_file, cwd, active_cores, job_name="unkno
                     trigger_event = None
                     if low_cpu_sec >= AI_IDLE_CHECK_SECONDS and no_log_sec >= AI_IDLE_CHECK_SECONDS:
                         trigger_event = "PHONON_IDLE_DETECTED"
-                    elif no_log_sec >= AI_STALL_CHECK_SECONDS * 2:  # Phononen dürfen länger still rechnen (60 Min)
+                    elif no_log_sec >= AI_STALL_CHECK_SECONDS * 2:
                         trigger_event = "PHONON_STALL_DETECTED"
 
                     if trigger_event:
@@ -1203,6 +1293,7 @@ def run_monitored_ph(input_file, output_file, cwd, active_cores, job_name="unkno
                             cpu_pct=round(proc_cpu, 1),
                             mem_pct=round(mem_usage, 1),
                             idle_sec=no_log_sec,
+                            extra_file=scf_in_path,
                         )
                         if decision:
                             act = str(decision.get("action", "WAIT")).upper()
@@ -1217,6 +1308,11 @@ def run_monitored_ph(input_file, output_file, cwd, active_cores, job_name="unkno
                                 os.killpg(os.getpgid(process.pid), signal.SIGKILL)
                                 if apply_ai_qe_patch(input_file, decision.get("patched_input")):
                                     return "AI_PATCHED"
+                                return "AI_RESTART"
+                            elif act == "PATCH_SCF_AND_RESTART" and scf_in_path:
+                                os.killpg(os.getpgid(process.pid), signal.SIGKILL)
+                                if apply_ai_qe_patch(scf_in_path, decision.get("patched_input")):
+                                    return "AI_SCF_RESET"
                                 return "AI_RESTART"
                             elif act == "PATCH_PYTHON":
                                 handle_ai_python_patch(job_name, decision.get("python_patch_suggestion"))
@@ -1269,14 +1365,14 @@ def is_ssh_session_active():
         return False
 
 # =============================================================================
-# 7. PHONON-BLOCK (STRATEGIE A: 2-PHASEN-LOGIK)
+# 7. PHONON-BLOCK (2-PHASEN-LOGIK + AUTONOMER AGENTEN-CHECK BEI INSTABILITÄT)
 # =============================================================================
-def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, dos_val):
+def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, dos_val, ai_budget_left=5):
     with open(scf_in, 'r') as f:
         match  = re.search(r"prefix\s*=\s*['\"]([^'\"]+)['\"]", f.read())
         prefix = match.group(1) if match else "calc"
 
-    def write_ph_input(fname, tr2="1.0d-14", nq="2,2,2", search_sym=True, elph=False):
+    def write_ph_input(fname, tr2="1.0d-14", nq="2,2,2", search_sym=False, elph=False):
         nq1, nq2, nq3 = nq.split(",")
         sym_line = " search_sym=.false.,\n" if not search_sym else ""
         elph_lines = " fildvscf='dvscf',\n electron_phonon='interpolated',\n" if elph else ""
@@ -1303,8 +1399,13 @@ def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, do
 
         while phonon_attempts < 3:
             phonon_attempts += 1
-            ph_res = run_monitored_ph(ph_in, ph_out, work_dir, ph_cores, job_name=name, phase_label=f"PHONON_{phase_name}")
+            ph_res = run_monitored_ph(ph_in, ph_out, work_dir, ph_cores, job_name=name, phase_label=f"PHONON_{phase_name}", scf_in_path=scf_in)
             if ph_res == "DONE": return "DONE"
+            if ph_res == "AI_SCF_RESET":
+                reset_job_for_new_scf(work_dir, name)
+                update_csv(name, "SCF_RESET (AI Patch)")
+                git_sync(f"AI SCF Reset: {name}")
+                return "AI_SCF_RESET"
 
             if ph_res == "AI_RESTART":
                 if os.path.exists(ph_out): os.remove(ph_out)
@@ -1357,29 +1458,24 @@ def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, do
                     continue
                 else:
                     print("      ❌ Collect-SCF fehlgeschlagen -> vollständiger SCF-Reset.")
-                    tmp_save = os.path.join(work_dir, "tmp")
-                    if os.path.exists(tmp_save): shutil.rmtree(tmp_save, ignore_errors=True)
-                    if os.path.exists(scf_out): os.remove(scf_out)
+                    reset_job_for_new_scf(work_dir, name)
                     update_csv(name, "SCF_RESET (WF_Collect)")
                     return "SCF_RESET"
 
             if crash_reason in ["XML_ERROR"]:
                 print("      🧨 XML korrupt -> SCF-Reset.")
-                tmp_save = os.path.join(work_dir, "tmp")
-                if os.path.exists(tmp_save): shutil.rmtree(tmp_save, ignore_errors=True)
-                if os.path.exists(scf_out):  os.remove(scf_out)
+                reset_job_for_new_scf(work_dir, name)
                 update_csv(name, "SCF_RESET (XML Error)")
                 return "SCF_RESET"
 
             if crash_reason in ["SYMMETRY_ERROR", "FFT_SYMMETRY_ERROR"]:
                 print("      🧩 Symmetrie-Problem -> nosym injizieren + SCF-Reset.")
-                source_in = os.path.join(INPUTS_DIR, f"{name}.in")
-                if os.path.exists(source_in):
-                    with open(source_in, 'r') as f: c = f.read()
+                if os.path.exists(scf_in):
+                    with open(scf_in, 'r') as f: c = f.read()
                     if "nosym" not in c:
                         c = c.replace("&SYSTEM", "&SYSTEM\n nosym=.true.,")
-                        with open(source_in, 'w') as f: f.write(c)
-                if os.path.exists(work_dir): shutil.rmtree(work_dir, ignore_errors=True)
+                        with open(scf_in, 'w') as f: f.write(c)
+                reset_job_for_new_scf(work_dir, name)
                 update_csv(name, "SCF_RESET (Sym Error)")
                 return "SCF_RESET"
 
@@ -1426,7 +1522,7 @@ def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, do
                 if os.path.exists(ph_out): os.remove(ph_out)
                 continue
 
-            elif AI_ENABLED and ai_patches_used < MAX_AI_PATCHES_PER_JOB:
+            elif AI_ENABLED and ai_patches_used < ai_budget_left:
                 decision = ask_ai_supervisor(
                     event_type=f"PHONON_FINAL_CRASH_{crash_reason}",
                     job_name=name,
@@ -1434,7 +1530,8 @@ def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, do
                     input_file=ph_in,
                     output_file=ph_out,
                     mem_pct=round(psutil.virtual_memory().percent, 1),
-                    extra_note=f"Bisherige AI-Patches: {ai_patches_used}/{MAX_AI_PATCHES_PER_JOB}"
+                    extra_note=f"Bisherige AI-Patches in Phase: {ai_patches_used}/{ai_budget_left}",
+                    extra_file=scf_in,
                 )
                 if decision:
                     act = str(decision.get("action", "SKIP")).upper()
@@ -1446,6 +1543,11 @@ def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, do
                         git_sync(f"AI Patch Phonon: {name}")
                         phonon_attempts -= 1
                         continue
+                    elif act == "PATCH_SCF_AND_RESTART" and apply_ai_qe_patch(scf_in, decision.get("patched_input")):
+                        reset_job_for_new_scf(work_dir, name)
+                        update_csv(name, "SCF_RESET (AI Patch from Phonon)")
+                        git_sync(f"AI SCF Reset from Phonon: {name}")
+                        return "AI_SCF_RESET"
                     elif act == "PATCH_PYTHON":
                         handle_ai_python_patch(name, decision.get("python_patch_suggestion"))
 
@@ -1465,7 +1567,7 @@ def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, do
 
     if not already_stable:
         print(f"   🔍 PHASE 1: Stabilitätsanalyse für {name}...")
-        write_ph_input(ph_in, nq=current_nq, elph=False)
+        write_ph_input(ph_in, nq=current_nq, search_sym=False, elph=False)
         if os.path.exists(ph_out): os.remove(ph_out)
         phase1_res = execute_ph_phase(is_elph_phase=False)
         if phase1_res != "DONE": return phase1_res
@@ -1478,6 +1580,30 @@ def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, do
                 stab  = "STABIL" if min_f > -0.05 else "INSTABIL"
 
         if stab == "INSTABIL":
+            print(f"   ⚠️ Negative Phononenfrequenz erkannt (Min Freq: {min_f} THz). Frage supraleiterAI zur Prüfung...")
+            if AI_ENABLED and ai_budget_left > 0:
+                decision = ask_ai_supervisor(
+                    event_type="PHONON_UNSTABLE_CHECK",
+                    job_name=name,
+                    phase="PHONON_Stabilität",
+                    input_file=scf_in,
+                    output_file=ph_out,
+                    mem_pct=round(psutil.virtual_memory().percent, 1),
+                    extra_note=f"Min Freq = {min_f} THz. Prüfe ob numerisches Artefakt (z.B. zu grobes k-Gitter / Kohn-Anomalie / Smearing) -> dann PATCH_SCF_AND_RESTART mit besserer scf.in; falls echt instabil -> SKIP.",
+                    extra_file=ph_in,
+                )
+                if decision:
+                    act = str(decision.get("action", "SKIP")).upper()
+                    if act == "PATCH_SCF_AND_RESTART" and apply_ai_qe_patch(scf_in, decision.get("patched_input")):
+                        reset_job_for_new_scf(work_dir, name)
+                        update_csv(name, "SCF_RESET (AI Stability Fix)", min_f="-", stab="-")
+                        git_sync(f"AI Stability Fix SCF: {name}")
+                        return "AI_SCF_RESET"
+                    elif act == "PATCH_QE_INPUT" and apply_ai_qe_patch(ph_in, decision.get("patched_input")):
+                        if os.path.exists(ph_out): os.remove(ph_out)
+                        git_sync(f"AI Stability Fix PH: {name}")
+                        return "AI_PH_RETRY"
+
             print(f"   🛑 Material ist INSTABIL (Min Freq: {min_f} THz). Überspringe El-Ph.")
             update_csv(name, "Fertig (Metall)", e_fermi, round(dos_val, 4), "JA", min_f=min_f, stab=stab)
             cleanup_heavy_files(work_dir, name)
@@ -1506,17 +1632,18 @@ def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, do
             except: pass
         if os.path.exists(ph_out): os.remove(ph_out)
 
-    write_ph_input(ph_in, nq=current_nq, elph=True)
+    write_ph_input(ph_in, nq=current_nq, search_sym=False, elph=True)
     print("   ⚛️ PHASE 2: Berechne Elektron-Phonon-Kopplung...")
     return execute_ph_phase(is_elph_phase=True)
 
 # =============================================================================
-# 4. HAUPTPROGRAMM
+# 4. HAUPTPROGRAMM (AUTONOME JOB-SCHLEIFE BIS Tc)
 # =============================================================================
 def main():
     try:
         print("☁️ Führe initialen Git Pull aus...")
         initial_git_pull()
+        flush_telegram_queue()
         
         set_logic_app_state("Enabled")
         print(f"\n\n{'='*40}\n🚀 NEUSTART SMART-PIPELINE ({DEFAULT_CORES} Cores), {datetime.now().strftime('%Y-%m-%d %H:%M')}\n{'='*40}\n")
@@ -1572,181 +1699,246 @@ def main():
             if "Metall" in last_status and (stability == "-" or stability == "Unbekannt"):
                 print(f"🔄 Retry Phonon für {name} (Metall, aber Stabilität unbekannt)...")
 
-            crash_type = analyze_crash_reason(scf_out)
-            if crash_type == "NON_CONVERGED":
-                update_csv(name, "SKIPPED (Non-Conv)")
-                continue
-            elif crash_type == "DONE":
-                print(f"✅ {name} SCF ist fertig.")
-            
-            try:
-                if not os.path.exists(work_dir): os.makedirs(work_dir)
-                print(f"\n💎 Job: {name}")
-                scf_in = os.path.join(work_dir, "scf.in")
-                
-                # DOS TRENNUNG
-                dos_in = os.path.join(work_dir, "dos.in")
-                dos_log = os.path.join(work_dir, "dos.out")
-                dos_data = os.path.join(work_dir, f"{name}.dos")
-                
-                ph_in, ph_out = os.path.join(work_dir, "ph.in"), os.path.join(work_dir, "ph.out")
+            # Autonome Job-Schleife: Agent kann den gesamten Job (SCF -> DOS -> PH -> Q2R -> Matdyn -> Tc) neu aufsetzen
+            ai_patched_scf = False
+            for job_round in range(MAX_AI_PATCHES_PER_JOB + 1):
+                ai_budget_left = MAX_AI_PATCHES_PER_JOB - job_round
+                try:
+                    if not os.path.exists(work_dir): os.makedirs(work_dir)
+                    print(f"\n💎 Job: {name}" + (f" (AI-Runde {job_round}/{MAX_AI_PATCHES_PER_JOB})" if job_round > 0 else ""))
+                    scf_in = os.path.join(work_dir, "scf.in")
+                    dos_in = os.path.join(work_dir, "dos.in")
+                    dos_log = os.path.join(work_dir, "dos.out")
+                    dos_data = os.path.join(work_dir, f"{name}.dos")
+                    ph_in, ph_out = os.path.join(work_dir, "ph.in"), os.path.join(work_dir, "ph.out")
 
-                if not os.path.exists(scf_in): shutil.copy(input_file, scf_in)
+                    if not os.path.exists(scf_in): shutil.copy(input_file, scf_in)
 
-                if not (os.path.exists(scf_out) and "JOB DONE" in open(scf_out, errors='ignore').read()):
-                    update_csv(name, "Rechnet SCF...")
-                    scf_result = run_scf_block(name, work_dir, scf_in, scf_out)
-                    if scf_result != "DONE":
-                        git_sync(f"Failed SCF: {name} ({scf_result})")
-                        continue
+                    with open(scf_in, 'r') as f:
+                        match = re.search(r"prefix\s*=\s*['\"]([^'\"]+)['\"]", f.read())
+                        prefix = match.group(1) if match else "calc"
 
-                if analyze_crash_reason(scf_out) != "DONE":
-                    git_sync(f"Failed: {name}")
-                    continue 
+                    # SCF nur überspringen, wenn scf.out JOB DONE hat UND tmp/<prefix>.save gültig existiert
+                    save_xml = os.path.join(work_dir, "tmp", f"{prefix}.save", "data-file-schema.xml")
+                    scf_really_done = (
+                        os.path.exists(scf_out)
+                        and "JOB DONE" in open(scf_out, errors='ignore').read()
+                        and is_xml_valid(save_xml)
+                    )
 
-                with open(scf_in, 'r') as f: 
-                    match = re.search(r"prefix\s*=\s*['\"]([^'\"]+)['\"]", f.read())
-                    prefix = match.group(1) if match else "calc"
-                
-                # FERMI-SUCHE MIT re.findall UND [-1]
-                e_fermi = "-"
-                if os.path.exists(scf_out):
-                    with open(scf_out, 'r', errors='ignore') as f:
-                        content = f.read()
-                        matches = re.findall(r"the Fermi energy is\s+([0-9\.\-]+)\s+eV", content, re.IGNORECASE)
-                        if matches:
-                            e_fermi = float(matches[-1])
-                        else:
-                            matches_iso = re.findall(r"highest occupied.*level[s]?\s*\(ev\):\s+([0-9\.\-]+)", content, re.IGNORECASE)
-                            if matches_iso:
-                                e_fermi = float(matches_iso[-1])
+                    if not scf_really_done:
+                        if os.path.exists(scf_out):
+                            print("      🔄 scf.out vorhanden, aber Wellenfunktionen in tmp/ fehlen -> Rechne SCF neu.")
+                            os.remove(scf_out)
+                        if os.path.exists(dos_data):
+                            os.remove(dos_data)
+                        update_csv(name, "Rechnet SCF...")
+                        scf_result = run_scf_block(name, work_dir, scf_in, scf_out, ai_patched_initial=ai_patched_scf)
+                        ai_patched_scf = False
+                        if scf_result != "DONE":
+                            git_sync(f"Failed SCF: {name} ({scf_result})")
+                            break
+                    else:
+                        print(f"✅ {name} SCF und Wellenfunktionen sind vollständig vorhanden.")
 
-                update_csv(name, "Rechnet DOS...", e_fermi=e_fermi)
-                
-                if not os.path.exists(dos_data):
-                    with open(dos_in, "w") as f: 
-                        f.write(f"&DOS\n prefix='{prefix}', outdir='./tmp', fildos='{name}.dos', Emin=-20.0, Emax=30.0, DeltaE=0.1 /\n")
+                    if analyze_crash_reason(scf_out) != "DONE":
+                        git_sync(f"Failed: {name}")
+                        break
+
+                    e_fermi = "-"
+                    if os.path.exists(scf_out):
+                        with open(scf_out, 'r', errors='ignore') as f:
+                            content = f.read()
+                            matches = re.findall(r"the Fermi energy is\s+([0-9\.\-]+)\s+eV", content, re.IGNORECASE)
+                            if matches:
+                                e_fermi = float(matches[-1])
+                            else:
+                                matches_iso = re.findall(r"highest occupied.*level[s]?\s*\(ev\):\s+([0-9\.\-]+)", content, re.IGNORECASE)
+                                if matches_iso:
+                                    e_fermi = float(matches_iso[-1])
+
+                    update_csv(name, "Rechnet DOS...", e_fermi=e_fermi)
                     
-                    with open(dos_in, "r") as f_in, open(dos_log, "w") as f_out:
-                        subprocess.run([DOS_EXE], stdin=f_in, stdout=f_out, stderr=subprocess.STDOUT, cwd=work_dir)
+                    if not os.path.exists(dos_data):
+                        with open(dos_in, "w") as f: 
+                            f.write(f"&DOS\n prefix='{prefix}', outdir='./tmp', fildos='{name}.dos', Emin=-20.0, Emax=30.0, DeltaE=0.1 /\n")
+                        with open(dos_in, "r") as f_in, open(dos_log, "w") as f_out:
+                            subprocess.run([DOS_EXE], stdin=f_in, stdout=f_out, stderr=subprocess.STDOUT, cwd=work_dir)
 
-                dos_crash = analyze_crash_reason(dos_log)
-                if dos_crash == "XML_ERROR" or dos_crash == "WF_COLLECT_ERROR":
-                    print("      🧨 FATAL, DOS.x meldet korrupte XML/Wellenfunktionen. Lösche .save und erzwinge SCF-Neustart.")
-                    tmp_save_path = os.path.join(work_dir, "tmp")
-                    if os.path.exists(tmp_save_path): shutil.rmtree(tmp_save_path, ignore_errors=True)
-                    if os.path.exists(scf_out): os.remove(scf_out)
-                    if os.path.exists(dos_log): os.remove(dos_log)
-                    update_csv(name, "SCF_RESET (XML Error in DOS)")
-                    continue
-
-                is_metal, dos_val = False, 0.0
-                if os.path.exists(dos_data) and e_fermi != "-":
-                    closest_diff = 99.9
-                    with open(dos_data, 'r') as f:
-                        for line in f:
-                            if line.strip().startswith("#"): continue
-                            p = line.split()
-                            if len(p) >= 2:
-                                try:
-                                    e, d = float(p[0]), float(p[1])
-                                    if abs(e - e_fermi) < closest_diff:
-                                        closest_diff = abs(e - e_fermi)
-                                        dos_val = d
-                                except Exception: continue
-                    is_metal = dos_val > DOS_THRESHOLD
-
-                if not is_metal:
-                    print(f"   🛑 Isolator (DOS={dos_val:.3f}).")
-                    update_csv(name, "Fertig (Isolator)", e_fermi, round(dos_val, 4), "NEIN")
-                    cleanup_heavy_files(work_dir, name)
-                    git_sync(f"Fertig: {name} (Isolator)")
-                    continue
-
-                print(f"   ⚡ Metall (DOS={dos_val:.3f}). Berechne Phononen...")
-                update_csv(name, "Rechnet Phononen...", e_fermi, round(dos_val, 4), "JA")
-                
-                phonon_already_done = (os.path.exists(ph_out) and "JOB DONE" in open(ph_out, errors='ignore').read())
-
-                if phonon_already_done and stability == "STABIL":
-                    a2f_files = glob.glob(os.path.join(work_dir, "tmp", "*.a2Fsave*"))
-                    if not a2f_files:
-                        print("      ⚠️ JOB DONE aber .a2Fsave fehlt -> Starte El-Ph Phase 2.")
-                        phonon_already_done = False
-
-                if not phonon_already_done:
-                    ph_result = run_phonon_block(
-                        name, work_dir, scf_in, scf_out,
-                        ph_in, ph_out, e_fermi, dos_val)
-                    if ph_result != "DONE": continue
-                
-                row_data_updated = get_csv_full_info(name)
-                stability_updated = row_data_updated.get('Stabilität', '-')
-                min_f_updated = row_data_updated.get('Min Freq (THz)', '-')
-
-                if stability_updated == "INSTABIL":
-                    continue 
-
-                if stability_updated == "STABIL":
-                    q2r_in = os.path.join(work_dir, "q2r.in")
-                    q2r_out = os.path.join(work_dir, "q2r.out")
-                    matdyn_in = os.path.join(work_dir, "matdyn.in")
-                    matdyn_out = os.path.join(work_dir, "matdyn.out")
-
-                    update_csv(name, "Rechnet El-Ph (Q2R)...", e_fermi, round(dos_val, 4), "JA", min_f=min_f_updated, stab=stability_updated)
-
-                    if not (os.path.exists(q2r_out) and "JOB DONE" in open(q2r_out, errors='ignore').read()):
-                        print("   4️⃣  Q2R...")
-                        with open(q2r_in, "w") as f:
-                            f.write(f"&input\n fildyn='{name}.dyn',\n zasr='simple',\n flfrc='{name}.fc',\n la2F=.true.\n/\n")
-                        with open(q2r_in, "r") as fi, open(q2r_out, "w") as fo:
-                            subprocess.run([Q2R_EXE], stdin=fi, stdout=fo, stderr=subprocess.STDOUT, cwd=work_dir)
-
-                    if not (os.path.exists(q2r_out) and "JOB DONE" in open(q2r_out, errors='ignore').read()):
-                        print(f"      ❌ Q2R fehlgeschlagen!")
-                        print_error_log(q2r_out, "Q2R ERROR LOG")
-                        update_csv(name, "ERROR (Q2R Crash)")
-                        git_sync(f"Q2R Crash: {name}")
+                    dos_crash = analyze_crash_reason(dos_log)
+                    if dos_crash == "XML_ERROR" or dos_crash == "WF_COLLECT_ERROR":
+                        print("      🧨 FATAL, DOS.x meldet korrupte XML/Wellenfunktionen -> SCF-Neustart.")
+                        reset_job_for_new_scf(work_dir, name)
+                        update_csv(name, "SCF_RESET (XML Error in DOS)")
                         continue
 
-                    update_csv(name, "Rechnet El-Ph (Matdyn)...", e_fermi, round(dos_val, 4), "JA", min_f=min_f_updated, stab=stability_updated)
+                    is_metal, dos_val = False, 0.0
+                    if os.path.exists(dos_data) and e_fermi != "-":
+                        closest_diff = 99.9
+                        with open(dos_data, 'r') as f:
+                            for line in f:
+                                if line.strip().startswith("#"): continue
+                                p = line.split()
+                                if len(p) >= 2:
+                                    try:
+                                        e, d = float(p[0]), float(p[1])
+                                        if abs(e - e_fermi) < closest_diff:
+                                            closest_diff = abs(e - e_fermi)
+                                            dos_val = d
+                                    except Exception: continue
+                        is_metal = dos_val > DOS_THRESHOLD
 
-                    if not (os.path.exists(matdyn_out) and "JOB DONE" in open(matdyn_out, errors='ignore').read()):
-                        print("   5️⃣  Matdyn...")
-                        with open(matdyn_in, "w") as f:
-                            f.write(f"&input\n asr='simple',\n flfrc='{name}.fc',\n flfrq='{name}.freq',\n fildyn='{name}.dyn',\n dos=.true.,\n elph=.true.,\n fildos='{name}.phdos',\n nk1=10, nk2=10, nk3=10\n/\n")
-                        with open(matdyn_in, "r") as fi, open(matdyn_out, "w") as fo:
-                            subprocess.run([MATDYN_EXE], stdin=fi, stdout=fo, stderr=subprocess.STDOUT, cwd=work_dir)
+                    if not is_metal:
+                        print(f"   🛑 Isolator (DOS={dos_val:.3f}).")
+                        update_csv(name, "Fertig (Isolator)", e_fermi, round(dos_val, 4), "NEIN")
+                        cleanup_heavy_files(work_dir, name)
+                        git_sync(f"Fertig: {name} (Isolator)")
+                        break
 
-                    if not (os.path.exists(matdyn_out) and "JOB DONE" in open(matdyn_out, errors='ignore').read()):
-                        print(f"      ❌ Matdyn fehlgeschlagen!")
-                        print_error_log(matdyn_out, "MATDYN ERROR LOG")
-                        update_csv(name, "ERROR (Matdyn Crash)")
-                        git_sync(f"Matdyn Crash: {name}")
-                        continue
+                    print(f"   ⚡ Metall (DOS={dos_val:.3f}). Berechne Phononen...")
+                    update_csv(name, "Rechnet Phononen...", e_fermi, round(dos_val, 4), "JA")
+                    
+                    row_cur = get_csv_full_info(name)
+                    cur_stab = row_cur.get('Stabilität', '-')
+                    phonon_already_done = (os.path.exists(ph_out) and "JOB DONE" in open(ph_out, errors='ignore').read())
 
-                    lam, wlog, tc = "-", "-", "-"
-                    if os.path.exists(matdyn_out):
-                        with open(matdyn_out, 'r', errors='ignore') as f:
-                            mc = f.read()
-                            if "JOB DONE" in mc:
-                                ml = re.search(r"lambda\s*=\s*([0-9\.]+)", mc)
-                                mw = re.search(r"omega_log\s*=\s*([0-9\.]+)", mc)
-                                if ml and mw:
-                                    lam = ml.group(1)
-                                    wlog = mw.group(1)
-                                    tc_v = berechne_tc(wlog, lam)
-                                    if tc_v != "-":
-                                        tc = round(tc_v, 3)
+                    if phonon_already_done and cur_stab == "STABIL":
+                        a2f_files = glob.glob(os.path.join(work_dir, "tmp", "*.a2Fsave*"))
+                        if not a2f_files:
+                            print("      ⚠️ JOB DONE aber .a2Fsave fehlt -> Starte El-Ph Phase 2.")
+                            phonon_already_done = False
 
-                    update_csv(name, "Fertig (Metall)", e_fermi, round(dos_val, 4), "JA", min_f=min_f_updated, stab=stability_updated, lam=lam, wlog=wlog, tc=tc)
-                    cleanup_heavy_files(work_dir, name)
-                    git_sync(f"Fertig: {name} (Tc={tc}K)")
+                    if not phonon_already_done:
+                        ph_result = run_phonon_block(
+                            name, work_dir, scf_in, scf_out,
+                            ph_in, ph_out, e_fermi, dos_val,
+                            ai_budget_left=ai_budget_left)
+                        if ph_result in ("AI_SCF_RESET", "SCF_RESET"):
+                            ai_patched_scf = (ph_result == "AI_SCF_RESET")
+                            continue
+                        if ph_result == "AI_PH_RETRY":
+                            continue
+                        if ph_result != "DONE":
+                            break
+                    
+                    row_data_updated = get_csv_full_info(name)
+                    stability_updated = row_data_updated.get('Stabilität', '-')
+                    min_f_updated = row_data_updated.get('Min Freq (THz)', '-')
 
-            except Exception as job_err:
-                print(f"🚨 Fehler bei Job {name}: {job_err}")
-                update_csv(name, f"ERROR (Python: {str(job_err)[:30]})")
-                continue 
+                    if stability_updated == "INSTABIL":
+                        break
+
+                    if stability_updated == "STABIL":
+                        q2r_in = os.path.join(work_dir, "q2r.in")
+                        q2r_out = os.path.join(work_dir, "q2r.out")
+                        matdyn_in = os.path.join(work_dir, "matdyn.in")
+                        matdyn_out = os.path.join(work_dir, "matdyn.out")
+
+                        update_csv(name, "Rechnet El-Ph (Q2R)...", e_fermi, round(dos_val, 4), "JA", min_f=min_f_updated, stab=stability_updated)
+
+                        if not (os.path.exists(q2r_out) and "JOB DONE" in open(q2r_out, errors='ignore').read()):
+                            print("   4️⃣  Q2R...")
+                            if not os.path.exists(q2r_in):
+                                with open(q2r_in, "w") as f:
+                                    f.write(f"&input\n fildyn='{name}.dyn',\n zasr='simple',\n flfrc='{name}.fc',\n la2F=.true.\n/\n")
+                            with open(q2r_in, "r") as fi, open(q2r_out, "w") as fo:
+                                subprocess.run([Q2R_EXE], stdin=fi, stdout=fo, stderr=subprocess.STDOUT, cwd=work_dir)
+
+                        if not (os.path.exists(q2r_out) and "JOB DONE" in open(q2r_out, errors='ignore').read()):
+                            print(f"      ❌ Q2R fehlgeschlagen!")
+                            print_error_log(q2r_out, "Q2R ERROR LOG")
+                            if AI_ENABLED and ai_budget_left > 0:
+                                decision = ask_ai_supervisor(
+                                    event_type="Q2R_CRASH", job_name=name, phase="Q2R",
+                                    input_file=q2r_in, output_file=q2r_out, extra_file=ph_in,
+                                    extra_note="Q2R fehlgeschlagen. Patche q2r.in (PATCH_QE_INPUT) oder starte SCF neu (PATCH_SCF_AND_RESTART)."
+                                )
+                                if decision:
+                                    act = str(decision.get("action", "SKIP")).upper()
+                                    if act == "PATCH_QE_INPUT" and apply_ai_qe_patch(q2r_in, decision.get("patched_input")):
+                                        if os.path.exists(q2r_out): os.remove(q2r_out)
+                                        continue
+                                    elif act == "PATCH_SCF_AND_RESTART" and apply_ai_qe_patch(scf_in, decision.get("patched_input")):
+                                        reset_job_for_new_scf(work_dir, name)
+                                        ai_patched_scf = True
+                                        continue
+                            update_csv(name, "ERROR (Q2R Crash)")
+                            git_sync(f"Q2R Crash: {name}")
+                            break
+
+                        update_csv(name, "Rechnet El-Ph (Matdyn)...", e_fermi, round(dos_val, 4), "JA", min_f=min_f_updated, stab=stability_updated)
+
+                        if not (os.path.exists(matdyn_out) and "JOB DONE" in open(matdyn_out, errors='ignore').read()):
+                            print("   5️⃣  Matdyn...")
+                            if not os.path.exists(matdyn_in):
+                                with open(matdyn_in, "w") as f:
+                                    f.write(f"&input\n asr='simple',\n flfrc='{name}.fc',\n flfrq='{name}.freq',\n fildyn='{name}.dyn',\n dos=.true.,\n elph=.true.,\n fildos='{name}.phdos',\n nk1=10, nk2=10, nk3=10\n/\n")
+                            with open(matdyn_in, "r") as fi, open(matdyn_out, "w") as fo:
+                                subprocess.run([MATDYN_EXE], stdin=fi, stdout=fo, stderr=subprocess.STDOUT, cwd=work_dir)
+
+                        if not (os.path.exists(matdyn_out) and "JOB DONE" in open(matdyn_out, errors='ignore').read()):
+                            print(f"      ❌ Matdyn fehlgeschlagen!")
+                            print_error_log(matdyn_out, "MATDYN ERROR LOG")
+                            if AI_ENABLED and ai_budget_left > 0:
+                                decision = ask_ai_supervisor(
+                                    event_type="MATDYN_CRASH", job_name=name, phase="MATDYN",
+                                    input_file=matdyn_in, output_file=matdyn_out, extra_file=q2r_in,
+                                    extra_note="Matdyn fehlgeschlagen. Patche matdyn.in (PATCH_QE_INPUT) oder starte SCF neu (PATCH_SCF_AND_RESTART)."
+                                )
+                                if decision:
+                                    act = str(decision.get("action", "SKIP")).upper()
+                                    if act == "PATCH_QE_INPUT" and apply_ai_qe_patch(matdyn_in, decision.get("patched_input")):
+                                        if os.path.exists(matdyn_out): os.remove(matdyn_out)
+                                        continue
+                                    elif act == "PATCH_SCF_AND_RESTART" and apply_ai_qe_patch(scf_in, decision.get("patched_input")):
+                                        reset_job_for_new_scf(work_dir, name)
+                                        ai_patched_scf = True
+                                        continue
+                            update_csv(name, "ERROR (Matdyn Crash)")
+                            git_sync(f"Matdyn Crash: {name}")
+                            break
+
+                        lam, wlog, tc = "-", "-", "-"
+                        if os.path.exists(matdyn_out):
+                            with open(matdyn_out, 'r', errors='ignore') as f:
+                                mc = f.read()
+                                if "JOB DONE" in mc:
+                                    ml = re.search(r"lambda\s*=\s*([0-9\.]+)", mc)
+                                    mw = re.search(r"omega_log\s*=\s*([0-9\.]+)", mc)
+                                    if ml and mw:
+                                        lam = ml.group(1)
+                                        wlog = mw.group(1)
+                                        tc_v = berechne_tc(wlog, lam)
+                                        if tc_v != "-":
+                                            tc = round(tc_v, 3)
+
+                        if tc == "-" and AI_ENABLED and ai_budget_left > 0:
+                            print("      ⚠️ Matdyn fertig, aber lambda/omega_log/Tc fehlen -> Frage supraleiterAI...")
+                            decision = ask_ai_supervisor(
+                                event_type="TC_MISSING_AFTER_MATDYN", job_name=name, phase="MATDYN",
+                                input_file=matdyn_in, output_file=matdyn_out, extra_file=ph_in,
+                                extra_note="Matdyn lief durch, aber lambda/omega_log konnten nicht extrahiert werden. Patche matdyn.in oder starte neu."
+                            )
+                            if decision:
+                                act = str(decision.get("action", "SKIP")).upper()
+                                if act == "PATCH_QE_INPUT" and apply_ai_qe_patch(matdyn_in, decision.get("patched_input")):
+                                    if os.path.exists(matdyn_out): os.remove(matdyn_out)
+                                    continue
+                                elif act == "PATCH_SCF_AND_RESTART" and apply_ai_qe_patch(scf_in, decision.get("patched_input")):
+                                    reset_job_for_new_scf(work_dir, name)
+                                    ai_patched_scf = True
+                                    continue
+
+                        update_csv(name, "Fertig (Metall)", e_fermi, round(dos_val, 4), "JA", min_f=min_f_updated, stab=stability_updated, lam=lam, wlog=wlog, tc=tc)
+                        send_notification(f"✅ Fertig: {name} | lambda={lam}, omega_log={wlog} K, Tc={tc} K")
+                        cleanup_heavy_files(work_dir, name)
+                        git_sync(f"Fertig: {name} (Tc={tc}K)")
+                        break
+
+                except Exception as job_err:
+                    print(f"🚨 Fehler bei Job {name}: {job_err}")
+                    update_csv(name, f"ERROR (Python: {str(job_err)[:30]})")
+                    break
 
         send_notification("🎉 Alle Jobs erledigt.")
         

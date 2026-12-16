@@ -1,0 +1,50 @@
+&CONTROL
+  calculation = 'vc-relax'
+  prefix = 'MgB2'
+  outdir = './tmp/'
+  pseudo_dir='/home/marco/ZOS_Cloud_Compute/pseudo/'
+  forc_conv_thr = 1.0d-4
+  tstress = .true.
+  tprnfor = .true.
+/
+&SYSTEM
+  ibrav = 0
+  nat = 3
+  ntyp = 2
+  ecutwfc = 80.0
+  ecutrho = 800.0
+  occupations = 'smearing'
+  smearing = 'methfessel-paxton'
+  degauss = 0.02
+/
+&ELECTRONS
+ electron_maxstep = 150,
+ mixing_mode='local-TF',
+ diago_david_ndim = 2,
+ mixing_ndim = 6,
+ diagonalization='david',
+  conv_thr = 1.0d-8
+  mixing_beta = 0.7
+/
+&IONS
+  ion_dynamics = 'bfgs'
+/
+&CELL
+  cell_dynamics = 'bfgs'
+  press = 0.0
+/
+ATOMIC_SPECIES
+  Mg  24.3050  Mg.UPF
+  B   10.8110  B.UPF
+ATOMIC_POSITIONS (crystal)
+  Mg  0.000000  0.000000  0.000000
+  B   0.333333  0.666667  0.500000
+  B   0.666667  0.333333  0.500000
+K_POINTS automatic
+  6 6 6 0 0 0
+CELL_PARAMETERS (angstrom)
+  3.086000   0.000000  0.000000
+ -1.543000   2.672554  0.000000
+  0.000000   0.000000  3.524000
+
+! SMART_OOM_LEVEL=0

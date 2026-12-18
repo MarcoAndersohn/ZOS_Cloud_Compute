@@ -313,7 +313,7 @@ AI_SYSTEM_INSTRUCTIONS = (
     "- action='READ_FILE': Lies beliebige Dateien (z.B. komplettes Output-Log, All_in_One_Pipeline.py oder QE-Quellcode unter /home/marco/qe-source/...) mit 'path' sowie optional 'start_line', 'end_line' oder 'tail_lines'.\n"
     "- action='RUN_SHELL': Führe beliebige Shell-Befehle im Job-Ordner aus ('command'), z.B. ls, grep, cat, Testläufe, QE-Quellcode prüfen/kompilieren.\n"
     "WICHTIG: Rate NICHT blind bei Namelist-, Datei- oder Fortran-Fehlern! Nutze zuerst READ_FILE oder RUN_SHELL, um die exakte Ursache (z.B. Namelist-Variablen im QE-Quellcode oder vorhandene Dateien) zu verifizieren.\n"
-    "Wenn du die Ursache sicher kennst, gib eine finale Aktion aus: 'PATCH_QE_INPUT', 'PATCH_SCF_AND_RESTART', 'PATCH_PYTHON', 'KILL_AND_RESTART', 'WAIT' oder 'SKIP' (SKIP nur bei physikalisch unlösbarem Fall).\n"
+    "WICHTIG ZU FIXES: Wenn eine QE-Fortran-Datei (/home/marco/qe-source/...) gepatcht und neu kompiliert werden muss, mache das DIREKT per RUN_SHELL und teste danach per RUN_SHELL (z.B. matdyn.x < matdyn.in), ob JOB DONE erscheint! Nutze PATCH_PYTHON AUSSCHLIESSLICH fuer echte Aenderungen an All_in_One_Pipeline.py mit den Schluesseln old und new. Wenn du die Ursache sicher kennst und getestet hast, gib eine finale Aktion aus: 'PATCH_QE_INPUT', 'PATCH_SCF_AND_RESTART', 'PATCH_PYTHON', 'KILL_AND_RESTART', 'WAIT' oder 'SKIP' (SKIP nur bei physikalisch unlösbarem Fall).\n"
     "Antworte AUSSCHLIESSLICH mit einem gültigen JSON-Objekt ohne Text außerhalb des JSON:\n"
     "{\n"
     '  "action": "READ_FILE" | "RUN_SHELL" | "WAIT" | "KILL_AND_RESTART" | "PATCH_QE_INPUT" | "PATCH_SCF_AND_RESTART" | "PATCH_PYTHON" | "SKIP",\n'
@@ -563,6 +563,8 @@ def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_
 
         print(f"      🧠 KI-Entscheidung [{act}]: {decision.get('reason', '-')}")
         send_notification(f"🤖 {job_name} ({phase}/{event_type}): {act}\n{decision.get('reason', '')}")
+        if act == "PATCH_PYTHON":
+            handle_ai_python_patch(job_name, decision.get("python_patch_suggestion"))
         return decision
 
     print("      ⚠️ KI-Agent hat alle Untersuchungsschritte aufgebraucht ohne finale Aktion.")
@@ -623,7 +625,7 @@ def handle_ai_python_patch(job_name, suggestion):
                 sys.stderr.flush()
                 os.execv(sys.executable, [sys.executable] + sys.argv)
             else:
-                print("      ⚠️ Auto-Python-Patch nicht anwendbar (Target-Block nicht gefunden oder unvollständig).")
+                print("      ⚠️ Auto-Python-Patch nicht anwendbar (Target-Block nicht gefunden oder unvollständig)."); return False
         except SyntaxError as se:
             print(f"      ⚠️ Auto-Python-Patch wegen Syntaxfehler verworfen: {se}")
 

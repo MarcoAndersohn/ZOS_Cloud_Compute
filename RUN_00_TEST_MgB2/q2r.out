@@ -1,0 +1,36 @@
+At line 120 of file do_q2r.f90 (unit = 5, file = 'stdin')
+Fortran runtime error: End of file
+
+Error termination. Backtrace:
+#0  0x13eb70823e59 in ???
+#1  0x13eb70824a71 in ???
+#2  0x13eb708256dc in ???
+#3  0x13eb70abb6c3 in ???
+#4  0x13eb70ab437e in ???
+#5  0x13eb70ab502f in ???
+#6  0x6505c5ba20c0 in do_q2r_
+	at /home/marco/qe-source/PHonon/PH/do_q2r.f90:120
+#7  0x6505c5b97d54 in q2r
+	at /home/marco/qe-source/PHonon/PH/q2r.f90:116
+#8  0x6505c5b978de in main
+	at /home/marco/qe-source/PHonon/PH/q2r.f90:25
+
+     Program Q2R v.7.6 starts on 18Dec2026 at 20:42:54 
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+         "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+          URL http://www.quantum-espresso.org", 
+     in publications or presentations arising from this work. More details at
+     http://www.quantum-espresso.org/quote
+
+     Parallel version (MPI), running on     1 processors
+
+     MPI processes distributed on     1 nodes
+     62530 MiB available memory on the printing compute node when the environment starts
+
+
+  file 0     not found
+  reading grid info from input

@@ -14,6 +14,11 @@ import csv
 import psutil
 import math
 import signal
+import resource
+try:
+    resource.setrlimit(resource.RLIMIT_STACK, (resource.RLIM_INFINITY, resource.RLIM_INFINITY))
+except Exception:
+    pass
 from datetime import datetime
 from zoneinfo import ZoneInfo
 

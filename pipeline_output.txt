@@ -4713,3 +4713,157 @@ To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
 
       🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
       ✅ System-RAM und Prozesse sind sauber.
+To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
+   b34eb482..3b108708  main -> main
+
+💎 Job: 00_TEST_MgB2
+✅ 00_TEST_MgB2 SCF und Wellenfunktionen sind vollständig vorhanden.
+   ⚡ Metall (DOS=0.603). Berechne Phononen...
+   4️⃣  Q2R...
+      ❌ Q2R fehlgeschlagen!
+      --- Q2R ERROR LOG ---
+      Program Q2R v.7.6 starts on 18Dec2026 at 20:47:26 
+      
+           This program is part of the open-source Quantum ESPRESSO suite
+           for quantum simulation of materials; please cite
+               "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+               "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+               "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+                URL http://www.quantum-espresso.org", 
+           in publications or presentations arising from this work. More details at
+           http://www.quantum-espresso.org/quote
+      
+           Parallel version (MPI), running on     1 processors
+      
+           MPI processes distributed on     1 nodes
+           63431 MiB available memory on the printing compute node when the environment starts
+      
+      
+        reading grid info from file 00_TEST_MgB2.dyn0    
+      
+        reading force constants from file 00_TEST_MgB2.dyn1
+        Dielectric Tensor not found
+        nqs=            1
+       q=   0.00000000  0.00000000  0.00000000
+        reading force constants from file 00_TEST_MgB2.dyn2
+        nqs=            1
+       q=   0.00000000 -0.00000000 -0.43835582
+      
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine init (1):
+           q not allowed
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+      --------------------
+      🤖 Frage Foundry-Agent 'supraleiterAI' (Q2R_CRASH)...
+      🔎 AI-Untersuchung 1/20 [RUN_SHELL]: Inspect q2r input files list and dyn files count
+      🛠️ AI-Shell: ls 00_TEST_MgB2.dyn*; ls -lh
+      🧠 KI-Entscheidung [PATCH_QE_INPUT]: q2r.x requires uniform Monkhorst–Pack q‑grid from ph.x; current fildyn files include irregular q so q2r.x fails with 'q not allowed'.
+      🩹 KI-Patch erfolgreich in q2r.in geschrieben (Backup erstellt).
+
+💎 Job: 00_TEST_MgB2 (AI-Runde 1/15)
+✅ 00_TEST_MgB2 SCF und Wellenfunktionen sind vollständig vorhanden.
+   ⚡ Metall (DOS=0.603). Berechne Phononen...
+   4️⃣  Q2R...
+      ❌ Q2R fehlgeschlagen!
+      --- Q2R ERROR LOG ---
+      Program Q2R v.7.6 starts on 18Dec2026 at 20:47:34 
+      
+           This program is part of the open-source Quantum ESPRESSO suite
+           for quantum simulation of materials; please cite
+               "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+               "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+               "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+                URL http://www.quantum-espresso.org", 
+           in publications or presentations arising from this work. More details at
+           http://www.quantum-espresso.org/quote
+      
+           Parallel version (MPI), running on     1 processors
+      
+           MPI processes distributed on     1 nodes
+           63423 MiB available memory on the printing compute node when the environment starts
+      
+      
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine q2r (5010):
+           error reading input namelist
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+      --------------------
+      🤖 Frage Foundry-Agent 'supraleiterAI' (Q2R_CRASH)...
+      🧠 KI-Entscheidung [PATCH_QE_INPUT]: q2r.x namelist invalid; remove unsupported 'nq' params
+      🩹 KI-Patch erfolgreich in q2r.in geschrieben (Backup erstellt).
+
+💎 Job: 00_TEST_MgB2 (AI-Runde 2/15)
+✅ 00_TEST_MgB2 SCF und Wellenfunktionen sind vollständig vorhanden.
+   ⚡ Metall (DOS=0.603). Berechne Phononen...
+   4️⃣  Q2R...
+      ❌ Q2R fehlgeschlagen!
+      --- Q2R ERROR LOG ---
+      Program Q2R v.7.6 starts on 18Dec2026 at 20:47:38 
+      
+           This program is part of the open-source Quantum ESPRESSO suite
+           for quantum simulation of materials; please cite
+               "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+               "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+               "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+                URL http://www.quantum-espresso.org", 
+           in publications or presentations arising from this work. More details at
+           http://www.quantum-espresso.org/quote
+      
+           Parallel version (MPI), running on     1 processors
+      
+           MPI processes distributed on     1 nodes
+           63425 MiB available memory on the printing compute node when the environment starts
+      
+      
+        reading grid info from file 00_TEST_MgB2.dyn0    
+      
+        reading force constants from file 00_TEST_MgB2.dyn1
+        Dielectric Tensor not found
+        nqs=            1
+       q=   0.00000000  0.00000000  0.00000000
+        reading force constants from file 00_TEST_MgB2.dyn2
+        nqs=            1
+       q=   0.00000000 -0.00000000 -0.43835582
+      
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine init (1):
+           q not allowed
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+      --------------------
+      🤖 Frage Foundry-Agent 'supraleiterAI' (Q2R_CRASH)...
+      🔎 AI-Untersuchung 1/20 [RUN_SHELL]: Check q2r source code for allowed q criteria
+      🛠️ AI-Shell: grep -rn 'q not allowed' /home/marco/qe-source/
+      🔎 AI-Untersuchung 2/20 [READ_FILE]: Examine q2r source to understand q not allowed condition
+      🔎 AI-Untersuchung 3/20 [RUN_SHELL]: Check dyn0 content for grid info and compare with dyn1, dyn2 q vectors
+      🛠️ AI-Shell: cat 00_TEST_MgB2.dyn0; echo '---DYN1---'; head -10 00_TEST_MgB2.dyn1; echo '---DYN2---'; head -10 00_TEST_MgB2.dyn2; echo '---DYN3---'; head
+      🧠 KI-Entscheidung [PATCH_QE_INPUT]: 2x2x2 q-grid requires uniform Monkhorst-Pack mesh; dyn1/dyn2 q-vectors (0,0,0 and approx 0,0,-0.438) are not commensurate with 2x2x2 grid. q2r fails on q not allowed. Removing dyn files and restarting ph.x with proper q-grid.

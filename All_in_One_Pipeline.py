@@ -491,13 +491,13 @@ def apply_ai_qe_patch(input_file, patched_content):
         return False
 
 def handle_ai_python_patch(job_name, suggestion):
-    if not suggestion or not isinstance(suggestion, str):
+    if not suggestion or not isinstance(suggestion, (str, dict)):
         return
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     patch_file = os.path.join(WORK_DIR, f"ai_python_patch_{job_name}_{ts}.txt")
     try:
         with open(patch_file, 'w') as f:
-            f.write(suggestion)
+            f.write(json.dumps(suggestion, indent=2) if isinstance(suggestion, dict) else suggestion)
         print(f"      📝 KI-Python-Vorschlag gespeichert: {os.path.basename(patch_file)}")
     except Exception:
         pass
@@ -1246,7 +1246,7 @@ def run_monitored_ph(input_file, output_file, cwd, active_cores, job_name="unkno
     cleanup_system_memory()
 
     with open(run_input, 'r') as f_in, open(output_file, file_mode) as f_out:
-        cmd = ["mpirun", "--oversubscribe", "-np", str(active_cores), PH_EXE]
+        cmd = ["mpirun", "--oversubscribe", "-x", "OMP_NUM_THREADS=1", "-np", str(active_cores), PH_EXE]
         print(f"      ⚙️ Starte PHONONEN (Cores: {active_cores})...")
         process = subprocess.Popen(cmd, stdin=f_in, stdout=f_out, stderr=subprocess.STDOUT, cwd=cwd, start_new_session=True)
 
@@ -1389,7 +1389,7 @@ def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, do
     def write_ph_input(fname, tr2="1.0d-14", nq="2,2,2", search_sym=False, elph=False):
         nq1, nq2, nq3 = nq.split(",")
         sym_line = " search_sym=.false.,\n" if not search_sym else ""
-        elph_lines = " fildvscf='dvscf',\n electron_phonon='interpolated',\n" if elph else ""
+        elph_lines = " fildvscf='dvscf',\n electron_phonon='interpolated',\n el_ph_sigma=0.005,\n el_ph_nsigma=10,\n" if elph else ""
         with open(fname, "w") as f:
             f.write(
                 f"Phonons\n&INPUTPH\n"

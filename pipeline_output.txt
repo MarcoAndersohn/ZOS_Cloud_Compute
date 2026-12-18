@@ -2656,3 +2656,199 @@ To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
 
       🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
       ✅ System-RAM und Prozesse sind sauber.
+To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
+   1f5d2c17..8d7ff008  main -> main
+
+💎 Job: 00_TEST_MgB2
+      📉 Setze RAM-Strategie: Standard (david, mix=6, diago_david_ndim=2)
+   1️⃣  SCF (8 Cores, OOM-Lvl 0)
+      🆕 Kein gültiger Speicherstand gefunden -> Starte von vorne (From Scratch).
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PWSCF (from_scratch, 8 Cores)...
+   ⚡ Metall (DOS=0.603). Berechne Phononen...
+   🔍 PHASE 1: Stabilitätsanalyse für 00_TEST_MgB2...
+      🧠 Erbe Kernanzahl von SCF, Starte Phase 1 mit 8 Core(s).
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PHONONEN (Cores: 8)...
+   ✅ Material ist STABIL (Min Freq: 0.098974 THz). Gehe zu Phase 2...
+   ⚛️ Erster Start von Phase 2 für 00_TEST_MgB2, Lösche Phase 1 Cache...
+   ⚛️ PHASE 2: Berechne Elektron-Phonon-Kopplung...
+      🧠 Erbe Kernanzahl von SCF, Starte Phase 2 mit 8 Core(s).
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PHONONEN (Cores: 8)...
+      ⚠️ Phonon Crash/OOM! (Phase: El-Ph)
+      --- PHONON ERROR LOG ---
+      #8  0x63e650c031aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x63e650c0305e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #5  0x5789d5c5b8e6 in solve_linter_
+      #5  0x5c42326e48e6 in solve_linter_
+      	at /home/marco/qe-source/PHonon/PH/solve_linter.f90:296
+      #6  0x5c42326d1571 in phqscf_
+      	at /home/marco/qe-source/PHonon/PH/phqscf.f90:114
+      	at /home/marco/qe-source/PHonon/PH/solve_linter.f90:296
+      #5  0x618ea56c08e6 in solve_linter_
+      	at /home/marco/qe-source/PHonon/PH/solve_linter.f90:296
+      #7  0x5c423265b2a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #8  0x5c42326541aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/solve_linter.f90:296
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x5c423265405e in main
+      #6  0x618ea56ad571 in phqscf_
+      	at /home/marco/qe-source/PHonon/PH/phqscf.f90:114
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #6  0x5789d5c48571 in phqscf_
+      	at /home/marco/qe-source/PHonon/PH/phqscf.f90:114
+      #7  0x618ea56372a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #6  0x58b7dd044571 in phqscf_
+      	at /home/marco/qe-source/PHonon/PH/phqscf.f90:114
+      #7  0x5789d5bd22a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #8  0x618ea56301aa in phonon
+      #8  0x5789d5bcb1aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x5789d5bcb05e in main
+      #7  0x58b7dcfce2a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #8  0x58b7dcfc71aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x58b7dcfc705e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x618ea563005e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      --------------------------------------------------------------------------
+      Primary job  terminated normally, but 1 process returned
+      a non-zero exit code. Per user-direction, the job has been aborted.
+      --------------------------------------------------------------------------
+      --------------------------------------------------------------------------
+      mpirun noticed that process rank 5 with PID 0 on node Supraleiter-HPC-Knoten exited on signal 11 (Segmentation fault).
+      --------------------------------------------------------------------------
+      --------------------
+      🛡️ Phonon-Recovery, Versuch 1/3
+      📉 tr2_ph=1.0d-12
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PHONONEN (Cores: 8)...
+      ⚠️ Phonon Crash/OOM! (Phase: El-Ph)
+      --- PHONON ERROR LOG ---
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #7  0x57f1a21f42a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #8  0x63c86f64e1aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x63c86f64e05e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #8  0x5bcbe97541aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x5bcbe975405e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #8  0x57f1a21ed1aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x57f1a21ed05e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #5  0x60f4767448e6 in solve_linter_
+      	at /home/marco/qe-source/PHonon/PH/solve_linter.f90:296
+      #5  0x55f5c98de8e6 in solve_linter_
+      	at /home/marco/qe-source/PHonon/PH/solve_linter.f90:296
+      #6  0x60727e545571 in phqscf_
+      	at /home/marco/qe-source/PHonon/PH/phqscf.f90:114
+      #6  0x55f5c98cb571 in phqscf_
+      #7  0x60727e4cf2a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #6  0x60f476731571 in phqscf_
+      	at /home/marco/qe-source/PHonon/PH/phqscf.f90:114
+      	at /home/marco/qe-source/PHonon/PH/phqscf.f90:114
+      #7  0x60f4766bb2a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #8  0x60f4766b41aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x60f4766b405e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #8  0x60727e4c81aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x60727e4c805e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #7  0x55f5c98552a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #8  0x55f5c984e1aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x55f5c984e05e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      --------------------------------------------------------------------------
+      Primary job  terminated normally, but 1 process returned
+      a non-zero exit code. Per user-direction, the job has been aborted.
+      --------------------------------------------------------------------------
+      --------------------------------------------------------------------------
+      mpirun noticed that process rank 1 with PID 0 on node Supraleiter-HPC-Knoten exited on signal 11 (Segmentation fault).
+      --------------------------------------------------------------------------
+      --------------------
+      🛡️ Phonon-Recovery, Versuch 2/3
+      🚨 NOTFALL-MODUS, Sym=OFF, tr2_ph=1.0d-10
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PHONONEN (Cores: 8)...
+      ⚠️ Phonon Crash/OOM! (Phase: El-Ph)
+      --- PHONON ERROR LOG ---
+      #7  0x5d33167342a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #8  0x57648104a1aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x57648104a05e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #6  0x630c34926571 in phqscf_
+      #8  0x5d331672d1aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x5d331672d05e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      	at /home/marco/qe-source/PHonon/PH/phqscf.f90:114
+      #6  0x5f9836f4d571 in phqscf_
+      #6  0x5f6b06287571 in phqscf_
+      	at /home/marco/qe-source/PHonon/PH/phqscf.f90:114
+      	at /home/marco/qe-source/PHonon/PH/solve_linter.f90:296
+      	at /home/marco/qe-source/PHonon/PH/phqscf.f90:114
+      #7  0x630c348b02a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #7  0x5f9836ed72a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #8  0x630c348a91aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x630c348a905e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #8  0x5f9836ed01aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x5f9836ed005e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #6  0x60e991770571 in phqscf_
+      #7  0x5f6b062112a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      	at /home/marco/qe-source/PHonon/PH/phqscf.f90:114
+      #7  0x60e9916fa2a6 in do_phonon_
+      #8  0x5f6b0620a1aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x5f6b0620a05e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #8  0x60e9916f31aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x60e9916f305e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      --------------------------------------------------------------------------
+      Primary job  terminated normally, but 1 process returned
+      a non-zero exit code. Per user-direction, the job has been aborted.
+      --------------------------------------------------------------------------
+      --------------------------------------------------------------------------
+      mpirun noticed that process rank 2 with PID 0 on node Supraleiter-HPC-Knoten exited on signal 11 (Segmentation fault).
+      --------------------------------------------------------------------------
+      --------------------
+      🛡️ Phonon-Recovery, Versuch 3/3
+      🤖 Frage Foundry-Agent 'supraleiterAI' (PHONON_FINAL_CRASH_HARD)...
+      🧠 KI-Entscheidung [PATCH_SCF_AND_RESTART]: Segmentation Fault im Electron–Phonon-Phasenlauf weist auf numerische oder Parallelisierungsinstabilität hin; zudem könnte das 2x2x2 Phononen-Gitter zu grob sein. Erhöhe K-Punkt-Dichte für SCF zur besseren elektronischen Konvergenz und erhöhe nq1,2,3 für verbesserte Phononeninterpolation.
+      🩹 KI-Patch erfolgreich in scf.in geschrieben (Backup erstellt).

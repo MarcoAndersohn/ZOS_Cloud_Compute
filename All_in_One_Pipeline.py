@@ -93,7 +93,7 @@ AI_HISTORY_FALLBACK_FILE = "/home/marco/.supraleiter_agent_history.json"
 AI_IDLE_CHECK_SECONDS = 600        # 10 Min: CPU < 5% und kein Log-Fortschritt -> KI fragen
 AI_STALL_CHECK_SECONDS = 1800      # 30 Min: Kein Log-Fortschritt trotz CPU -> KI fragen
 MAX_AI_PATCHES_PER_JOB = 15         # Agent darf bis zu 5x pro Material iterieren, bis Tc steht
-ALLOW_AUTO_PYTHON_PATCH = False    # False = speichert Code-Patch sicher als Datei; True = patcht nach AST-Prüfung
+ALLOW_AUTO_PYTHON_PATCH = True    # False = speichert Code-Patch sicher als Datei; True = patcht nach AST-Prüfung
 
 FORCE_RETRY_LIST = []
 
@@ -317,7 +317,7 @@ AI_SYSTEM_INSTRUCTIONS = (
     '  "wait_minutes": 15,\n'
     '  "reason": "Kurze physikalische/technische Begründung",\n'
     '  "patched_input": "Kompletter neuer Inhalt der jeweiligen .in Datei (bei PATCH_SCF_AND_RESTART die komplette neue scf.in) oder null",\n'
-    '  "python_patch_suggestion": "Konkreter Python-Code-Fix oder null"\n'
+    '  "python_patch_suggestion": {"old": "exakter zu ersetzender Code aus All_in_One_Pipeline.py", "new": "neuer Code"} oder null\n'
     "}"
 )
 
@@ -466,7 +466,7 @@ def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_
         return None
 
     print(f"      🧠 KI-Entscheidung [{decision.get('action')}]: {decision.get('reason', '-')}")
-    send_notification(f"🤖 {job_name} ({phase}/{event_type}): {decision.get('action')} - {decision.get('reason', '')[:160]}")
+    send_notification(f"🤖 {job_name} ({phase}/{event_type}): {decision.get('action')}\n{decision.get('reason', '')}")
     return decision
 
 def apply_ai_qe_patch(input_file, patched_content):
@@ -503,14 +503,27 @@ def handle_ai_python_patch(job_name, suggestion):
         pass
 
     if ALLOW_AUTO_PYTHON_PATCH:
+        script_path = os.path.abspath(__file__)
         try:
-            ast.parse(suggestion)
-            script_path = os.path.abspath(__file__)
-            shutil.copy(script_path, f"{script_path}.bak_{ts}")
-            with open(script_path, 'w') as f:
-                f.write(suggestion)
-            print("      🩹 Python-Skript nach erfolgreicher AST-Prüfung automatisch gepatcht.")
-            git_sync(f"AI Auto-Patch Python ({job_name})")
+            cur_code = open(script_path, 'r', encoding='utf-8').read()
+            new_code = None
+            if isinstance(suggestion, dict) and suggestion.get("old") and suggestion.get("new"):
+                if suggestion["old"] in cur_code:
+                    new_code = cur_code.replace(suggestion["old"], suggestion["new"], 1)
+            elif isinstance(suggestion, str) and len(suggestion) > len(cur_code) * 0.6:
+                new_code = suggestion
+            if new_code:
+                ast.parse(new_code)
+                shutil.copy(script_path, f"{script_path}.bak_{ts}")
+                with open(script_path, 'w', encoding='utf-8') as f:
+                    f.write(new_code)
+                print("      🩹 Python-Skript nach AST-Prüfung gepatcht -> Starte Pipeline neu...")
+                git_sync(f"AI Auto-Patch Python ({job_name})")
+                sys.stdout.flush()
+                sys.stderr.flush()
+                os.execv(sys.executable, [sys.executable] + sys.argv)
+            else:
+                print("      ⚠️ Auto-Python-Patch nicht anwendbar (Target-Block nicht gefunden oder unvollständig).")
         except SyntaxError as se:
             print(f"      ⚠️ Auto-Python-Patch wegen Syntaxfehler verworfen: {se}")
 
@@ -827,7 +840,7 @@ def fix_atomic_masses(content):
                     cur_mass = float(parts[1])
                 except ValueError:
                     continue
-                if base_el in STANDARD_ATOMIC_MASSES and abs(cur_mass - 1.0) < 0.015:
+                if base_el != "H" and base_el in STANDARD_ATOMIC_MASSES and abs(cur_mass - 1.0) < 0.015:
                     true_mass = STANDARD_ATOMIC_MASSES[base_el]
                     lines[idx] = f"  {raw_sym:<4} {true_mass:<9.4f} {parts[2]}"
                     changed = True
@@ -846,6 +859,7 @@ def fix_input_file(input_file, iteration_count=0):
     if "mixing_mode" in content: content = re.sub(r"mixing_mode\s*=\s*['\"][a-zA-Z\-]+['\"]", "mixing_mode='local-TF'", content)
     else: content = content.replace("&ELECTRONS", "&ELECTRONS\n mixing_mode='local-TF',")
 
+    if "la2f" not in content.lower(): content = content.replace("&SYSTEM", "&SYSTEM\n la2F = .true.,")
     if "ecutwfc" in content: content = re.sub(r"ecutwfc\s*=\s*[0-9\.]+", "ecutwfc = 80.0", content)
     if "ecutrho" in content: content = re.sub(r"ecutrho\s*=\s*[0-9\.]+", "ecutrho = 800.0", content)
 
@@ -1624,9 +1638,7 @@ def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, do
         print(f"   ⚛️ Erster Start von Phase 2 für {name}, Lösche Phase 1 Cache...")
         ph0_path = os.path.join(tmp_path, "_ph0")
         if os.path.exists(ph0_path): shutil.rmtree(ph0_path, ignore_errors=True)
-        for f in glob.glob(os.path.join(tmp_path, "*.a2Fsave*")): 
-            try: os.remove(f)
-            except: pass
+        pass  # a2Fsave aus SCF für Phase 2 behalten
         for f in glob.glob(os.path.join(tmp_path, "*.dvscf*")):
             try: os.remove(f)
             except: pass
@@ -1872,7 +1884,7 @@ def main():
                             print("   5️⃣  Matdyn...")
                             if not os.path.exists(matdyn_in):
                                 with open(matdyn_in, "w") as f:
-                                    f.write(f"&input\n asr='simple',\n flfrc='{name}.fc',\n flfrq='{name}.freq',\n fildyn='{name}.dyn',\n dos=.true.,\n elph=.true.,\n fildos='{name}.phdos',\n nk1=10, nk2=10, nk3=10\n/\n")
+                                    f.write(f"&input\n asr='simple',\n flfrc='{name}.fc',\n flfrq='{name}.freq',\n fildyn='{name}.dyn',\n dos=.true.,\n fildos='{name}.phdos',\n la2F=.true.,\n nk1=10, nk2=10, nk3=10\n/\n")
                             with open(matdyn_in, "r") as fi, open(matdyn_out, "w") as fo:
                                 subprocess.run([MATDYN_EXE], stdin=fi, stdout=fo, stderr=subprocess.STDOUT, cwd=work_dir)
 
@@ -1899,12 +1911,15 @@ def main():
                             break
 
                         lam, wlog, tc = "-", "-", "-"
+                        lam_file = os.path.join(work_dir, "lambda")
                         if os.path.exists(matdyn_out):
                             with open(matdyn_out, 'r', errors='ignore') as f:
                                 mc = f.read()
-                                if "JOB DONE" in mc:
-                                    ml = re.search(r"lambda\s*=\s*([0-9\.]+)", mc)
-                                    mw = re.search(r"omega_log\s*=\s*([0-9\.]+)", mc)
+                            if os.path.exists(lam_file):
+                                mc += "\n" + open(lam_file, 'r', errors='ignore').read()
+                            if "JOB DONE" in mc:
+                                ml = re.search(r"lambda\s*=\s*([0-9\.]+)", mc)
+                                mw = re.search(r"omega_log\s*=\s*([0-9\.]+)", mc)
                                     if ml and mw:
                                         lam = ml.group(1)
                                         wlog = mw.group(1)

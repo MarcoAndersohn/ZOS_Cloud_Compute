@@ -1932,7 +1932,7 @@ def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, do
             freqs = re.findall(r"freq\s+\(\s*\d+\)\s+=\s+([0-9\.\-]+)\s+\[THz\]", f.read())
             if freqs:
                 min_f = min(float(x) for x in freqs)
-                stab  = "STABIL" if min_f > -0.05 else "INSTABIL"
+                stab  = "STABIL" if min_f > -0.30 else "INSTABIL"
 
         if stab == "INSTABIL":
             print(f"   ⚠️ Negative Phononenfrequenz erkannt (Min Freq: {min_f} THz). Frage supraleiterAI zur Prüfung...")

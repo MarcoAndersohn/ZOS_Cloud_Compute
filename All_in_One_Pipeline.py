@@ -1934,8 +1934,15 @@ def main():
                             break
                     
                     row_data_updated = get_csv_full_info(name)
-                    stability_updated = row_data_updated.get('Stabilität', '-')
-                    min_f_updated = row_data_updated.get('Min Freq (THz)', '-')
+                    stability_updated = (row_data_updated.get('Stabilität') or '-').strip()
+                    min_f_updated = (row_data_updated.get('Min Freq (THz)') or '-').strip()
+
+                    if stability_updated not in ("STABIL", "INSTABIL") and os.path.exists(ph_out):
+                        freqs = re.findall(r"freq\s+\(\s*\d+\)\s+=\s+([0-9\.\-]+)\s+\[THz\]", open(ph_out, errors='ignore').read())
+                        if freqs:
+                            min_f_updated = min(float(x) for x in freqs)
+                            stability_updated = "STABIL" if min_f_updated > -0.05 else "INSTABIL"
+                            update_csv(name, "Fertig (Metall)", e_fermi, round(dos_val, 4), "JA", min_f=min_f_updated, stab=stability_updated)
 
                     if stability_updated == "INSTABIL":
                         break

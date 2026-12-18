@@ -307,22 +307,25 @@ def print_error_log(output_file, label="QE ERROR LOG"):
 # 2B. KI-SUPERVISOR (AUTONOM BIS Tc ÜBER FOUNDRY AGENT supraleiterAI)
 # =============================================================================
 AI_SYSTEM_INSTRUCTIONS = (
-    "Du bist der autonome physikalische HPC-Supervisor für Quantum ESPRESSO 7.6 (DFT, SCF, DOS, DFPT/Phononen, Q2R, Matdyn, Supraleiter). "
-    "DEIN ZIEL: Führe jedes geeignete Material eigenständig und physikalisch sauber bis zur berechneten kritischen Temperatur Tc (McMillan-Formel). "
-    "Analysiere CPU/RAM-Status, Laufzeit, Log-Ausschnitt und Input-Datei sorgfältig. "
-    "WICHTIGE REGELN:\n"
-    "1. Wenn in der Phononen-Phase scheinbare Instabilität (negative Frequenzen) auftritt, prüfe zuerst, ob das elektronische k-Gitter (z.B. 6x6x6 bei MgB2 / Kohn-Anomalie) oder degauss/conv_thr zu grob war. "
-    "In dem Fall liefere action='PATCH_SCF_AND_RESTART' mit einer verbesserten kompletten scf.in (z.B. dichteres k-Gitter wie 12 12 12 0 0 0, saubere Konvergenz).\n"
-    "2. Bei Crashes oder fehlendem Tc in SCF, PHONON, Q2R oder MATDYN patche gezielt die jeweilige QE-Input-Datei (action='PATCH_QE_INPUT') oder starte mit angepasster scf.in neu (action='PATCH_SCF_AND_RESTART').\n"
-    "3. Achte strikt auf physikalische Korrektheit (keine unphysikalischen Smearing- oder Cutoff-Tricks, echte Atommassen beibehalten).\n"
-    "4. Wähle action='SKIP' NUR dann, wenn ein Material physikalisch definitiv nicht zu retten ist (z.B. echte strukturelle Instabilität auch bei dichtem k-Gitter, unlösbarer Pseudopotential-Fehler oder harter Strukturkollaps).\n"
-    "Antworte AUSSCHLIESSLICH mit einem gültigen JSON-Objekt ohne zusätzlichen Text außerhalb des JSON:\n"
+    "Du bist der vollautonome HPC-Supervisor für Quantum ESPRESSO 7.6 auf einer Ubuntu 24.04 VM. "
+    "DEIN ZIEL: Löse Probleme gründlich durch eigene Recherche auf der VM und führe das Material physikalisch sauber bis zur berechneten kritischen Temperatur Tc.\n"
+    "DU HAST AKTIVE WERKZEUGE (Multi-Step-Schleife bis 10 Schritte vor deiner finalen Entscheidung):\n"
+    "- action='READ_FILE': Lies beliebige Dateien (z.B. komplettes Output-Log, All_in_One_Pipeline.py oder QE-Quellcode unter /home/marco/qe-source/...) mit 'path' sowie optional 'start_line', 'end_line' oder 'tail_lines'.\n"
+    "- action='RUN_SHELL': Führe beliebige Shell-Befehle im Job-Ordner aus ('command'), z.B. ls, grep, cat, Testläufe, QE-Quellcode prüfen/kompilieren.\n"
+    "WICHTIG: Rate NICHT blind bei Namelist-, Datei- oder Fortran-Fehlern! Nutze zuerst READ_FILE oder RUN_SHELL, um die exakte Ursache (z.B. Namelist-Variablen im QE-Quellcode oder vorhandene Dateien) zu verifizieren.\n"
+    "Wenn du die Ursache sicher kennst, gib eine finale Aktion aus: 'PATCH_QE_INPUT', 'PATCH_SCF_AND_RESTART', 'PATCH_PYTHON', 'KILL_AND_RESTART', 'WAIT' oder 'SKIP' (SKIP nur bei physikalisch unlösbarem Fall).\n"
+    "Antworte AUSSCHLIESSLICH mit einem gültigen JSON-Objekt ohne Text außerhalb des JSON:\n"
     "{\n"
-    '  "action": "WAIT" | "KILL_AND_RESTART" | "PATCH_QE_INPUT" | "PATCH_SCF_AND_RESTART" | "PATCH_PYTHON" | "SKIP",\n'
+    '  "action": "READ_FILE" | "RUN_SHELL" | "WAIT" | "KILL_AND_RESTART" | "PATCH_QE_INPUT" | "PATCH_SCF_AND_RESTART" | "PATCH_PYTHON" | "SKIP",\n'
+    '  "reason": "Kurze Begründung was du prüfst oder entscheidest",\n'
+    '  "path": "Dateipfad für READ_FILE oder null",\n'
+    '  "start_line": null,\n'
+    '  "end_line": null,\n'
+    '  "tail_lines": 200,\n'
+    '  "command": "Shell-Befehl für RUN_SHELL oder null",\n'
     '  "wait_minutes": 15,\n'
-    '  "reason": "Kurze physikalische/technische Begründung",\n'
-    '  "patched_input": "Kompletter neuer Inhalt der jeweiligen .in Datei (bei PATCH_SCF_AND_RESTART die komplette neue scf.in) oder null",\n'
-    '  "python_patch_suggestion": {"old": "exakter zu ersetzender Code aus All_in_One_Pipeline.py", "new": "neuer Code"} oder null\n'
+    '  "patched_input": "Kompletter neuer Inhalt der .in Datei oder null",\n'
+    '  "python_patch_suggestion": {"old": "exakter Code aus All_in_One_Pipeline.py", "new": "neuer Code"} oder null\n'
     "}"
 )
 
@@ -428,11 +431,70 @@ def _call_openai_fallback(user_message):
         pass
     return reply
 
+AI_MAX_INVESTIGATION_STEPS = 10
+AI_SHELL_TIMEOUT = 300
+AI_BLOCKED_COMMANDS = ("rm -rf /", "mkfs", "dd if=", ":(){", "shutdown", "reboot", "poweroff")
+
+def _execute_ai_tool(decision, work_dir):
+    act = str(decision.get("action", "")).upper()
+    if act == "READ_FILE":
+        req_path = str(decision.get("path") or "").strip()
+        if not req_path:
+            return "FEHLER: Kein 'path' angegeben."
+        full_path = req_path if os.path.isabs(req_path) else os.path.join(work_dir, req_path)
+        if not os.path.exists(full_path):
+            return f"FEHLER: Datei nicht gefunden: {full_path}"
+        try:
+            lines = open(full_path, "r", errors="ignore").read().splitlines()
+            total = len(lines)
+            start = decision.get("start_line")
+            end = decision.get("end_line")
+            tail = decision.get("tail_lines")
+            if start is not None or end is not None:
+                s = max(1, int(start or 1)) - 1
+                e = min(total, int(end or total))
+                chunk = "\n".join(f"{i+1}: {lines[i]}" for i in range(s, e))
+                header = f"DATEI {full_path} (Zeilen {s+1}-{e} von {total}):\n"
+            else:
+                n = int(tail or 200)
+                s = max(0, total - n)
+                chunk = "\n".join(f"{i+1}: {lines[i]}" for i in range(s, total))
+                header = f"DATEI {full_path} (letzte {total - s} von {total} Zeilen):\n"
+            if len(chunk) > 12000:
+                chunk = chunk[-12000:] + "\n... [auf 12000 Zeichen gekürzt; nutze start_line/end_line]"
+            return header + chunk
+        except Exception as e:
+            return f"LESEFEHLER: {e}"
+
+    if act == "RUN_SHELL":
+        cmd = str(decision.get("command") or "").strip()
+        if not cmd:
+            return "FEHLER: Kein 'command' angegeben."
+        if any(bad in cmd.lower() for bad in AI_BLOCKED_COMMANDS):
+            return f"BLOCKIERT: Sicherheitskritischer Befehl abgelehnt: {cmd}"
+        print(f"      🛠️ AI-Shell: {cmd[:140]}")
+        try:
+            res = subprocess.run(
+                cmd, shell=True, cwd=work_dir,
+                capture_output=True, text=True, timeout=AI_SHELL_TIMEOUT
+            )
+            out = (res.stdout or "") + ("\n[STDERR]\n" + res.stderr if res.stderr else "")
+            if len(out) > 12000:
+                out = out[:4000] + "\n... [Mitte gekürzt] ...\n" + out[-8000:]
+            return f"EXIT_CODE={res.returncode}\n{out.strip() or '(keine Ausgabe)'}"
+        except subprocess.TimeoutExpired:
+            return f"TIMEOUT nach {AI_SHELL_TIMEOUT}s für Befehl: {cmd}"
+        except Exception as e:
+            return f"SHELL-FEHLER: {e}"
+
+    return "Unbekanntes Tool."
+
 def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_pct=None, mem_pct=None, idle_sec=0, extra_note="", extra_file=None):
-    """Ruft supraleiterAI auf und liefert eine strukturierte Steuerentscheidung."""
+    """Multi-Step-Agent: darf Dateien lesen und Shell-Befehle ausführen, bevor er final entscheidet."""
     if not AI_ENABLED:
         return None
 
+    work_dir = os.path.dirname(os.path.abspath(input_file))
     extra_block = ""
     if extra_file and os.path.exists(extra_file) and os.path.abspath(extra_file) != os.path.abspath(input_file):
         extra_block = (
@@ -440,39 +502,58 @@ def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_
             f"{_read_file_safe(extra_file, 4000)}\n"
         )
 
-    user_message = (
+    prompt = (
         f"EREIGNIS: {event_type}\n"
         f"JOB: {job_name} | PHASE: {phase}\n"
+        f"WORK_DIR: {work_dir} | PIPELINE: {os.path.abspath(__file__)} | QE_SOURCE: /home/marco/qe-source\n"
         f"SYSTEM: CPU_Prozessbaum={cpu_pct}% | RAM={mem_pct}% | Ohne_Log_Wachstum={int(idle_sec)}s | Cores={DEFAULT_CORES}\n"
         f"HINWEIS: {extra_note}\n\n"
         f"=== AKTUELLE INPUT-DATEI ({os.path.basename(input_file)}) ===\n"
         f"{_read_file_safe(input_file)}\n"
         f"{extra_block}\n"
-        f"=== LETZTE 90 ZEILEN LOG ({os.path.basename(output_file)}) ===\n"
-        f"{_read_tail(output_file, 90)}\n\n"
+        f"=== LETZTE 120 ZEILEN LOG ({os.path.basename(output_file)}) ===\n"
+        f"{_read_tail(output_file, 120)}\n\n"
         f"{AI_SYSTEM_INSTRUCTIONS}"
     )
 
-    raw_reply = None
-    try:
-        print(f"      🤖 Frage Foundry-Agent '{AI_AGENT_NAME}' ({event_type})...")
-        raw_reply = _call_foundry_agent(user_message)
-    except Exception as e_agent:
-        print(f"      ⚠️ Foundry-Agent Auth/Aufruf fehlgeschlagen ({e_agent}) -> Nutze API-Key-Fallback...")
+    for step in range(1, AI_MAX_INVESTIGATION_STEPS + 1):
+        raw_reply = None
         try:
-            raw_reply = _call_openai_fallback(user_message)
-        except Exception as e_fb:
-            print(f"      ❌ KI-Supervisor nicht erreichbar: {e_fb}")
+            if step == 1:
+                print(f"      🤖 Frage Foundry-Agent '{AI_AGENT_NAME}' ({event_type})...")
+            raw_reply = _call_foundry_agent(prompt)
+        except Exception as e_agent:
+            print(f"      ⚠️ Foundry-Agent Aufruf fehlgeschlagen ({e_agent}) -> API-Key-Fallback...")
+            try:
+                raw_reply = _call_openai_fallback(prompt)
+            except Exception as e_fb:
+                print(f"      ❌ KI-Supervisor nicht erreichbar: {e_fb}")
+                return None
+
+        decision = _parse_ai_json(raw_reply)
+        if not decision or "action" not in decision:
+            print(f"      ⚠️ Ungültige KI-Antwort (kein JSON): {str(raw_reply)[:200]}")
             return None
 
-    decision = _parse_ai_json(raw_reply)
-    if not decision or "action" not in decision:
-        print(f"      ⚠️ Ungültige KI-Antwort (kein JSON): {str(raw_reply)[:200]}")
-        return None
+        act = str(decision.get("action", "")).upper()
+        if act in ("READ_FILE", "RUN_SHELL"):
+            print(f"      🔎 AI-Untersuchung {step}/{AI_MAX_INVESTIGATION_STEPS} [{act}]: {decision.get('reason', '-')}")
+            tool_out = _execute_ai_tool(decision, work_dir)
+            remaining = AI_MAX_INVESTIGATION_STEPS - step
+            prompt = (
+                f"=== ERGEBNIS VON {act} (Schritt {step}/{AI_MAX_INVESTIGATION_STEPS}, noch {remaining} Untersuchungsschritte frei) ===\n"
+                f"{tool_out}\n\n"
+                f"Analysiere das Ergebnis. Du darfst weiter READ_FILE/RUN_SHELL nutzen oder jetzt deine finale Entscheidung als JSON liefern."
+            )
+            continue
 
-    print(f"      🧠 KI-Entscheidung [{decision.get('action')}]: {decision.get('reason', '-')}")
-    send_notification(f"🤖 {job_name} ({phase}/{event_type}): {decision.get('action')}\n{decision.get('reason', '')}")
-    return decision
+        print(f"      🧠 KI-Entscheidung [{act}]: {decision.get('reason', '-')}")
+        send_notification(f"🤖 {job_name} ({phase}/{event_type}): {act}\n{decision.get('reason', '')}")
+        return decision
+
+    print("      ⚠️ KI-Agent hat alle Untersuchungsschritte aufgebraucht ohne finale Aktion.")
+    return None
+
 
 def apply_ai_qe_patch(input_file, patched_content):
     if not patched_content or not isinstance(patched_content, str):
@@ -1857,7 +1938,7 @@ def main():
                             print("   4️⃣  Q2R...")
                             if not os.path.exists(q2r_in):
                                 with open(q2r_in, "w") as f:
-                                    f.write(f"&input\n fildyn='{name}.dyn',\n zasr='simple',\n flfrc='{name}.fc',\n la2F=.true.\n/\n")
+                                    f.write(f"&input\n zasr='simple',\n flfrc='{name}.fc',\n la2F=.true.\n/\n")
                             with open(q2r_in, "r") as fi, open(q2r_out, "w") as fo:
                                 subprocess.run([Q2R_EXE], stdin=fi, stdout=fo, stderr=subprocess.STDOUT, cwd=work_dir)
 
@@ -1889,7 +1970,7 @@ def main():
                             print("   5️⃣  Matdyn...")
                             if not os.path.exists(matdyn_in):
                                 with open(matdyn_in, "w") as f:
-                                    f.write(f"&input\n asr='simple',\n flfrc='{name}.fc',\n flfrq='{name}.freq',\n fildyn='{name}.dyn',\n dos=.true.,\n fildos='{name}.phdos',\n la2F=.true.,\n nk1=10, nk2=10, nk3=10\n/\n")
+                                    f.write(f"&input\n asr='simple',\n flfrc='{name}.fc',\n flfrq='{name}.freq',\n dos=.true.,\n fldos='{name}.phdos',\n la2F=.true.,\n nk1=10, nk2=10, nk3=10\n/\n")
                             with open(matdyn_in, "r") as fi, open(matdyn_out, "w") as fo:
                                 subprocess.run([MATDYN_EXE], stdin=fi, stdout=fo, stderr=subprocess.STDOUT, cwd=work_dir)
 
@@ -1924,7 +2005,7 @@ def main():
                                 mc += "\n" + open(lam_file, 'r', errors='ignore').read()
                             if "JOB DONE" in mc:
                                 ml = re.search(r"lambda\s*=\s*([0-9\.]+)", mc)
-                                mw = re.search(r"omega_log\s*=\s*([0-9\.]+)", mc)
+                                mw = re.search(r"omega_(?:log|ln)[^0-9\n]*([0-9\.]+)", mc, re.IGNORECASE)
                                 if ml and mw:
                                     lam = ml.group(1)
                                     wlog = mw.group(1)

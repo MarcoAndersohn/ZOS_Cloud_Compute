@@ -92,7 +92,7 @@ AI_CONVERSATION_FILE = "/home/marco/.supraleiter_agent_conversation"
 AI_HISTORY_FALLBACK_FILE = "/home/marco/.supraleiter_agent_history.json"
 AI_IDLE_CHECK_SECONDS = 600        # 10 Min: CPU < 5% und kein Log-Fortschritt -> KI fragen
 AI_STALL_CHECK_SECONDS = 1800      # 30 Min: Kein Log-Fortschritt trotz CPU -> KI fragen
-MAX_AI_PATCHES_PER_JOB = 5         # Agent darf bis zu 5x pro Material iterieren, bis Tc steht
+MAX_AI_PATCHES_PER_JOB = 15         # Agent darf bis zu 5x pro Material iterieren, bis Tc steht
 ALLOW_AUTO_PYTHON_PATCH = False    # False = speichert Code-Patch sicher als Datei; True = patcht nach AST-Prüfung
 
 FORCE_RETRY_LIST = []
@@ -162,9 +162,9 @@ def _post_telegram(text):
     except Exception:
         return False
 
-def flush_telegram_queue():
+def flush_telegram_queue(force=False):
     """Sendet alle gepufferten Nacht-Nachrichten, sobald die Nachtruhe vorbei ist."""
-    if is_quiet_hours() or not os.path.exists(TELEGRAM_QUEUE_FILE):
+    if (not force and is_quiet_hours()) or not os.path.exists(TELEGRAM_QUEUE_FILE):
         return
     try:
         with open(TELEGRAM_QUEUE_FILE, "r", encoding="utf-8") as f:
@@ -190,11 +190,11 @@ def flush_telegram_queue():
     except Exception as e:
         print(f"⚠️ Telegram-Queue Flush Fehler: {e}")
 
-def send_notification(message):
+def send_notification(message, force=False):
     if not TELEGRAM_TOKEN:
         return
     timestamp = _get_berlin_now().strftime("%H:%M")
-    if is_quiet_hours():
+    if is_quiet_hours() and not force:
         try:
             with open(TELEGRAM_QUEUE_FILE, "a", encoding="utf-8") as f:
                 f.write(f"[{timestamp}] {message}\n")
@@ -205,7 +205,7 @@ def send_notification(message):
             print(f"⚠️ Konnte Telegram-Nachricht nicht puffern: {e}")
         return
 
-    flush_telegram_queue()
+    flush_telegram_queue(force=force)
     _post_telegram(f"🛡️ HPC: {message}")
 
 def set_logic_app_state(state="Enabled"):
@@ -1940,7 +1940,7 @@ def main():
                     update_csv(name, f"ERROR (Python: {str(job_err)[:30]})")
                     break
 
-        send_notification("🎉 Alle Jobs erledigt.")
+        send_notification("🎉 Alle Jobs erledigt – VM wird jetzt deallokiert.", force=True)
         
         with open(SIGNAL_FILE, "w") as f: f.write(f"Status: Fertig\nTimestamp: {time.ctime()}")
         git_sync("🏁 Finaler Sync vor Shutdown (Erfolgreich)")
@@ -1960,7 +1960,7 @@ def main():
         full_error = f"\n\n🚨 KRITISCHER ABSTURZ ({datetime.now()})\n{e}\n{traceback.format_exc()}\n"
         print(full_error)
         git_sync("🚨 Notfall Sync nach Skript-Absturz")
-        send_notification(f"🚨 KRITISCHER FEHLER: {e} -> Shutdown.")
+        send_notification(f"🚨 KRITISCHER FEHLER: {e} -> VM wird deallokiert.", force=True)
         
         set_logic_app_state("Disabled")
         print("🛑 Deallokiere VM über Azure CLI nach Crash...")

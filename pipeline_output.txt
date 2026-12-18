@@ -5102,3 +5102,52 @@ To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
 
       🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
       ✅ System-RAM und Prozesse sind sauber.
+To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
+   e885fa0a..dcf3b410  main -> main
+⏩ Überspringe 00_TEST_MgB2 (Bereits vollständig analysiert, STABIL, Tc=140.371K)
+
+💎 Job: 01_BENCH_Cu
+      📉 Setze RAM-Strategie: Standard (david, mix=6, diago_david_ndim=2)
+   1️⃣  SCF (8 Cores, OOM-Lvl 0)
+      🆕 Kein gültiger Speicherstand gefunden -> Starte von vorne (From Scratch).
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PWSCF (from_scratch, 8 Cores)...
+   🔄 vc-relax fertig -> starte sauberen finalen SCF (la2F=.true.) auf entspannter Geometrie...
+      📉 Setze RAM-Strategie: Standard (david, mix=6, diago_david_ndim=2)
+   1️⃣  SCF (8 Cores, OOM-Lvl 0)
+      🆕 Kein gültiger Speicherstand gefunden -> Starte von vorne (From Scratch).
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PWSCF (from_scratch, 8 Cores)...
+   ✅ Finaler sauberer SCF abgeschlossen.
+   ⚡ Metall (DOS=0.333). Berechne Phononen...
+   🔍 PHASE 1: Stabilitätsanalyse für 01_BENCH_Cu...
+      🧠 Erbe Kernanzahl von SCF, Starte Phase 1 mit 8 Core(s).
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PHONONEN (Cores: 8)...
+   ⚠️ Negative Phononenfrequenz erkannt (Min Freq: -0.725431 THz). Frage supraleiterAI zur Prüfung...
+      🤖 Frage Foundry-Agent 'supraleiterAI' (PHONON_UNSTABLE_CHECK)...
+      🔎 AI-Untersuchung 1/20 [RUN_SHELL]: Prüfe die tatsächlichen Phonon-Frequenzen aus dem ph.out, um zu verstehen, ob die negative Frequenz ein numerisches Artefakt (z.B. akustischer Mode bei Gamma) oder eine echte Instabilität ist. Cu (fcc) sollte stabil sein.
+      🛠️ AI-Shell: grep -E '(freq|omega|THz|cm-1|mode|Diagonal|lambda|Representation|q =|Frequencies|freq.*THz)' /home/marco/ZOS_Cloud_Compute/RUN_01_BENCH_Cu/
+      🔎 AI-Untersuchung 2/20 [RUN_SHELL]: Prüfe SCF-Konvergenz (finale Energien) und ob asr in ph.in gesetzt wurde. Prüfe auch, ob forces im SCF sauber konvergiert sind.
+      🛠️ AI-Shell: grep -E '(total energy|estimated scf accuracy|bfgs|force|Total force|asr|alpha_mix|convergence|CONVERGED|End of self-consistent)' /home/marc
+      🔎 AI-Untersuchung 3/20 [RUN_SHELL]: Suche in der Pipeline, wie die Phonon-Stabilität geprüft wird und ob asr in ph.in geschrieben wird.
+      🛠️ AI-Shell: grep -n 'asr\|min_freq\|min_f\|THz\|Stabilität\|stability\|unstab\|PHONON_UNSTABLE' /home/marco/ZOS_Cloud_Compute/All_in_One_Pipeline.py | h
+      🔎 AI-Untersuchung 4/20 [RUN_SHELL]: Prüfe im QE-Quellcode, ob asr in ph.x (inputph) unterstützt wird oder nur in matdyn.
+      🛠️ AI-Shell: grep -rn 'asr' /home/marco/qe-source/PHonon/ 2>/dev/null | grep -i 'asr' | head -20; echo '==='; grep -rn "asr" /home/marco/qe-source/Module
+      🔎 AI-Untersuchung 5/20 [RUN_SHELL]: Prüfe, ob asr als Boolean im inputph-Namelist definiert ist und ob 'simple' auch akzeptiert wird.
+      🛠️ AI-Shell: grep -rn 'asr' /home/marco/qe-source/PHonon/Gamma/cg_readin.f90; echo '==='; grep -rn "asr" /home/marco/qe-source/PHonon/PH/ 2>/dev/null | h
+      🔎 AI-Untersuchung 6/20 [RUN_SHELL]: Teste, ob asr=.true. in ph.in funktioniert, indem wir prüfen, ob ph.x den Parameter akzeptiert. Auch: Prüfe das q-Gitter nq1/2/3=2 - das ist sehr grob! Bei einem 2x2x2 q-Gitter ist die Fourier-Interpolation für akustische Moden bei Gamma sehr ungenau.
+      🛠️ AI-Shell: echo 'nq1=2, nq2=2, nq3=2 ist extrem grob fuer Phononen!'; echo 'Das q-Gitter sollte mindestens 4x4x4 sein.'; echo '==='; grep -rn 'nq1\|nq2
+      🔎 AI-Untersuchung 7/20 [RUN_SHELL]: Erstelle eine Test-ph.in mit asr=.true. und führe ph.x im Cu-Ordner kurz aus, um zu sehen ob der Parameter akzeptiert wird.
+      🛠️ AI-Shell: cd /home/marco/ZOS_Cloud_Compute/RUN_01_BENCH_Cu && cat > test_ph.in << 'EOF'
+Phonons
+&INPUTPH
+ tr2_ph=1.0d-14,
+ prefix='Cu',
+ outdir='./tmp
+      🧠 KI-Entscheidung [PATCH_QE_INPUT]: Cu hat nur akustische Moden (1 Atom). Die negative Frequenz (-0.725 THz) bei Gamma ist ein reines ASR-Artefakt. Füge asr=.true. in ph.in ein, um die akustische Summenregel zu erzwingen. Dies ist der physikalisch korrekte Fix, bestätigt durch QE-Quellcode (cg_readin.f90).
+      🌙 Nachtruhe (23:01): Telegram-Nachricht gepuffert.
+      🩹 KI-Patch erfolgreich in ph.in geschrieben (Backup erstellt).

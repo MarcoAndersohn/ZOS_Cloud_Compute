@@ -431,7 +431,8 @@ def _call_openai_fallback(user_message):
         pass
     return reply
 
-AI_MAX_INVESTIGATION_STEPS = 10
+AI_MAX_INVESTIGATION_STEPS = 15
+NO_SKIP_JOBS = {"00_TEST_MgB2"}
 AI_SHELL_TIMEOUT = 300
 AI_BLOCKED_COMMANDS = ("rm -rf /", "mkfs", "dd if=", ":(){", "shutdown", "reboot", "poweroff")
 
@@ -546,6 +547,19 @@ def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_
                 f"Analysiere das Ergebnis. Du darfst weiter READ_FILE/RUN_SHELL nutzen oder jetzt deine finale Entscheidung als JSON liefern."
             )
             continue
+
+        if act == "SKIP":
+            must_not_skip = (job_name in NO_SKIP_JOBS)
+            too_lazy = (step <= 2)
+            if (must_not_skip or too_lazy) and step < AI_MAX_INVESTIGATION_STEPS:
+                print(f"      🚫 AI wollte zu früh SKIPpen (Schritt {step}) -> Schicke Agent zurück in die Forschung!")
+                prompt = (
+                    f"ABGELEHNT: SKIP ist hier NICHT erlaubt "
+                    f"({'Referenz-Supraleiter – jeder Fehler ist ein technischer Pipeline-/QE-Bug' if must_not_skip else 'du hast noch nicht mit READ_FILE/RUN_SHELL untersucht'}).\n"
+                    f"Nutze JETZT RUN_SHELL oder READ_FILE: Suche z.B. mit grep die exakte Fehlermeldung im QE-Quellcode (/home/marco/qe-source/), "
+                    f"prüfe die vorhandenen Dateien im WORK_DIR ({work_dir}) und teste deinen Fix direkt per RUN_SHELL, bevor du PATCH_QE_INPUT oder PATCH_PYTHON zurückgibst!"
+                )
+                continue
 
         print(f"      🧠 KI-Entscheidung [{act}]: {decision.get('reason', '-')}")
         send_notification(f"🤖 {job_name} ({phase}/{event_type}): {act}\n{decision.get('reason', '')}")

@@ -4122,3 +4122,94 @@ To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
 
       🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
       ✅ System-RAM und Prozesse sind sauber.
+To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
+   a3ca0fe1..ae1aa91e  main -> main
+
+💎 Job: 00_TEST_MgB2
+✅ 00_TEST_MgB2 SCF und Wellenfunktionen sind vollständig vorhanden.
+   ⚡ Metall (DOS=0.603). Berechne Phononen...
+   ⚛️ PHASE 2: Berechne Elektron-Phonon-Kopplung...
+      🧠 Erbe Kernanzahl von SCF, Starte Phase 2 mit 8 Core(s).
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PHONONEN (Cores: 8)...
+   4️⃣  Q2R...
+   5️⃣  Matdyn...
+      ❌ Matdyn fehlgeschlagen!
+      --- MATDYN ERROR LOG ---
+      Program MATDYN v.7.6 starts on 18Dec2026 at 20: 3:49 
+      
+           This program is part of the open-source Quantum ESPRESSO suite
+           for quantum simulation of materials; please cite
+               "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+               "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+               "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+                URL http://www.quantum-espresso.org", 
+           in publications or presentations arising from this work. More details at
+           http://www.quantum-espresso.org/quote
+      
+           Parallel version (MPI), running on     1 processors
+      
+           MPI processes distributed on     1 nodes
+           62545 MiB available memory on the printing compute node when the environment starts
+      
+      
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine matdyn (5010):
+           reading input namelist
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+      --------------------
+      🤖 Frage Foundry-Agent 'supraleiterAI' (MATDYN_CRASH)...
+      🧠 KI-Entscheidung [PATCH_QE_INPUT]: Matdyn liest die Namelist nicht korrekt. la2F=.true. gehört nicht in matdyn.in – a2F wird in Q2R berechnet, nicht in Matdyn. Entferne la2F und korrigiere die Eingabe auf reine Phononendispersion und DOS (ohne el-ph).
+      🩹 KI-Patch erfolgreich in matdyn.in geschrieben (Backup erstellt).
+
+💎 Job: 00_TEST_MgB2 (AI-Runde 1/15)
+✅ 00_TEST_MgB2 SCF und Wellenfunktionen sind vollständig vorhanden.
+   ⚡ Metall (DOS=0.603). Berechne Phononen...
+   5️⃣  Matdyn...
+      ❌ Matdyn fehlgeschlagen!
+      --- MATDYN ERROR LOG ---
+      Program MATDYN v.7.6 starts on 18Dec2026 at 20: 3:54 
+      
+           This program is part of the open-source Quantum ESPRESSO suite
+           for quantum simulation of materials; please cite
+               "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+               "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+               "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+                URL http://www.quantum-espresso.org", 
+           in publications or presentations arising from this work. More details at
+           http://www.quantum-espresso.org/quote
+      
+           Parallel version (MPI), running on     1 processors
+      
+           MPI processes distributed on     1 nodes
+           62528 MiB available memory on the printing compute node when the environment starts
+      
+      
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine matdyn (5010):
+           reading input namelist
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+      --------------------
+      🤖 Frage Foundry-Agent 'supraleiterAI' (MATDYN_CRASH)...
+      🧠 KI-Entscheidung [PATCH_PYTHON]: Matdyn meldet 'reading input namelist' Fehler – dies kann auftreten wenn die Namelist-Zeilen nicht mit &INPUT (Großschreibung) beginnen. In QE 7.6 muss die Matdyn-Namelist mit '&INPUT' (nicht '&input') geöffnet werden. Zusätzlich prüfen: die q2r.in hat ebenfalls 'la2F=.true.' was zum Fehler 'gammaq2r (1): problem opening file elph_dir/a2Fq2r.51.1' führen wird, da kein el-ph Lauf vorher stattfand. Beides muss in der Pipeline korrigiert werden.

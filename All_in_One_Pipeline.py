@@ -517,6 +517,7 @@ def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_
         f"{AI_SYSTEM_INSTRUCTIONS}"
     )
 
+    bad_json_streak = 0
     for step in range(1, AI_MAX_INVESTIGATION_STEPS + 1):
         raw_reply = None
         try:
@@ -533,14 +534,26 @@ def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_
 
         decision = _parse_ai_json(raw_reply)
         if not decision or "action" not in decision:
-            print(f"      ⚠️ Ungültige/abgeschnittene KI-Antwort in Schritt {step} -> fordere kompaktes JSON an...")
-            if step < AI_MAX_INVESTIGATION_STEPS:
-                prompt = (
-                    "Deine letzte Antwort war abgeschnitten oder kein gueltiges JSON. "
-                    "Halte 'reason' und 'command' KURZ (keine langen Einzeiler!) und antworte erneut als vollstaendiges, gueltiges JSON-Objekt."
-                )
-                continue
-            return None
+            bad_json_streak += 1
+            print(f"      ⚠️ Ungültige KI-Antwort in Schritt {step} ({bad_json_streak}/3): {repr(str(raw_reply)[:300])}")
+            if bad_json_streak == 2:
+                try:
+                    fb_reply = _call_openai_fallback(prompt)
+                    decision = _parse_ai_json(fb_reply)
+                    if decision and "action" in decision:
+                        bad_json_streak = 0
+                except Exception as e_fb:
+                    print(f"      ⚠️ JSON-Fallback fehlgeschlagen: {e_fb}")
+            if not decision or "action" not in decision:
+                if bad_json_streak < 3 and step < AI_MAX_INVESTIGATION_STEPS:
+                    prompt = (
+                        "Deine letzte Antwort war leer, abgeschnitten oder kein gueltiges JSON. "
+                        "Antworte AUSSCHLIESSLICH mit einem kurzen, vollstaendigen JSON-Objekt."
+                    )
+                    continue
+                return None
+        else:
+            bad_json_streak = 0
 
         act = str(decision.get("action", "")).upper()
         if act in ("READ_FILE", "RUN_SHELL"):
@@ -1967,7 +1980,7 @@ def main():
                             print("   4️⃣  Q2R...")
                             if not os.path.exists(q2r_in):
                                 with open(q2r_in, "w") as f:
-                                    f.write(f"&input\n zasr='simple',\n flfrc='{name}.fc',\n la2F=.true.\n/\n")
+                                    f.write(f"&input\n fildyn='{name}.dyn',\n zasr='simple',\n flfrc='{name}.fc',\n la2F=.true.\n/\n")
                             with open(q2r_in, "r") as fi, open(q2r_out, "w") as fo:
                                 subprocess.run([Q2R_EXE], stdin=fi, stdout=fo, stderr=subprocess.STDOUT, cwd=work_dir)
 

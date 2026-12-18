@@ -316,7 +316,7 @@ AI_SYSTEM_INSTRUCTIONS = (
     "WICHTIG ZU FIXES: Wenn eine QE-Fortran-Datei (/home/marco/qe-source/...) gepatcht und neu kompiliert werden muss, mache das DIREKT per RUN_SHELL und teste danach per RUN_SHELL (z.B. matdyn.x < matdyn.in), ob JOB DONE erscheint! Nutze PATCH_PYTHON AUSSCHLIESSLICH fuer echte Aenderungen an All_in_One_Pipeline.py mit den Schluesseln old und new. Wenn du die Ursache sicher kennst und getestet hast, gib eine finale Aktion aus: 'PATCH_QE_INPUT', 'PATCH_SCF_AND_RESTART', 'PATCH_PYTHON', 'KILL_AND_RESTART', 'WAIT' oder 'SKIP' (SKIP nur bei physikalisch unlösbarem Fall).\n"
     "Antworte AUSSCHLIESSLICH mit einem gültigen JSON-Objekt ohne Text außerhalb des JSON:\n"
     "{\n"
-    '  "action": "READ_FILE" | "RUN_SHELL" | "WAIT" | "KILL_AND_RESTART" | "PATCH_QE_INPUT" | "PATCH_SCF_AND_RESTART" | "PATCH_PYTHON" | "SKIP",\n'
+    '  "action": "READ_FILE" | "RUN_SHELL" | "RETRY_STEP" | "RESTART_PHONON" | "WAIT" | "KILL_AND_RESTART" | "PATCH_QE_INPUT" | "PATCH_SCF_AND_RESTART" | "PATCH_PYTHON" | "SKIP",\n'
     '  "reason": "Kurze Begründung was du prüfst oder entscheidest",\n'
     '  "path": "Dateipfad für READ_FILE oder null",\n'
     '  "start_line": null,\n'
@@ -580,10 +580,39 @@ def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_
                 )
                 continue
 
+        if act == "PATCH_QE_INPUT" and not str(decision.get("patched_input") or "").strip():
+            if step < AI_MAX_INVESTIGATION_STEPS:
+                print(f"      🚫 PATCH_QE_INPUT ohne patched_input in Schritt {step} -> zurueck an Agenten!")
+                prompt = (
+                    "ABGELEHNT: Du hast PATCH_QE_INPUT gewaehlt, aber 'patched_input' war leer. "
+                    "Entweder liefere den vollstaendigen neuen Dateiinhalt in 'patched_input', ODER loese das Problem per RUN_SHELL "
+                    "und gib danach 'RETRY_STEP' (aktuellen Schritt neu laufen lassen) oder 'RESTART_PHONON' (Phononen sauber neu rechnen) zurueck."
+                )
+                continue
+
         print(f"      🧠 KI-Entscheidung [{act}]: {decision.get('reason', '-')}")
         send_notification(f"🤖 {job_name} ({phase}/{event_type}): {act}\n{decision.get('reason', '')}")
+
         if act == "PATCH_PYTHON":
             handle_ai_python_patch(job_name, decision.get("python_patch_suggestion"))
+        elif act == "RESTART_PHONON":
+            print("      🔄 AI loest sauberen Phonon-Neustart aus (loesche ph.out, *.dyn*, tmp/_ph0, elph_dir, q2r/matdyn)...")
+            for p in [os.path.join(work_dir, "ph.out"), os.path.join(work_dir, "q2r.out"), os.path.join(work_dir, "matdyn.out")]:
+                if os.path.exists(p): os.remove(p)
+            for p in glob.glob(os.path.join(work_dir, "*.dyn*")) + glob.glob(os.path.join(work_dir, "*.fc*")):
+                try: os.remove(p)
+                except: pass
+            shutil.rmtree(os.path.join(work_dir, "tmp", "_ph0"), ignore_errors=True)
+            shutil.rmtree(os.path.join(work_dir, "elph_dir"), ignore_errors=True)
+            if os.path.exists(input_file):
+                decision["action"] = "PATCH_QE_INPUT"
+                decision["patched_input"] = open(input_file, "r", errors="ignore").read()
+        elif act == "RETRY_STEP":
+            if os.path.exists(output_file) and "JOB DONE" not in open(output_file, errors="ignore").read():
+                os.remove(output_file)
+            if os.path.exists(input_file):
+                decision["action"] = "PATCH_QE_INPUT"
+                decision["patched_input"] = open(input_file, "r", errors="ignore").read()
         return decision
 
     print("      ⚠️ KI-Agent hat alle Untersuchungsschritte aufgebraucht ohne finale Aktion.")
@@ -647,6 +676,154 @@ def handle_ai_python_patch(job_name, suggestion):
                 print("      ⚠️ Auto-Python-Patch nicht anwendbar (Target-Block nicht gefunden oder unvollständig)."); return False
         except SyntaxError as se:
             print(f"      ⚠️ Auto-Python-Patch wegen Syntaxfehler verworfen: {se}")
+
+
+def ensure_clean_scf_after_vcrelax(name, work_dir, scf_in, scf_out):
+    """Nach vc-relax zwingend einen sauberen SCF auf der entspannten Struktur rechnen,
+    damit ph.x, q2r.x und matdyn.x exakt konsistente Gittervektoren & a2Fsave erhalten."""
+    marker = os.path.join(work_dir, ".final_scf_done")
+    if os.path.exists(marker) or not os.path.exists(scf_in) or not os.path.exists(scf_out):
+        return True
+
+    in_txt = open(scf_in, "r", errors="ignore").read()
+    if not re.search(r"calculation\s*=\s*['\"]vc-relax['\"]", in_txt, re.IGNORECASE):
+        return True
+
+    out_txt = open(scf_out, "r", errors="ignore").read()
+    coords = re.findall(r"Begin final coordinates(.*?)End final coordinates", out_txt, re.DOTALL)
+    if not coords:
+        return True
+    final_block = coords[-1]
+
+    cell_m = re.search(
+        r"CELL_PARAMETERS\s*\(([^)]+)\)\s*\n((?:[ \t]*[-+0-9.eEdD]+[ \t]+[-+0-9.eEdD]+[ \t]+[-+0-9.eEdD]+[ \t]*\n){3})",
+        final_block, re.IGNORECASE
+    )
+    pos_m = re.search(
+        r"(ATOMIC_POSITIONS\s*\([^)]+\)\s*\n(?:[ \t]*[A-Za-z0-9_]+[ \t]+[-+0-9.eEdD]+[ \t]+[-+0-9.eEdD]+[ \t]+[-+0-9.eEdD]+[^\n]*\n)+)",
+        final_block, re.IGNORECASE
+    )
+    if not cell_m or not pos_m:
+        print("      ⚠️ Konnte entspannte Koordinaten aus vc-relax nicht parsen – ueberspringe finalen SCF.")
+        return True
+
+    print("   🔄 vc-relax fertig -> starte sauberen finalen SCF (la2F=.true.) auf entspannter Geometrie...")
+    shutil.copy(scf_in, os.path.join(work_dir, "scf_vcrelax.in"))
+    shutil.copy(scf_out, os.path.join(work_dir, "scf_vcrelax.out"))
+
+    unit_str = cell_m.group(1).lower()
+    scale = 1.0
+    if "alat" in unit_str:
+        am = re.search(r"=\s*([-+0-9.eEdD]+)", unit_str)
+        if am:
+            scale = float(am.group(1).replace("d", "e"))
+    elif "angstrom" in unit_str:
+        scale = 1.889726125
+
+    vecs = [
+        [float(x.replace("d", "e")) * scale for x in line.split()[:3]]
+        for line in cell_m.group(2).strip().splitlines()
+    ]
+
+    new_in = re.sub(r"calculation\s*=\s*['\"]vc-relax['\"]", "calculation = 'scf'", in_txt, flags=re.IGNORECASE)
+    new_in = re.sub(r"&(?:IONS|CELL)\b.*?/", "", new_in, flags=re.IGNORECASE | re.DOTALL)
+    if "la2f" not in new_in.lower():
+        new_in = new_in.replace("&SYSTEM", "&SYSTEM\n la2F = .true.,")
+
+    ibrav_m = re.search(r"ibrav\s*=\s*(\d+)", new_in, re.IGNORECASE)
+    ibrav_val = int(ibrav_m.group(1)) if ibrav_m else 0
+
+    if ibrav_val == 4:
+        a_bohr = math.sqrt(sum(x * x for x in vecs[0]))
+        c_bohr = math.sqrt(sum(x * x for x in vecs[2]))
+        new_in = re.sub(r"celldm\(1\)\s*=\s*[-+0-9.eEdD]+", f"celldm(1) = {a_bohr:.8f}", new_in, flags=re.IGNORECASE)
+        new_in = re.sub(r"celldm\(3\)\s*=\s*[-+0-9.eEdD]+", f"celldm(3) = {(c_bohr / a_bohr):.8f}", new_in, flags=re.IGNORECASE)
+    else:
+        bohr_cell = "CELL_PARAMETERS (bohr)\n" + "".join(
+            f"  {v[0]:.10f}  {v[1]:.10f}  {v[2]:.10f}\n" for v in vecs
+        )
+        new_in = re.sub(r"ibrav\s*=\s*\d+", "ibrav = 0", new_in, flags=re.IGNORECASE)
+        new_in = re.sub(r"^\s*(?:celldm\(\d+\)|A|B|C|cosAB|cosAC|cosBC)\s*=[^\n]*\n", "", new_in, flags=re.IGNORECASE | re.MULTILINE)
+        if re.search(r"CELL_PARAMETERS", new_in, re.IGNORECASE):
+            new_in = re.sub(
+                r"CELL_PARAMETERS[^\n]*\n(?:[ \t]*[-+0-9.eEdD]+[ \t]+[-+0-9.eEdD]+[ \t]+[-+0-9.eEdD]+[ \t]*\n){3}",
+                bohr_cell, new_in, flags=re.IGNORECASE
+            )
+        else:
+            new_in = new_in.rstrip() + "\n" + bohr_cell
+
+    relaxed_pos = pos_m.group(1).strip() + "\n"
+    new_in = re.sub(
+        r"ATOMIC_POSITIONS[^\n]*\n(?:[ \t]*[A-Za-z0-9_]+[ \t]+[-+0-9.eEdD]+[ \t]+[-+0-9.eEdD]+[ \t]+[-+0-9.eEdD]+[^\n]*\n)+",
+        relaxed_pos, new_in, flags=re.IGNORECASE
+    )
+
+    with open(scf_in, "w") as f:
+        f.write(new_in)
+
+    shutil.rmtree(os.path.join(work_dir, "tmp"), ignore_errors=True)
+    if os.path.exists(scf_out):
+        os.remove(scf_out)
+
+    res = run_scf_block(name, work_dir, scf_in, scf_out)
+    if res == "DONE":
+        open(marker, "w").write("OK\n")
+        print("   ✅ Finaler sauberer SCF abgeschlossen.")
+        return True
+    print(f"   ❌ Finaler sauberer SCF fehlgeschlagen ({res}).")
+    return False
+
+
+def compute_elph_from_a2f_files(work_dir):
+    """Integriert lambda und omega_log (K) direkt aus matdyn a2F.dos*-Dateien."""
+    files = sorted(
+        glob.glob(os.path.join(work_dir, "a2F.dos*")),
+        key=lambda p: int(re.search(r"(\d+)$", p).group(1)) if re.search(r"(\d+)$", p) else 999
+    )
+    if not files:
+        return "-", "-"
+    target = files[len(files) // 2]
+    ws, vals = [], []
+    for line in open(target, "r", errors="ignore"):
+        s = line.strip()
+        if not s or s.startswith("#") or "lambda" in s.lower():
+            continue
+        parts = s.split()
+        if len(parts) >= 2:
+            try:
+                w = float(parts[0].replace("D", "E").replace("d", "e"))
+                a2f = float(parts[1].replace("D", "E").replace("d", "e"))
+                if w > 1e-6 and a2f >= 0.0:
+                    ws.append(w)
+                    vals.append(a2f)
+            except Exception:
+                continue
+    if len(ws) < 5:
+        return "-", "-"
+    lam = 0.0
+    log_num = 0.0
+    for i in range(len(ws) - 1):
+        dw = ws[i + 1] - ws[i]
+        if dw <= 0:
+            continue
+        f1 = vals[i] / ws[i]
+        f2 = vals[i + 1] / ws[i + 1]
+        lam += (f1 + f2) * dw
+        log_num += (f1 * math.log(ws[i]) + f2 * math.log(ws[i + 1])) * dw
+    if lam <= 1e-6:
+        return "-", "-"
+    wlog_raw = math.exp(log_num / lam)
+    w_max = max(ws)
+    if w_max < 0.2:
+        factor = 157887.66   # Ry -> K
+    elif w_max < 150.0:
+        factor = 47.9924     # THz -> K
+    else:
+        factor = 1.43878     # cm^-1 -> K
+    wlog_K = wlog_raw * factor
+    print(f"      📊 Aus {os.path.basename(target)} integriert: lambda={lam:.4f}, omega_log={wlog_K:.2f} K")
+    return f"{lam:.4f}", f"{wlog_K:.2f}"
+
 
 def berechne_tc(omega_log_K, lambda_ep, mu_star=0.13):
     try:

@@ -3088,3 +3088,65 @@ To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
       🤖 Frage Foundry-Agent 'supraleiterAI' (PHONON_FINAL_CRASH_HARD)...
       🧠 KI-Entscheidung [PATCH_QE_INPUT]: ldisp=.false. erfordert manuelle Angabe von xq. Kein xq gesetzt → Abbruch in phq_readin. Korrigiere auf ldisp=.true. mit dichtem q-Gitter (4x4x4) und verwende electron_phonon='simple' zur Stabilität.
       🩹 KI-Patch erfolgreich in ph.in geschrieben (Backup erstellt).
+To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
+   f061b8be..e6cc7325  main -> main
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PHONONEN (Cores: 8)...
+      ⚠️ Phonon Crash/OOM! (Phase: El-Ph)
+      --- PHONON ERROR LOG ---
+      #6  0x5851caf56571 in phqscf_
+      	at /home/marco/qe-source/PHonon/PH/phqscf.f90:114
+      #5  0x651813c368e6 in solve_linter_
+      	at /home/marco/qe-source/PHonon/PH/solve_linter.f90:296
+      #7  0x5b50acda22a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #8  0x6111032e61aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x6111032e605e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #7  0x5773307b22a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #7  0x5851caee02a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #6  0x61b5cba52571 in phqscf_
+      	at /home/marco/qe-source/PHonon/PH/phqscf.f90:114
+      #8  0x5b50acd9b1aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x5b50acd9b05e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #8  0x5773307ab1aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x5773307ab05e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #8  0x5851caed91aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x5851caed905e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #7  0x61b5cb9dc2a6 in do_phonon_
+      #6  0x651813c23571 in phqscf_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      #8  0x61b5cb9d51aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x61b5cb9d505e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      	at /home/marco/qe-source/PHonon/PH/phqscf.f90:114
+      #7  0x651813bad2a6 in do_phonon_
+      	at /home/marco/qe-source/PHonon/PH/do_phonon.f90:119
+      #8  0x651813ba61aa in phonon
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:78
+      #9  0x651813ba605e in main
+      	at /home/marco/qe-source/PHonon/PH/phonon.f90:43
+      --------------------------------------------------------------------------
+      Primary job  terminated normally, but 1 process returned
+      a non-zero exit code. Per user-direction, the job has been aborted.
+      --------------------------------------------------------------------------
+      --------------------------------------------------------------------------
+      mpirun noticed that process rank 4 with PID 0 on node Supraleiter-HPC-Knoten exited on signal 11 (Segmentation fault).
+      --------------------------------------------------------------------------
+      --------------------
+      🛡️ Phonon-Recovery, Versuch 3/3
+      🤖 Frage Foundry-Agent 'supraleiterAI' (PHONON_FINAL_CRASH_HARD)...
+      🧠 KI-Entscheidung [PATCH_SCF_AND_RESTART]: Wiederholter Segfault im Electron-Phonon-Teil (elphon.f90) auch mit electron_phonon='simple'. Der vc-relax SCF-Lauf erzeugt möglicherweise leicht verzerrte oder numerisch instabile Wellenfunktionen. Wechsle zu einem zweistufigen Verfahren: erst 'scf' statt 'vc-relax' mit festen relaxierten Gitterparametern (wenn verfügbar) und nutze nur 8 parallele MPI-Prozesse mit 1 Thread (kein OpenMP) um MPI-Stapelüberlauf zu vermeiden. Entferne electron_phonon='simple' und lasse Phonon standardmäßig ohne el-ph rechnen (reine Dynamik), dann el-ph separat per q2r/matdyn.
+      🩹 KI-Patch erfolgreich in scf.in geschrieben (Backup erstellt).

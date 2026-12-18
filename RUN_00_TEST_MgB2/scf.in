@@ -1,5 +1,5 @@
 &CONTROL
-  calculation = 'vc-relax'
+  calculation = 'scf'
   prefix = 'MgB2'
   outdir = './tmp/'
   pseudo_dir = '/home/marco/ZOS_Cloud_Compute/pseudo/'
@@ -25,13 +25,6 @@
   diagonalization = 'david'
   conv_thr = 1.0d-8
   mixing_beta = 0.7
-/
-&IONS
-  ion_dynamics = 'bfgs'
-/
-&CELL
-  cell_dynamics = 'bfgs'
-  press = 0.0
 /
 ATOMIC_SPECIES
   Mg  24.3050  Mg.UPF

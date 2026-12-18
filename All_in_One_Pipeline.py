@@ -1738,6 +1738,7 @@ def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, do
                 f" outdir='./tmp',\n"
                 f" fildyn='{name}.dyn',\n"
                 f" ldisp=.true.,\n"
+                f" asr=.true.,\n"
                 f"{elph_lines}"
                 f"{sym_line}"
                 f" nq1={nq1}, nq2={nq2}, nq3={nq3}\n"

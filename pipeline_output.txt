@@ -3910,3 +3910,5 @@ To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
       🤖 Frage Foundry-Agent 'supraleiterAI' (PHONON_FINAL_CRASH_HARD)...
       🧠 KI-Entscheidung [PATCH_PYTHON]: Der wiederholte Segfault in elphon.f90 bei MPI tritt nur mit electron_phonon='interpolated' (oder 'simple') auf. Die Pipeline muss für MgB2 und ähnliche Fälle die Phonon-Rechnung OHNE electron_phonon durchführen (nur ldisp=.true.), dann El-Ph via q2r (la2F=.true.) auf Basis der bestehenden .dyn Dateien. Dazu muss q2r.in korrekt mit la2F=.true. gesetzt werden und das elph_dir/ existieren – letzteres wird nur erzeugt wenn ph.x mit electron_phonon läuft. Workaround: Patche die Pipeline so, dass sie bei 'electron_phonon' crash erst mit electron_phonon='simple' und reduziertem nq (1x1x1) versucht, dann q2r mit la2F=.true..
       ❌ Phononen endgültig fehlgeschlagen.
+To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
+   525c1c9a..e2ea24cd  main -> main

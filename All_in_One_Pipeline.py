@@ -431,7 +431,7 @@ def _call_openai_fallback(user_message):
         pass
     return reply
 
-AI_MAX_INVESTIGATION_STEPS = 15
+AI_MAX_INVESTIGATION_STEPS = 20
 NO_SKIP_JOBS = {"00_TEST_MgB2"}
 AI_SHELL_TIMEOUT = 300
 AI_BLOCKED_COMMANDS = ("rm -rf /", "mkfs", "dd if=", ":(){", "shutdown", "reboot", "poweroff")
@@ -533,7 +533,13 @@ def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_
 
         decision = _parse_ai_json(raw_reply)
         if not decision or "action" not in decision:
-            print(f"      ⚠️ Ungültige KI-Antwort (kein JSON): {str(raw_reply)[:200]}")
+            print(f"      ⚠️ Ungültige/abgeschnittene KI-Antwort in Schritt {step} -> fordere kompaktes JSON an...")
+            if step < AI_MAX_INVESTIGATION_STEPS:
+                prompt = (
+                    "Deine letzte Antwort war abgeschnitten oder kein gueltiges JSON. "
+                    "Halte 'reason' und 'command' KURZ (keine langen Einzeiler!) und antworte erneut als vollstaendiges, gueltiges JSON-Objekt."
+                )
+                continue
             return None
 
         act = str(decision.get("action", "")).upper()

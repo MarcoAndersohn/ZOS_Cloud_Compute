@@ -8,7 +8,9 @@
   tprnfor = .true.
 /
 &SYSTEM
-  ibrav = 0
+  ibrav = 4
+  celldm(1) = 5.831695
+  celldm(3) = 1.141931
   nat = 3
   ntyp = 2
   ecutwfc = 80.0
@@ -16,6 +18,7 @@
   occupations = 'smearing'
   smearing = 'methfessel-paxton'
   degauss = 0.02
+  la2F = .true.
 /
 &ELECTRONS
   conv_thr = 1.0d-8
@@ -32,12 +35,8 @@ ATOMIC_SPECIES
   Mg  24.3050  Mg.UPF
   B   10.8110  B.UPF
 ATOMIC_POSITIONS (crystal)
-  Mg  0.000000  0.000000  0.000000
-  B   0.333333  0.666667  0.500000
-  B   0.666667  0.333333  0.500000
+  Mg  0.0000000000  0.0000000000  0.0000000000
+  B   0.3333333333  0.6666666667  0.5000000000
+  B   0.6666666667  0.3333333333  0.5000000000
 K_POINTS automatic
   12 12 12 0 0 0
-CELL_PARAMETERS (angstrom)
-  3.086000   0.000000  0.000000
- -1.543000   2.672554  0.000000
-  0.000000   0.000000  3.524000

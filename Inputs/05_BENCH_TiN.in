@@ -1,0 +1,40 @@
+&CONTROL
+  calculation = 'vc-relax'
+  prefix = 'TiN'
+  outdir = './tmp/'
+  pseudo_dir = './pseudo/'
+  forc_conv_thr = 1.0d-4
+  tstress = .true.
+  tprnfor = .true.
+/
+&SYSTEM
+  ibrav = 2
+  celldm(1) = 8.016218
+  nat = 2
+  ntyp = 2
+  ecutwfc = 80.0
+  ecutrho = 800.0
+  occupations = 'smearing'
+  smearing = 'methfessel-paxton'
+  degauss = 0.02
+  la2F = .true.
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_beta = 0.7
+/
+&IONS
+  ion_dynamics = 'bfgs'
+/
+&CELL
+  cell_dynamics = 'bfgs'
+  press = 0.0
+/
+ATOMIC_SPECIES
+  Ti  47.8670  Ti.UPF
+  N   14.0067  N.UPF
+ATOMIC_POSITIONS (crystal)
+  Ti  0.0000000000  0.0000000000  0.0000000000
+  N   0.5000000000  0.5000000000  0.5000000000
+K_POINTS automatic
+  12 12 12 0 0 0

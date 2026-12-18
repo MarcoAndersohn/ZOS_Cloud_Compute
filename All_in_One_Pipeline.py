@@ -771,7 +771,11 @@ def ensure_clean_scf_after_vcrelax(name, work_dir, scf_in, scf_out):
     ibrav_m = re.search(r"ibrav\s*=\s*(\d+)", new_in, re.IGNORECASE)
     ibrav_val = int(ibrav_m.group(1)) if ibrav_m else 0
 
-    if ibrav_val == 4:
+    if ibrav_val in (1, 2, 3):
+        v0 = math.sqrt(sum(x * x for x in vecs[0]))
+        a_bohr = v0 if ibrav_val == 1 else (v0 * math.sqrt(2.0) if ibrav_val == 2 else v0 * 2.0 / math.sqrt(3.0))
+        new_in = re.sub(r"celldm\(1\)\s*=\s*[-+0-9.eEdD]+", f"celldm(1) = {a_bohr:.8f}", new_in, flags=re.IGNORECASE)
+    elif ibrav_val == 4:
         a_bohr = math.sqrt(sum(x * x for x in vecs[0]))
         c_bohr = math.sqrt(sum(x * x for x in vecs[2]))
         new_in = re.sub(r"celldm\(1\)\s*=\s*[-+0-9.eEdD]+", f"celldm(1) = {a_bohr:.8f}", new_in, flags=re.IGNORECASE)
@@ -2265,14 +2269,32 @@ def main():
                             if os.path.exists(lam_file):
                                 mc += "\n" + open(lam_file, 'r', errors='ignore').read()
                             if "JOB DONE" in mc:
-                                ml = re.search(r"lambda\s+([0-9\.]+)", mc)
-                                mw = re.search(r"omega_(?:log|ln)[^0-9\n]*([0-9\.]+)", mc, re.IGNORECASE)
-                                if ml and mw:
-                                    lam = ml.group(1)
-                                    wlog = mw.group(1)
+                                lam_rows = re.findall(
+                                    r"Broadening\s+([0-9\.]+)\s+lambda\s+([0-9\.]+)\s+dos\(Ef\)\s+([0-9\.]+)\s+omega_(?:log|ln)[^0-9\n]*([0-9\.]+)",
+                                    mc, re.IGNORECASE
+                                )
+                                if lam_rows:
+                                    parsed = [(float(b), l, float(d), w) for b, l, d, w in lam_rows]
+                                    cands = [r for r in parsed if r[0] >= 0.020]
+                                    if len(cands) >= 2:
+                                        best_i = min(
+                                            range(1, len(cands)),
+                                            key=lambda i: abs(cands[i][2] - cands[i-1][2]) / max(cands[i][2], 1e-9)
+                                        )
+                                        chosen_b, lam, chosen_dos, wlog = cands[best_i]
+                                    else:
+                                        chosen_b, lam, chosen_dos, wlog = min(parsed, key=lambda r: abs(r[0] - 0.030))
+                                    print(f"      📊 Gewähltes Broadening: {chosen_b:.4f} Ry (dos={chosen_dos:.4f}, lambda={lam}, omega_log={wlog} K)")
                                     tc_v = berechne_tc(wlog, lam)
-                                    if tc_v != "-":
-                                        tc = round(tc_v, 3)
+                                    tc = round(tc_v, 3) if tc_v != "-" else 0.0
+                                else:
+                                    ml = re.search(r"lambda\s+([0-9\.]+)", mc)
+                                    mw = re.search(r"omega_(?:log|ln)[^0-9\n]*([0-9\.]+)", mc, re.IGNORECASE)
+                                    if ml and mw:
+                                        lam = ml.group(1)
+                                        wlog = mw.group(1)
+                                        tc_v = berechne_tc(wlog, lam)
+                                        tc = round(tc_v, 3) if tc_v != "-" else 0.0
 
                         if tc == "-" and AI_ENABLED and ai_budget_left > 0:
                             print("      ⚠️ Matdyn fertig, aber lambda/omega_log/Tc fehlen -> Frage supraleiterAI...")

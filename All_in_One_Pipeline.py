@@ -475,8 +475,10 @@ def _execute_ai_tool(decision, work_dir):
             return f"BLOCKIERT: Sicherheitskritischer Befehl abgelehnt: {cmd}"
         print(f"      🛠️ AI-Shell: {cmd[:140]}")
         try:
+            shell_env = os.environ.copy()
+            shell_env["PATH"] = "/home/marco/venv/bin:" + shell_env.get("PATH", "")
             res = subprocess.run(
-                cmd, shell=True, cwd=work_dir,
+                cmd, shell=True, cwd=work_dir, env=shell_env,
                 capture_output=True, text=True, timeout=AI_SHELL_TIMEOUT
             )
             out = (res.stdout or "") + ("\n[STDERR]\n" + res.stderr if res.stderr else "")
@@ -518,7 +520,7 @@ def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_
     )
 
     bad_json_streak = 0
-    for step in range(1, AI_MAX_INVESTIGATION_STEPS + 1):
+    for step in range(1, AI_MAX_INVESTIGATION_STEPS + 2):
         raw_reply = None
         try:
             if step == 1:
@@ -560,10 +562,16 @@ def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_
             print(f"      🔎 AI-Untersuchung {step}/{AI_MAX_INVESTIGATION_STEPS} [{act}]: {decision.get('reason', '-')}")
             tool_out = _execute_ai_tool(decision, work_dir)
             remaining = AI_MAX_INVESTIGATION_STEPS - step
+            if remaining == 0:
+                urgency = "LETZTER AUFRUF: Keine Untersuchungsschritte mehr uebrig! Gib JETZT zwingend eine finale Aktion als JSON zurueck (KEIN READ_FILE und KEIN RUN_SHELL mehr!)."
+            elif remaining <= 2:
+                urgency = f"ACHTUNG: Nur noch {remaining} Schritte uebrig! Fuehre jetzt deinen Fix aus und gib deine finale Aktion als JSON zurueck."
+            else:
+                urgency = "Analysiere das Ergebnis. Du darfst weiter READ_FILE/RUN_SHELL nutzen oder jetzt deine finale Entscheidung als JSON liefern."
             prompt = (
                 f"=== ERGEBNIS VON {act} (Schritt {step}/{AI_MAX_INVESTIGATION_STEPS}, noch {remaining} Untersuchungsschritte frei) ===\n"
                 f"{tool_out}\n\n"
-                f"Analysiere das Ergebnis. Du darfst weiter READ_FILE/RUN_SHELL nutzen oder jetzt deine finale Entscheidung als JSON liefern."
+                f"{urgency}"
             )
             continue
 
@@ -2055,6 +2063,9 @@ def main():
                         git_sync(f"Failed: {name}")
                         break
 
+                    if not ensure_clean_scf_after_vcrelax(name, work_dir, scf_in, scf_out):
+                        git_sync(f'Failed Final SCF: {name}')
+                        continue
                     e_fermi = "-"
                     if os.path.exists(scf_out):
                         with open(scf_out, 'r', errors='ignore') as f:

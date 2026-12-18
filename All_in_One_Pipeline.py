@@ -2234,7 +2234,7 @@ def main():
                             if os.path.exists(lam_file):
                                 mc += "\n" + open(lam_file, 'r', errors='ignore').read()
                             if "JOB DONE" in mc:
-                                ml = re.search(r"lambda\s*=\s*([0-9\.]+)", mc)
+                                ml = re.search(r"lambda\s+([0-9\.]+)", mc)
                                 mw = re.search(r"omega_(?:log|ln)[^0-9\n]*([0-9\.]+)", mc, re.IGNORECASE)
                                 if ml and mw:
                                     lam = ml.group(1)

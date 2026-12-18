@@ -156,16 +156,45 @@ def is_quiet_hours():
     hour = _get_berlin_now().hour
     return hour >= QUIET_HOURS_START or hour < QUIET_HOURS_END
 
+def _split_telegram_text(text, max_len=3800):
+    text = str(text)
+    if len(text) <= max_len:
+        return [text]
+    chunks, current = [], ""
+    for line in text.splitlines(keepends=True):
+        while len(line) > max_len:
+            if current:
+                chunks.append(current.rstrip("\n"))
+                current = ""
+            chunks.append(line[:max_len])
+            line = line[max_len:]
+        if len(current) + len(line) > max_len:
+            chunks.append(current.rstrip("\n"))
+            current = line
+        else:
+            current += line
+    if current.strip():
+        chunks.append(current.rstrip("\n"))
+    if len(chunks) > 1:
+        total = len(chunks)
+        chunks = [f"[{i}/{total}]\n{c}" for i, c in enumerate(chunks, 1)]
+    return chunks
+
 def _post_telegram(text):
     if not TELEGRAM_TOKEN:
         return False
-    try:
-        url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-        payload = {"chat_id": TELEGRAM_CHAT_ID, "text": text}
-        resp = requests.post(url, data=payload, timeout=10)
-        return resp.status_code == 200
-    except Exception:
-        return False
+    url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+    for part in _split_telegram_text(text, max_len=3800):
+        try:
+            payload = {"chat_id": TELEGRAM_CHAT_ID, "text": part}
+            resp = requests.post(url, data=payload, timeout=15)
+            if resp.status_code != 200:
+                print(f"⚠️ Telegram API Fehler {resp.status_code}: {resp.text[:200]}")
+                return False
+        except Exception as e:
+            print(f"⚠️ Telegram Sendefehler: {e}")
+            return False
+    return True
 
 def flush_telegram_queue(force=False):
     """Sendet alle gepufferten Nacht-Nachrichten, sobald die Nachtruhe vorbei ist."""
@@ -195,7 +224,7 @@ def flush_telegram_queue(force=False):
     except Exception as e:
         print(f"⚠️ Telegram-Queue Flush Fehler: {e}")
 
-def send_notification(message, force=False):
+def send_notification(message, force=False, flush_queue=True):
     if not TELEGRAM_TOKEN:
         return
     timestamp = _get_berlin_now().strftime("%H:%M")
@@ -210,7 +239,8 @@ def send_notification(message, force=False):
             print(f"⚠️ Konnte Telegram-Nachricht nicht puffern: {e}")
         return
 
-    flush_telegram_queue(force=force)
+    if flush_queue:
+        flush_telegram_queue(force=force)
     _post_telegram(f"🛡️ HPC: {message}")
 
 def set_logic_app_state(state="Enabled"):
@@ -272,7 +302,7 @@ def initial_git_pull():
         print("🔄 All_in_One_Pipeline.py wurde per Git aktualisiert -> Starte neue Version sofort neu...")
         sys.stdout.flush()
         sys.stderr.flush()
-        os.execv(sys.executable, [sys.executable] + sys.argv)
+        os.environ["ZOS_AI_RESTART"] = "1"; os.execv(sys.executable, [sys.executable] + sys.argv)
 
 def git_sync(message):
     env = os.environ.copy()
@@ -1972,7 +2002,8 @@ def main():
         if not os.path.exists(INPUTS_DIR): os.makedirs(INPUTS_DIR)
         
         input_files = sorted(glob.glob(os.path.join(INPUTS_DIR, "*.in")))
-        send_notification(f"Start: {len(input_files)} Jobs ({DEFAULT_CORES} Cores, AI={'ON' if AI_ENABLED else 'OFF'}).")
+        _is_ai_restart = os.environ.pop("ZOS_AI_RESTART", "") == "1"
+        send_notification(f"{'Neustart nach AI-Patch' if _is_ai_restart else 'Start'}: {len(input_files)} Jobs ({DEFAULT_CORES} Cores, AI={'ON' if AI_ENABLED else 'OFF'}).", force=(not _is_ai_restart), flush_queue=False)
         git_sync("🚀 Start")
 
         for input_file in input_files:

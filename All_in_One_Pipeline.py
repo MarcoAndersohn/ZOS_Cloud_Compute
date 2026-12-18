@@ -1920,12 +1920,12 @@ def main():
                             if "JOB DONE" in mc:
                                 ml = re.search(r"lambda\s*=\s*([0-9\.]+)", mc)
                                 mw = re.search(r"omega_log\s*=\s*([0-9\.]+)", mc)
-                                    if ml and mw:
-                                        lam = ml.group(1)
-                                        wlog = mw.group(1)
-                                        tc_v = berechne_tc(wlog, lam)
-                                        if tc_v != "-":
-                                            tc = round(tc_v, 3)
+                                if ml and mw:
+                                    lam = ml.group(1)
+                                    wlog = mw.group(1)
+                                    tc_v = berechne_tc(wlog, lam)
+                                    if tc_v != "-":
+                                        tc = round(tc_v, 3)
 
                         if tc == "-" and AI_ENABLED and ai_budget_left > 0:
                             print("      ⚠️ Matdyn fertig, aber lambda/omega_log/Tc fehlen -> Frage supraleiterAI...")

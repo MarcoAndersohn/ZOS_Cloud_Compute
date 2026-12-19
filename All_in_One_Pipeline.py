@@ -1,3 +1,4 @@
+import physics_engine as pe
 import os
 import shutil
 import subprocess
@@ -879,38 +880,39 @@ def berechne_tc(omega_log_K, lambda_ep, mu_star=0.13):
         return vorfaktor * math.exp(zaehler / nenner)
     except Exception: return "-"
 
-def update_csv(name, status, e_fermi="-", dos_val="-", is_metal="-", min_f="-", stab="-", lam="-", wlog="-", tc="-"):
-    fieldnames = ['Name', 'Status', 'Fermi Energie (eV)', 'DOS @ Fermi', 'Metall?', 'Min Freq (THz)', 'Stabilität', 'Lambda', 'Omega_log (K)', 'Tc (K)', 'Timestamp']
+def update_csv(name, status, e_fermi="-", dos_val="-", is_metal="-", min_f="-", stab="-", lam="-", wlog="-", tc="-",
+               mu_star="-", tc_ad="-", tc_eli="-", stage="-", physics_flags="-"):
+    fieldnames = ['Name', 'Status', 'Fermi Energie (eV)', 'DOS @ Fermi', 'Metall?', 'Min Freq (THz)', 'Stabilität',
+                  'Lambda', 'Omega_log (K)', 'mu*', 'Tc_AD (K)', 'Tc_Eliashberg (K)', 'Tc (K)', 'Stufe', 'Physik-Flags', 'Timestamp']
     rows = []
     if os.path.exists(CSV_FILE):
-        with open(CSV_FILE, 'r') as f: 
+        with open(CSV_FILE, 'r', encoding='utf-8', errors='ignore') as f:
             reader = csv.DictReader(f)
             if reader.fieldnames:
                 for ef in reader.fieldnames:
-                    if ef not in fieldnames: fieldnames.append(ef)
+                    if ef and ef not in fieldnames: fieldnames.append(ef)
             rows = list(reader)
     found = False
     for row in rows:
-        if row['Name'] == name:
+        if row.get('Name') == name:
             row.update({'Status': status, 'Timestamp': datetime.now().strftime("%Y-%m-%d %H:%M")})
-            if e_fermi != "-": row['Fermi Energie (eV)'] = str(e_fermi)
-            if dos_val != "-": row['DOS @ Fermi'] = str(dos_val)
-            if is_metal != "-": row['Metall?'] = str(is_metal)
-            if min_f != "-": row['Min Freq (THz)'] = str(min_f)
-            if stab != "-": row['Stabilität'] = str(stab)
-            if lam != "-": row['Lambda'] = str(lam)
-            if wlog != "-": row['Omega_log (K)'] = str(wlog)
-            if tc != "-": row['Tc (K)'] = str(tc)
+            for k, v in [('Fermi Energie (eV)', e_fermi), ('DOS @ Fermi', dos_val), ('Metall?', is_metal),
+                         ('Min Freq (THz)', min_f), ('Stabilität', stab), ('Lambda', lam), ('Omega_log (K)', wlog),
+                         ('mu*', mu_star), ('Tc_AD (K)', tc_ad), ('Tc_Eliashberg (K)', tc_eli),
+                         ('Tc (K)', tc), ('Stufe', stage), ('Physik-Flags', physics_flags)]:
+                if v != "-": row[k] = str(v)
             found = True
             break
     if not found:
-        new_row = {'Name': name, 'Status': status, 'Fermi Energie (eV)': str(e_fermi), 'DOS @ Fermi': str(dos_val), 'Metall?': str(is_metal), 'Min Freq (THz)': str(min_f), 'Stabilität': str(stab), 'Timestamp': datetime.now().strftime("%Y-%m-%d %H:%M")}
-        if lam != "-": new_row['Lambda'] = str(lam)
-        if wlog != "-": new_row['Omega_log (K)'] = str(wlog)
-        if tc != "-": new_row['Tc (K)'] = str(tc)
-        rows.append(new_row)
-        
-    with open(CSV_FILE, 'w', newline='') as f:
+        rows.append({
+            'Name': name, 'Status': status, 'Fermi Energie (eV)': str(e_fermi), 'DOS @ Fermi': str(dos_val),
+            'Metall?': str(is_metal), 'Min Freq (THz)': str(min_f), 'Stabilität': str(stab),
+            'Lambda': str(lam), 'Omega_log (K)': str(wlog), 'mu*': str(mu_star),
+            'Tc_AD (K)': str(tc_ad), 'Tc_Eliashberg (K)': str(tc_eli), 'Tc (K)': str(tc),
+            'Stufe': str(stage), 'Physik-Flags': str(physics_flags),
+            'Timestamp': datetime.now().strftime("%Y-%m-%d %H:%M")
+        })
+    with open(CSV_FILE, 'w', newline='', encoding='utf-8') as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
@@ -1934,6 +1936,13 @@ def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, do
                 min_f = min(float(x) for x in freqs)
                 stab  = "STABIL" if min_f > -0.60 else "INSTABIL"
 
+        _meta_ph = pe.parse_scf_metadata(scf_in)
+        _stab_info = pe.analyze_phonon_stability(ph_out, nat=_meta_ph["nat"])
+        if _stab_info["min_physical_thz"] is not None:
+            min_f = round(_stab_info["min_physical_thz"], 6)
+            stab = "STABIL" if _stab_info["stable"] else "INSTABIL"
+            print(f"      🔬 Physik-Stabilität (Gamma-ASR): {_stab_info['reason']}")
+
         if stab == "INSTABIL":
             print(f"   ⚠️ Negative Phononenfrequenz erkannt (Min Freq: {min_f} THz). Frage supraleiterAI zur Prüfung...")
             if AI_ENABLED and ai_budget_left > 0:
@@ -2152,8 +2161,20 @@ def main():
                         git_sync(f"Fertig: {name} (Isolator)")
                         break
 
-                    print(f"   ⚡ Metall (DOS={dos_val:.3f}). Berechne Phononen...")
-                    update_csv(name, "Rechnet Phononen...", e_fermi, round(dos_val, 4), "JA")
+                    _meta_m = pe.parse_scf_metadata(scf_in)
+                    _mag_info = pe.run_magnetism_precheck(work_dir, scf_in, PW_EXE, cores=DEFAULT_CORES)
+                    _pflags_pre = pe.get_physics_flags(_meta_m["elements"], dos_val, _meta_m["nat"], mag_info=_mag_info)
+                    if _mag_info.get("checked"):
+                        print(f"   🧲 Magnetismus-Check (nspin=2): {_mag_info['type']} (tot={_mag_info['tot_mag_per_atom']:.2f}, abs={_mag_info['abs_mag_per_atom']:.2f} uB/Atom) | Flags: {_pflags_pre}")
+                    if _mag_info.get("is_magnetic") and _mag_info.get("abs_mag_per_atom", 0.0) > 0.35:
+                        print(f"   🛑 Stark magnetisch ({_mag_info['type']}) -> konventionelle BCS-Supraleitung unterdrückt.")
+                        update_csv(name, "Fertig (Magnetisch)", e_fermi, round(dos_val, 4), "JA", stab="MAGNETISCH", tc="0.0", physics_flags=_pflags_pre)
+                        send_notification(f"🧲 Magnetisch (übersprungen): {name} | {_pflags_pre}")
+                        cleanup_heavy_files(work_dir, name)
+                        git_sync(f"Fertig: {name} (Magnetisch)")
+                        break
+                    print(f"   ⚡ Metall (DOS={dos_val:.3f}, Flags={_pflags_pre}). Berechne Phononen...")
+                    update_csv(name, "Rechnet Phononen...", e_fermi, round(dos_val, 4), "JA", physics_flags=_pflags_pre)
                     
                     row_cur = get_csv_full_info(name)
                     cur_stab = row_cur.get('Stabilität', '-')
@@ -2263,39 +2284,19 @@ def main():
                             break
 
                         lam, wlog, tc = "-", "-", "-"
-                        lam_file = os.path.join(work_dir, "lambda")
-                        if os.path.exists(matdyn_out):
-                            with open(matdyn_out, 'r', errors='ignore') as f:
-                                mc = f.read()
-                            if os.path.exists(lam_file):
-                                mc += "\n" + open(lam_file, 'r', errors='ignore').read()
-                            if "JOB DONE" in mc:
-                                lam_rows = re.findall(
-                                    r"Broadening\s+([0-9\.]+)\s+lambda\s+([0-9\.]+)\s+dos\(Ef\)\s+([0-9\.]+)\s+omega_(?:log|ln)[^0-9\n]*([0-9\.]+)",
-                                    mc, re.IGNORECASE
-                                )
-                                if lam_rows:
-                                    parsed = [(float(b), l, float(d), w) for b, l, d, w in lam_rows]
-                                    cands = [r for r in parsed if r[0] >= 0.020]
-                                    if len(cands) >= 2:
-                                        best_i = min(
-                                            range(1, len(cands)),
-                                            key=lambda i: abs(cands[i][2] - cands[i-1][2]) / max(cands[i][2], 1e-9)
-                                        )
-                                        chosen_b, lam, chosen_dos, wlog = cands[best_i]
-                                    else:
-                                        chosen_b, lam, chosen_dos, wlog = min(parsed, key=lambda r: abs(r[0] - 0.030))
-                                    print(f"      📊 Gewähltes Broadening: {chosen_b:.4f} Ry (dos={chosen_dos:.4f}, lambda={lam}, omega_log={wlog} K)")
-                                    tc_v = berechne_tc(wlog, lam)
-                                    tc = round(tc_v, 3) if tc_v != "-" else 0.0
-                                else:
-                                    ml = re.search(r"lambda\s+([0-9\.]+)", mc)
-                                    mw = re.search(r"omega_(?:log|ln)[^0-9\n]*([0-9\.]+)", mc, re.IGNORECASE)
-                                    if ml and mw:
-                                        lam = ml.group(1)
-                                        wlog = mw.group(1)
-                                        tc_v = berechne_tc(wlog, lam)
-                                        tc = round(tc_v, 3) if tc_v != "-" else 0.0
+                        if os.path.exists(matdyn_out) and "JOB DONE" in open(matdyn_out, errors="ignore").read():
+                            _meta_sc = pe.parse_scf_metadata(scf_in)
+                            _sc_res = pe.evaluate_superconductivity(work_dir, dos_cell_ev=dos_val, nat=_meta_sc["nat"])
+                            if _sc_res:
+                                _stage_tag = "Stage1_2x2x2"
+                                print(f"      📊 Stufe 1 ({_sc_res['source']}): lam={_sc_res['lambda']}, wlog={_sc_res['omega_log']} K, mu*={_sc_res['mu_star']}, Tc_AD={_sc_res['tc_allen_dynes']} K, Tc_Eli={_sc_res['tc_eliashberg']} K")
+                                if max(_sc_res["tc_allen_dynes"], _sc_res["tc_eliashberg"]) >= 15.0:
+                                    _s2_res = pe.run_stage2_dense_elph(name, work_dir, scf_in, PW_EXE, PH_EXE, Q2R_EXE, MATDYN_EXE, dos_cell_ev=dos_val, cores=DEFAULT_CORES)
+                                    if _s2_res:
+                                        _sc_res, _stage_tag = _s2_res, _s2_res.get("stage", "Stage2_4x4x4")
+                                lam, wlog, tc = str(_sc_res["lambda"]), str(_sc_res["omega_log"]), _sc_res["tc_eliashberg"]
+                                _pflags_fin = pe.get_physics_flags(_meta_sc["elements"], dos_val, _meta_sc["nat"])
+                                update_csv(name, "Fertig (Metall)", e_fermi, round(dos_val, 4), "JA", lam=lam, wlog=wlog, tc=tc, mu_star=_sc_res["mu_star"], tc_ad=_sc_res["tc_allen_dynes"], tc_eli=_sc_res["tc_eliashberg"], stage=_stage_tag, physics_flags=_pflags_fin)
 
                         if tc == "-" and AI_ENABLED and ai_budget_left > 0:
                             print("      ⚠️ Matdyn fertig, aber lambda/omega_log/Tc fehlen -> Frage supraleiterAI...")

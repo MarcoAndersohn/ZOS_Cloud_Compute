@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-physics_engine.py -- Erweiterte Supraleiter-Physik fuer ZOS_Cloud_Compute:
+physics_engine.py (v2) -- Erweiterte Supraleiter-Physik fuer ZOS_Cloud_Compute:
 1. Gamma-ASR-bereinigte Phonon-Stabilitaetsanalyse (ohne falsche INSTABIL-Abbrueche bei q=0)
-2. Materialabhaengiges Coulomb-Pseudopotential mu* (Bennemann-Garland) + Spin-/SOC-Flags
-3. Volles Allen-Dynes (f1, f2) & linearisierter isotroper Migdal-Eliashberg-Solver (Matsubara)
-4. Spinpolarisierter Magnetismus-Vorfilter (nspin=2)
-5. Zweistufige Verfeinerung (Stufe 2: dichtes k-Gitter + 4x4x4 q-Gitter + Eliashberg fuer Tc >= 15 K)
+2. Materialabhaengiges Coulomb-Pseudopotential mu* (Bennemann-Garland) + SOC-UPF-Detektor + Hydrid-Flag
+3. Fixed-Spin-Moment (FSM) Stoner-Suszeptibilitaet S = chi/chi_0 & retardierte Berk-Schrieffer-Spinfluktuationen
+4. Volles Allen-Dynes (f1, f2) & linearisierter isotroper Migdal-Eliashberg-Solver (Matsubara, inkl. SF-Renormierung)
+5. Spinpolarisierter Magnetismus-Vorfilter (nspin=2, conv_thr=1e-9)
+6. Stufe-2-Verfeinerung (-nk k-Punkt-Pools, tr2_ph=1e-12, 4h Timeout, recover=.true. Checkpoint-Erhalt)
 """
 
 import glob
@@ -17,8 +18,13 @@ import subprocess
 import numpy as np
 
 _TRAPZ = getattr(np, "trapezoid", None) or getattr(np, "trapz")
+RY_TO_EV = 13.605693122994
 
-SPIN_FLUCT_ELEMENTS = {"Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Nb", "Mo", "Ru", "Rh", "Pd", "Pt"}
+SPIN_FLUCT_ELEMENTS = {
+    "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni",
+    "Zr", "Nb", "Mo", "Tc", "Ru", "Rh", "Pd",
+    "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt"
+}
 HEAVY_SOC_ELEMENTS = {
     "Sn", "Sb", "Te", "I", "Cs", "Ba", "La", "Ce", "Pr", "Nd", "Sm", "Eu", "Gd", "Tb", "Dy",
     "Ho", "Er", "Tm", "Yb", "Lu", "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au", "Hg", "Tl",
@@ -27,7 +33,7 @@ HEAVY_SOC_ELEMENTS = {
 
 
 def parse_scf_metadata(scf_in):
-    meta = {"nat": 1, "elements": [], "ibrav": 0, "kgrid": (12, 12, 12)}
+    meta = {"nat": 1, "elements": [], "upfs": [], "ibrav": 0, "kgrid": (12, 12, 12)}
     if not scf_in or not os.path.exists(scf_in):
         return meta
     txt = open(scf_in, "r", errors="ignore").read()
@@ -45,18 +51,40 @@ def parse_scf_metadata(scf_in):
         txt, re.IGNORECASE
     )
     if m_sp:
-        elems = []
+        elems, upfs = [], []
         for line in m_sp.group(1).strip().splitlines():
-            tok = line.strip().split()[0]
-            clean = re.sub(r"[^A-Za-z]", "", tok)
-            if clean:
-                elems.append(clean.capitalize())
+            parts = line.strip().split()
+            if len(parts) >= 3:
+                clean = re.sub(r"[^A-Za-z]", "", parts[0])
+                if clean:
+                    elems.append(clean.capitalize())
+                upfs.append(parts[2])
         meta["elements"] = elems
+        meta["upfs"] = upfs
 
     m_kp = re.search(r"K_POINTS\s+automatic\s*\n\s*(\d+)\s+(\d+)\s+(\d+)", txt, re.IGNORECASE)
     if m_kp:
         meta["kgrid"] = tuple(int(m_kp.group(i)) for i in (1, 2, 3))
     return meta
+
+
+def check_soc_upf_availability(scf_in, pseudo_dir):
+    meta = parse_scf_metadata(scf_in)
+    if not meta["upfs"] or not pseudo_dir:
+        return {"has_heavy": False, "all_full_rel": False}
+    has_heavy = any(e in HEAVY_SOC_ELEMENTS for e in meta["elements"])
+    if not has_heavy:
+        return {"has_heavy": False, "all_full_rel": False}
+    full_rel_flags = []
+    for u in meta["upfs"]:
+        p = os.path.join(pseudo_dir, u)
+        if os.path.exists(p):
+            head = open(p, "r", errors="ignore").read(4000)
+            is_so = bool(re.search(r'has_so\s*=\s*["\']T["\']|relativistic\s*=\s*["\']full["\']', head, re.IGNORECASE))
+            full_rel_flags.append(is_so)
+        else:
+            full_rel_flags.append(False)
+    return {"has_heavy": True, "all_full_rel": bool(full_rel_flags) and all(full_rel_flags)}
 
 
 def estimate_mu_star_bg(dos_cell_ev, nat=1, mu_min=0.10, mu_max=0.16):
@@ -70,17 +98,23 @@ def estimate_mu_star_bg(dos_cell_ev, nat=1, mu_min=0.10, mu_max=0.16):
         return 0.12
 
 
-def get_physics_flags(elements, dos_cell_ev, nat=1, mag_info=None):
+def get_physics_flags(elements, dos_cell_ev, nat=1, mag_info=None, fsm_info=None, scf_in=None, pseudo_dir=None):
     flags = []
     n_atom = (float(dos_cell_ev) / max(int(nat), 1)) if dos_cell_ev else 0.0
 
     if mag_info and mag_info.get("is_magnetic"):
         flags.append(f"MAG({mag_info.get('type', 'M')}:{mag_info.get('abs_mag_per_atom', 0):.2f}uB)")
-    elif any(e in SPIN_FLUCT_ELEMENTS for e in elements) and n_atom >= 1.0:
+    elif fsm_info and fsm_info.get("checked") and fsm_info.get("stoner_S", 1.0) > 1.35:
+        flags.append(f"SF(S={fsm_info['stoner_S']:.2f})")
+    elif any(e in SPIN_FLUCT_ELEMENTS for e in elements) and n_atom >= 0.70:
         flags.append("SF_RISK")
 
     if any(e in HEAVY_SOC_ELEMENTS for e in elements):
-        flags.append("SOC_RELEVANT")
+        soc = check_soc_upf_availability(scf_in, pseudo_dir) if (scf_in and pseudo_dir) else {"all_full_rel": False}
+        flags.append("SOC_READY" if soc.get("all_full_rel") else "SOC_SCALAR_PP")
+
+    if "H" in elements:
+        flags.append("ANHARM_H")
 
     return ";".join(flags) if flags else "OK"
 
@@ -91,12 +125,8 @@ def analyze_phonon_stability(ph_out, nat=1, non_gamma_thr=-0.15, optical_gamma_t
                 "gamma_acoustic_min_thz": None, "reason": "ph.out fehlt"}
 
     txt = open(ph_out, "r", errors="ignore").read()
-    q_pattern = re.compile(
-        r"q\s*=\s*\(\s*([-+0-9.eE]+)\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)\s*\)"
-    )
-    freq_pattern = re.compile(
-        r"freq\s*\(\s*(\d+)\s*\)\s*=\s*([-+0-9.]+)\s*\[THz\]"
-    )
+    q_pattern = re.compile(r"q\s*=\s*\(\s*([-+0-9.eE]+)\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)\s*\)")
+    freq_pattern = re.compile(r"freq\s*\(\s*(\d+)\s*\)\s*=\s*([-+0-9.]+)\s*\[THz\]")
 
     matches = list(q_pattern.finditer(txt))
     q_blocks = []
@@ -145,7 +175,7 @@ def analyze_phonon_stability(ph_out, nat=1, non_gamma_thr=-0.15, optical_gamma_t
         return {
             "stable": True, "min_physical_thz": 0.0, "min_raw_thz": min_raw,
             "gamma_acoustic_min_thz": min_gamma_ac,
-            "reason": f"1-Atom-Gamma-Check OK (akustische ASR-Abweichung: {min_gamma_ac:.3f} THz -> physikalisch 0 THz)"
+            "reason": f"1-Atom-Gamma-Check OK (Gamma-ASR={min_gamma_ac:.3f} THz -> physikalisch 0 THz)"
         }
 
     min_phys = min(physical_freqs)
@@ -170,29 +200,56 @@ def analyze_phonon_stability(ph_out, nat=1, non_gamma_thr=-0.15, optical_gamma_t
     }
 
 
-def tc_mcmillan(wlog_K, lam, mu_star=0.13):
+def _lindhard(x):
+    if x < 1e-8:
+        return 1.0
+    if abs(x - 1.0) < 1e-8:
+        return 0.5
+    return 0.5 + ((1.0 - x * x) / (4.0 * x)) * math.log(abs((1.0 + x) / (1.0 - x)))
+
+
+def compute_berk_schrieffer_sf(stoner_S, wlog_K=250.0, W_el_K=25000.0):
+    if not stoner_S or float(stoner_S) <= 1.20:
+        return 0.0, 0.0
+    S = min(float(stoner_S), 25.0)
+    ins = 1.0 - 1.0 / S
+    xs = np.linspace(1e-5, 1.0, 300)
+    us = np.array([_lindhard(x) for x in xs])
+    lsf_raw = float(_TRAPZ(2.0 * xs * 1.5 * ((ins * us) ** 2) / (1.0 - ins * us), xs))
+    lam_sf = lsf_raw / 2.5
+    w_sf = max(W_el_K / max(S, 1.0), max(float(wlog_K), 1.0))
+    log_ratio = max(math.log(w_sf / max(float(wlog_K), 1.0)), 0.0)
+    mu_sf_star = lam_sf / (1.0 + lam_sf * log_ratio)
+    return round(lam_sf, 4), round(mu_sf_star, 4)
+
+
+def tc_mcmillan(wlog_K, lam, mu_star=0.13, lam_sf=0.0, mu_sf_star=0.0):
     try:
         wlog, l, mu = float(wlog_K), float(lam), float(mu_star)
-        denom = l - mu * (1.0 + 0.62 * l)
-        if denom <= 0 or l <= 0 or wlog <= 0:
+        l_eff = l / (1.0 + float(lam_sf))
+        mu_eff = (mu + float(mu_sf_star)) / (1.0 + float(lam_sf))
+        denom = l_eff - mu_eff * (1.0 + 0.62 * l_eff)
+        if denom <= 0 or l_eff <= 0 or wlog <= 0:
             return 0.0
-        return (wlog / 1.20) * math.exp(-1.04 * (1.0 + l) / denom)
+        return (wlog / 1.20) * math.exp(-1.04 * (1.0 + l_eff) / denom)
     except Exception:
         return 0.0
 
 
-def tc_allen_dynes(wlog_K, lam, w2_K=None, mu_star=0.13):
+def tc_allen_dynes(wlog_K, lam, w2_K=None, mu_star=0.13, lam_sf=0.0, mu_sf_star=0.0):
     try:
         wlog, l, mu = float(wlog_K), float(lam), float(mu_star)
-        denom = l - mu * (1.0 + 0.62 * l)
-        if denom <= 0 or l <= 0 or wlog <= 0:
+        l_eff = l / (1.0 + float(lam_sf))
+        mu_eff = (mu + float(mu_sf_star)) / (1.0 + float(lam_sf))
+        denom = l_eff - mu_eff * (1.0 + 0.62 * l_eff)
+        if denom <= 0 or l_eff <= 0 or wlog <= 0:
             return 0.0
-        lam1 = 2.46 * (1.0 + 3.8 * mu)
-        f1 = (1.0 + (l / lam1) ** 1.5) ** (1.0 / 3.0)
+        lam1 = 2.46 * (1.0 + 3.8 * mu_eff)
+        f1 = (1.0 + (l_eff / lam1) ** 1.5) ** (1.0 / 3.0)
         ratio = (float(w2_K) / wlog) if (w2_K and float(w2_K) > 0) else 1.0
-        lam2 = 1.82 * (1.0 + 6.3 * mu) * ratio
-        f2 = 1.0 + ((ratio - 1.0) * l * l) / (l * l + lam2 * lam2)
-        return (f1 * f2 * wlog / 1.20) * math.exp(-1.04 * (1.0 + l) / denom)
+        lam2 = 1.82 * (1.0 + 6.3 * mu_eff) * ratio
+        f2 = 1.0 + ((ratio - 1.0) * l_eff * l_eff) / (l_eff * l_eff + lam2 * lam2)
+        return (f1 * f2 * wlog / 1.20) * math.exp(-1.04 * (1.0 + l_eff) / denom)
     except Exception:
         return 0.0
 
@@ -229,21 +286,22 @@ def read_a2f_file(filepath):
     return ws * factor, vals
 
 
-def solve_eliashberg_tc(ws_K, a2f, mu_star=0.13, cutoff_mult=8.0, max_matsubara=140):
+def solve_eliashberg_tc(ws_K, a2f, mu_star=0.13, lam_sf=0.0, mu_sf_star=0.0, cutoff_mult=8.0, max_matsubara=140):
     ws = np.asarray(ws_K, dtype=float)
-    a2f = np.asarray(a2f, dtype=float)
-    mask = (ws > 1e-6) & (a2f >= 0.0)
-    ws, a2f = ws[mask], a2f[mask]
+    a2f_eff = np.asarray(a2f, dtype=float) / (1.0 + float(lam_sf))
+    mu_eff_ref = (float(mu_star) + float(mu_sf_star)) / (1.0 + float(lam_sf))
+    mask = (ws > 1e-6) & (a2f_eff >= 0.0)
+    ws, a2f_eff = ws[mask], a2f_eff[mask]
     if len(ws) < 5:
         return 0.0
 
-    lam0 = float(2.0 * _TRAPZ(a2f / ws, ws))
-    if lam0 <= mu_star * 0.5:
+    lam0 = float(2.0 * _TRAPZ(a2f_eff / ws, ws))
+    if lam0 <= mu_eff_ref * 0.5:
         return 0.0
-    wlog = math.exp(float(2.0 * _TRAPZ((a2f / ws) * np.log(ws), ws)) / lam0)
-    w2 = math.sqrt(max(float(2.0 * _TRAPZ(a2f * ws, ws)) / lam0, 1e-12))
+    wlog = math.exp(float(2.0 * _TRAPZ((a2f_eff / ws) * np.log(ws), ws)) / lam0)
+    w2 = math.sqrt(max(float(2.0 * _TRAPZ(a2f_eff * ws, ws)) / lam0, 1e-12))
 
-    nz = ws[a2f > 1e-6 * np.max(a2f)]
+    nz = ws[a2f_eff > 1e-6 * np.max(a2f_eff)]
     w_max = float(np.max(nz)) if len(nz) else float(np.max(ws))
     wc = cutoff_mult * w_max
     w_ref = max(wlog, 1.0)
@@ -253,13 +311,13 @@ def solve_eliashberg_tc(ws_K, a2f, mu_star=0.13, cutoff_mult=8.0, max_matsubara=
             return 2.0
         n_cut = int(max(16, min(max_matsubara, round((wc / (2.0 * math.pi * T)) - 0.5))))
         w_actual = (2.0 * n_cut + 1.0) * math.pi * T
-        dm = 1.0 - mu_star * math.log(max(w_actual / w_ref, 1.0))
-        mu_eff = (mu_star / dm) if dm > 0.15 else (mu_star / 0.15)
+        dm = 1.0 - mu_eff_ref * math.log(max(w_actual / w_ref, 1.0))
+        mu_wc = (mu_eff_ref / dm) if dm > 0.15 else (mu_eff_ref / 0.15)
 
         ks = np.arange(0, 2 * n_cut + 1, dtype=float)
         wm2 = (2.0 * math.pi * T * ks) ** 2
         denom = ws[:, None] ** 2 + wm2[None, :]
-        lam_k = 2.0 * _TRAPZ((a2f * ws)[:, None] / denom, ws, axis=0)
+        lam_k = 2.0 * _TRAPZ((a2f_eff * ws)[:, None] / denom, ws, axis=0)
 
         n_idx = np.arange(n_cut)
         wn = (2.0 * n_idx + 1.0) * math.pi * T
@@ -270,12 +328,12 @@ def solve_eliashberg_tc(ws_K, a2f, mu_star=0.13, cutoff_mult=8.0, max_matsubara=
 
         diff = np.abs(n_idx[:, None] - n_idx[None, :])
         summ = n_idx[:, None] + n_idx[None, :] + 1
-        M = lam_k[diff] + lam_k[summ] - 2.0 * mu_eff
+        M = lam_k[diff] + lam_k[summ] - 2.0 * mu_wc
         scale = 1.0 / np.sqrt(Z * wn)
         K_sym = (math.pi * T) * (scale[:, None] * M * scale[None, :])
         return float(np.linalg.eigvalsh(K_sym)[-1])
 
-    t_guess = max(tc_allen_dynes(wlog, lam0, w2, mu_star), 0.1)
+    t_guess = max(tc_allen_dynes(wlog, lam0 * (1.0 + float(lam_sf)), w2, mu_star, lam_sf, mu_sf_star), 0.1)
     t_lo = max(0.02, t_guess * 0.25)
     t_hi = max(1.0, t_guess * 2.0)
 
@@ -306,8 +364,14 @@ def solve_eliashberg_tc(ws_K, a2f, mu_star=0.13, cutoff_mult=8.0, max_matsubara=
     return round(0.5 * (t_lo + t_hi), 3)
 
 
-def evaluate_superconductivity(work_dir, dos_cell_ev=None, nat=1, mu_star_override=None, broad_window=(0.015, 0.035)):
-    mu_star = float(mu_star_override) if mu_star_override is not None else estimate_mu_star_bg(dos_cell_ev, nat)
+def evaluate_superconductivity(work_dir, dos_cell_ev=None, nat=1, mu_star_override=None,
+                               stoner_S=None, broad_window=(0.015, 0.035)):
+    if mu_star_override is not None:
+        mu_star = float(mu_star_override)
+    elif stoner_S is not None and float(stoner_S) > 1.20:
+        mu_star = estimate_mu_star_bg(dos_cell_ev, nat, mu_min=0.10, mu_max=0.11)
+    else:
+        mu_star = estimate_mu_star_bg(dos_cell_ev, nat, mu_min=0.10, mu_max=0.16)
 
     lam_file = os.path.join(work_dir, "lambda")
     matdyn_out = os.path.join(work_dir, "matdyn.out")
@@ -378,15 +442,19 @@ def evaluate_superconductivity(work_dir, dos_cell_ev=None, nat=1, mu_star_overri
     if lam is None or wlog is None:
         return None
 
-    tc_mcm = round(tc_mcmillan(wlog, lam, mu_star), 3)
-    tc_ad = round(tc_allen_dynes(wlog, lam, w2, mu_star), 3)
-    tc_eli = solve_eliashberg_tc(ws_K, a2f, mu_star) if len(ws_K) >= 5 else tc_ad
+    lam_sf, mu_sf_star = compute_berk_schrieffer_sf(stoner_S, wlog_K=wlog)
+    tc_mcm = round(tc_mcmillan(wlog, lam, mu_star, lam_sf, mu_sf_star), 3)
+    tc_ad = round(tc_allen_dynes(wlog, lam, w2, mu_star, lam_sf, mu_sf_star), 3)
+    tc_eli = solve_eliashberg_tc(ws_K, a2f, mu_star, lam_sf, mu_sf_star) if len(ws_K) >= 5 else tc_ad
 
     return {
         "lambda": round(lam, 4),
         "omega_log": round(wlog, 2),
         "omega_2": round(w2, 2) if w2 else None,
         "mu_star": mu_star,
+        "stoner_S": round(float(stoner_S), 3) if stoner_S is not None else None,
+        "lambda_sf": lam_sf,
+        "mu_sf_star": mu_sf_star,
         "broadening": chosen["broad"] if chosen else None,
         "tc_mcmillan": tc_mcm,
         "tc_allen_dynes": tc_ad,
@@ -395,10 +463,18 @@ def evaluate_superconductivity(work_dir, dos_cell_ev=None, nat=1, mu_star_overri
     }
 
 
+def _extract_total_energy_ry(out_file):
+    if not out_file or not os.path.exists(out_file):
+        return None
+    txt = open(out_file, "r", errors="ignore").read()
+    ms = re.findall(r"!\s+total energy\s+=\s+([-+0-9.]+)\s+Ry", txt)
+    return float(ms[-1]) if ms else None
+
+
 def run_magnetism_precheck(work_dir, scf_in, pw_exe, cores="8", timeout_sec=600):
     result = {
         "checked": False, "is_magnetic": False, "type": "NM",
-        "tot_mag_per_atom": 0.0, "abs_mag_per_atom": 0.0
+        "tot_mag_per_atom": 0.0, "abs_mag_per_atom": 0.0, "energy_ry": None
     }
     if not os.path.exists(scf_in):
         return result
@@ -415,6 +491,7 @@ def run_magnetism_precheck(work_dir, scf_in, pw_exe, cores="8", timeout_sec=600)
         txt = re.sub(r"outdir\s*=\s*['\"][^'\"]+['\"]", "outdir = './tmp_mag/'", txt, flags=re.IGNORECASE)
         txt = re.sub(r"la2f\s*=\s*\.true\.,?", "", txt, flags=re.IGNORECASE)
         txt = re.sub(r"&(?:IONS|CELL)\b.*?/", "", txt, flags=re.IGNORECASE | re.DOTALL)
+        txt = re.sub(r"conv_thr\s*=\s*[-+0-9.eEdD]+", "conv_thr = 1.0d-9", txt, flags=re.IGNORECASE)
 
         ntyp_m = re.search(r"ntyp\s*=\s*(\d+)", txt, re.IGNORECASE)
         ntyp = int(ntyp_m.group(1)) if ntyp_m else max(1, len(meta["elements"]))
@@ -425,9 +502,10 @@ def run_magnetism_precheck(work_dir, scf_in, pw_exe, cores="8", timeout_sec=600)
 
         open(mag_in, "w", encoding="utf-8").write(txt)
         shutil.rmtree(tmp_mag, ignore_errors=True)
+        nk = 4 if int(cores) >= 8 else (2 if int(cores) >= 4 else 1)
         cmd = [
             "mpirun", "--oversubscribe", "-x", "OMP_NUM_THREADS=1",
-            "-np", str(cores), pw_exe, "-in", mag_in
+            "-np", str(cores), pw_exe, "-nk", str(nk), "-in", mag_in
         ]
         try:
             with open(mag_out, "w") as fout:
@@ -453,6 +531,7 @@ def run_magnetism_precheck(work_dir, scf_in, pw_exe, cores="8", timeout_sec=600)
     result["checked"] = True
     result["tot_mag_per_atom"] = round(tot_pa, 3)
     result["abs_mag_per_atom"] = round(abs_pa, 3)
+    result["energy_ry"] = _extract_total_energy_ry(mag_out)
 
     if tot_pa > 0.15:
         result["is_magnetic"] = True
@@ -463,14 +542,81 @@ def run_magnetism_precheck(work_dir, scf_in, pw_exe, cores="8", timeout_sec=600)
     return result
 
 
+def run_fsm_stoner_check(work_dir, scf_in, pw_exe, dos_cell_ev, mag_info=None, cores="8", m_per_atom=0.15, timeout_sec=600):
+    res = {"checked": False, "stoner_S": 1.0, "I_Ns": 0.0, "dE_meV_atom": 0.0}
+    if not os.path.exists(scf_in) or not dos_cell_ev or float(dos_cell_ev) <= 0:
+        return res
+    if mag_info and mag_info.get("is_magnetic"):
+        return res
+
+    meta = parse_scf_metadata(scf_in)
+    nat = meta["nat"]
+    n_atom = float(dos_cell_ev) / max(nat, 1)
+    if not (any(e in SPIN_FLUCT_ELEMENTS for e in meta["elements"]) and n_atom >= 0.70):
+        return res
+
+    e0_ry = (mag_info.get("energy_ry") if mag_info else None) or _extract_total_energy_ry(os.path.join(work_dir, "scf_mag.out"))
+    if e0_ry is None:
+        return res
+
+    fsm_in = os.path.join(work_dir, "scf_fsm.in")
+    fsm_out = os.path.join(work_dir, "scf_fsm.out")
+    tmp_fsm = os.path.join(work_dir, "tmp_fsm")
+    m_cell = round(float(m_per_atom) * nat, 5)
+
+    if not (os.path.exists(fsm_out) and "JOB DONE" in open(fsm_out, errors="ignore").read()):
+        txt = open(scf_in, "r", errors="ignore").read()
+        txt = re.sub(r"calculation\s*=\s*['\"][^'\"]+['\"]", "calculation = 'scf'", txt, flags=re.IGNORECASE)
+        txt = re.sub(r"outdir\s*=\s*['\"][^'\"]+['\"]", "outdir = './tmp_fsm/'", txt, flags=re.IGNORECASE)
+        txt = re.sub(r"la2f\s*=\s*\.true\.,?", "", txt, flags=re.IGNORECASE)
+        txt = re.sub(r"&(?:IONS|CELL)\b.*?/", "", txt, flags=re.IGNORECASE | re.DOTALL)
+        txt = re.sub(r"conv_thr\s*=\s*[-+0-9.eEdD]+", "conv_thr = 1.0d-9", txt, flags=re.IGNORECASE)
+        txt = re.sub(r"&SYSTEM\b", f"&SYSTEM\n nspin = 2,\n tot_magnetization = {m_cell},", txt, count=1, flags=re.IGNORECASE)
+        if "electron_maxstep" not in txt.lower():
+            txt = re.sub(r"&ELECTRONS\b", "&ELECTRONS\n electron_maxstep = 80,", txt, count=1, flags=re.IGNORECASE)
+        open(fsm_in, "w", encoding="utf-8").write(txt)
+        shutil.rmtree(tmp_fsm, ignore_errors=True)
+        nk = 4 if int(cores) >= 8 else (2 if int(cores) >= 4 else 1)
+        cmd = [
+            "mpirun", "--oversubscribe", "-x", "OMP_NUM_THREADS=1",
+            "-np", str(cores), pw_exe, "-nk", str(nk), "-in", fsm_in
+        ]
+        try:
+            with open(fsm_out, "w") as fout:
+                subprocess.run(cmd, cwd=work_dir, stdout=fout, stderr=subprocess.STDOUT, timeout=timeout_sec)
+        except Exception as e:
+            print(f"      ⚠️ FSM-Stoner-Check Timeout/Fehler: {e}")
+        finally:
+            shutil.rmtree(tmp_fsm, ignore_errors=True)
+
+    e_fsm_ry = _extract_total_energy_ry(fsm_out)
+    if e_fsm_ry is None:
+        return res
+
+    dE_eV_atom = (e_fsm_ry - e0_ry) * RY_TO_EV / nat
+    dE0_eV_atom = (float(m_per_atom) ** 2) / (2.0 * n_atom)
+
+    if dE_eV_atom <= 1e-6:
+        S = 20.0
+    else:
+        S = max(1.0, min(20.0, dE0_eV_atom / dE_eV_atom))
+
+    res["checked"] = True
+    res["stoner_S"] = round(S, 3)
+    res["I_Ns"] = round(1.0 - 1.0 / S, 3)
+    res["dE_meV_atom"] = round(dE_eV_atom * 1000.0, 3)
+    return res
+
+
 def run_stage2_dense_elph(name, work_dir, scf_in, pw_exe, ph_exe, q2r_exe, matdyn_exe,
-                          dos_cell_ev, cores="8", max_nat=6, timeout_ph=7200):
+                          dos_cell_ev, stoner_S=None, cores="8", max_nat=6, timeout_ph=14400):
     meta = parse_scf_metadata(scf_in)
     nat = meta["nat"]
     if nat > max_nat:
         print(f"      ℹ️ Stufe 2 uebersprungen ({nat} Atome > Limit {max_nat}).")
         return None
 
+    nk = 4 if int(cores) >= 8 else (2 if int(cores) >= 4 else 1)
     s2_dir = os.path.join(work_dir, "stage2_dense")
     os.makedirs(s2_dir, exist_ok=True)
     pseudo_src = os.path.abspath(os.path.join(work_dir, "..", "pseudo"))
@@ -510,22 +656,26 @@ def run_stage2_dense_elph(name, work_dir, scf_in, pw_exe, ph_exe, q2r_exe, matdy
     )
     open(s2_scf_in, "w", encoding="utf-8").write(txt)
 
-    print(f"   🔬 STUFE 2 (dichtes Gitter k={k_new[0]}x{k_new[1]}x{k_new[2]}, q=4x4x4) fuer {name}...")
+    print(f"   🔬 STUFE 2 (k={k_new[0]}x{k_new[1]}x{k_new[2]}, q=4x4x4, -nk {nk}, tr2_ph=1e-12) fuer {name}...")
+    finished_ok = False
 
     try:
         if not (os.path.exists(s2_scf_out) and "JOB DONE" in open(s2_scf_out, errors="ignore").read()):
             with open(s2_scf_out, "w") as fout:
                 subprocess.run(
-                    ["mpirun", "--oversubscribe", "-x", "OMP_NUM_THREADS=1", "-np", str(cores), pw_exe, "-in", s2_scf_in],
+                    ["mpirun", "--oversubscribe", "-x", "OMP_NUM_THREADS=1", "-np", str(cores), pw_exe, "-nk", str(nk), "-in", s2_scf_in],
                     cwd=s2_dir, stdout=fout, stderr=subprocess.STDOUT, timeout=1800
                 )
         if "JOB DONE" not in open(s2_scf_out, errors="ignore").read():
             print("      ⚠️ Stufe 2 SCF fehlgeschlagen -> behalte Stufe-1-Ergebnis.")
             return None
 
+        has_checkpoint = os.path.exists(os.path.join(s2_dir, "tmp", "_ph0")) and os.path.exists(s2_ph_out)
+        recover_line = " recover = .true.,\n" if has_checkpoint else ""
         ph_txt = (
             f"Phonons Stage2\n&INPUTPH\n"
-            f" tr2_ph = 1.0d-14,\n"
+            f" tr2_ph = 1.0d-12,\n"
+            f"{recover_line}"
             f" prefix = '{prefix}',\n"
             f" outdir = './tmp',\n"
             f" fildyn = '{name}.dyn',\n"
@@ -538,13 +688,14 @@ def run_stage2_dense_elph(name, work_dir, scf_in, pw_exe, ph_exe, q2r_exe, matdy
         )
         open(s2_ph_in, "w", encoding="utf-8").write(ph_txt)
         if not (os.path.exists(s2_ph_out) and "JOB DONE" in open(s2_ph_out, errors="ignore").read()):
-            with open(s2_ph_out, "w") as fout:
+            mode = "a" if has_checkpoint else "w"
+            with open(s2_ph_out, mode) as fout:
                 subprocess.run(
-                    ["mpirun", "--oversubscribe", "-x", "OMP_NUM_THREADS=1", "-np", str(cores), ph_exe, "-in", s2_ph_in],
+                    ["mpirun", "--oversubscribe", "-x", "OMP_NUM_THREADS=1", "-np", str(cores), ph_exe, "-nk", str(nk), "-in", s2_ph_in],
                     cwd=s2_dir, stdout=fout, stderr=subprocess.STDOUT, timeout=timeout_ph
                 )
         if "JOB DONE" not in open(s2_ph_out, errors="ignore").read():
-            print("      ⚠️ Stufe 2 PH fehlgeschlagen -> behalte Stufe-1-Ergebnis.")
+            print("      ⚠️ Stufe 2 PH nicht fertig -> Checkpoint in stage2_dense/tmp bleibt fuer recover=.true. erhalten.")
             return None
 
         q2r_txt = f"&input\n fildyn='{name}.dyn',\n zasr='simple',\n flfrc='{name}.fc',\n la2F=.true.\n/\n"
@@ -567,17 +718,22 @@ def run_stage2_dense_elph(name, work_dir, scf_in, pw_exe, ph_exe, q2r_exe, matdy
             print("      ⚠️ Stufe 2 Matdyn fehlgeschlagen -> behalte Stufe-1-Ergebnis.")
             return None
 
-        res = evaluate_superconductivity(s2_dir, dos_cell_ev=dos_cell_ev, nat=nat, broad_window=(0.010, 0.025))
+        res = evaluate_superconductivity(s2_dir, dos_cell_ev=dos_cell_ev, nat=nat, stoner_S=stoner_S, broad_window=(0.010, 0.025))
         if res:
             res["stage"] = "Stage2_4x4x4"
+            finished_ok = True
             print(
                 f"   ✅ STUFE 2 FERTIG: lambda={res['lambda']}, omega_log={res['omega_log']} K, "
-                f"mu*={res['mu_star']}, Tc(AD)={res['tc_allen_dynes']} K, Tc(Eliashberg)={res['tc_eliashberg']} K"
+                f"mu*={res['mu_star']}, lam_sf={res['lambda_sf']}, Tc(AD)={res['tc_allen_dynes']} K, Tc(Eliashberg)={res['tc_eliashberg']} K"
             )
         return res
+    except subprocess.TimeoutExpired:
+        print(f"      ⏱️ Stufe 2 Timeout nach {timeout_ph}s -> Checkpoint bleibt fuer recover=.true. erhalten!")
+        return None
     except Exception as e:
         print(f"      ⚠️ Stufe 2 Ausnahme: {e}")
         return None
     finally:
-        shutil.rmtree(os.path.join(s2_dir, "tmp"), ignore_errors=True)
-        shutil.rmtree(os.path.join(s2_dir, "elph_dir"), ignore_errors=True)
+        if finished_ok:
+            shutil.rmtree(os.path.join(s2_dir, "tmp"), ignore_errors=True)
+            shutil.rmtree(os.path.join(s2_dir, "elph_dir"), ignore_errors=True)

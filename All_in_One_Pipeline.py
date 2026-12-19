@@ -504,6 +504,8 @@ def _execute_ai_tool(decision, work_dir):
             return "FEHLER: Kein 'command' angegeben."
         if any(bad in cmd.lower() for bad in AI_BLOCKED_COMMANDS):
             return f"BLOCKIERT: Sicherheitskritischer Befehl abgelehnt: {cmd}"
+        if "physics_engine.py" in cmd and any(w in cmd for w in (">", "sed -i", "tee ", "rm ", "mv ", "cp ", "write(", "open(")):
+            return "BLOCKIERT: physics_engine.py ist READ-ONLY (Physik-Gleichungen duerfen nicht durch den Agenten geaendert werden)."
         print(f"      🛠️ AI-Shell: {cmd[:140]}")
         try:
             shell_env = os.environ.copy()
@@ -539,7 +541,7 @@ def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_
     prompt = (
         f"EREIGNIS: {event_type}\n"
         f"JOB: {job_name} | PHASE: {phase}\n"
-        f"WORK_DIR: {work_dir} | PIPELINE: {os.path.abspath(__file__)} | QE_SOURCE: /home/marco/qe-source\n"
+        f"WORK_DIR: {work_dir} | PIPELINE: {os.path.abspath(__file__)} | QE_SOURCE: /home/marco/qe-source | PHYSICS_ENGINE: /home/marco/ZOS_Cloud_Compute/physics_engine.py (READ-ONLY - nur lesen, NICHT aendern!)\n"
         f"SYSTEM: CPU_Prozessbaum={cpu_pct}% | RAM={mem_pct}% | Ohne_Log_Wachstum={int(idle_sec)}s | Cores={DEFAULT_CORES}\n"
         f"HINWEIS: {extra_note}\n\n"
         f"=== AKTUELLE INPUT-DATEI ({os.path.basename(input_file)}) ===\n"
@@ -781,6 +783,15 @@ def ensure_clean_scf_after_vcrelax(name, work_dir, scf_in, scf_out):
         c_bohr = math.sqrt(sum(x * x for x in vecs[2]))
         new_in = re.sub(r"celldm\(1\)\s*=\s*[-+0-9.eEdD]+", f"celldm(1) = {a_bohr:.8f}", new_in, flags=re.IGNORECASE)
         new_in = re.sub(r"celldm\(3\)\s*=\s*[-+0-9.eEdD]+", f"celldm(3) = {(c_bohr / a_bohr):.8f}", new_in, flags=re.IGNORECASE)
+    elif ibrav_val in (6, 7):
+        if ibrav_val == 6:
+            a_bohr = math.sqrt(sum(x * x for x in vecs[0]))
+            c_bohr = math.sqrt(sum(x * x for x in vecs[2]))
+        else:
+            a_bohr = math.sqrt(sum((vecs[1][i] - vecs[0][i]) ** 2 for i in range(3)))
+            c_bohr = math.sqrt(sum((vecs[1][i] + vecs[2][i]) ** 2 for i in range(3)))
+        new_in = re.sub(r"celldm\(1\)\s*=\s*[-+0-9.eEdD]+", f"celldm(1) = {a_bohr:.8f}", new_in, flags=re.IGNORECASE)
+        new_in = re.sub(r"celldm\(3\)\s*=\s*[-+0-9.eEdD]+", f"celldm(3) = {(c_bohr / a_bohr):.8f}", new_in, flags=re.IGNORECASE)
     else:
         bohr_cell = "CELL_PARAMETERS (bohr)\n" + "".join(
             f"  {v[0]:.10f}  {v[1]:.10f}  {v[2]:.10f}\n" for v in vecs
@@ -881,9 +892,10 @@ def berechne_tc(omega_log_K, lambda_ep, mu_star=0.13):
     except Exception: return "-"
 
 def update_csv(name, status, e_fermi="-", dos_val="-", is_metal="-", min_f="-", stab="-", lam="-", wlog="-", tc="-",
-               mu_star="-", tc_ad="-", tc_eli="-", stage="-", physics_flags="-"):
+               mu_star="-", stoner_s="-", lam_sf="-", tc_ad="-", tc_eli="-", stage="-", physics_flags="-"):
     fieldnames = ['Name', 'Status', 'Fermi Energie (eV)', 'DOS @ Fermi', 'Metall?', 'Min Freq (THz)', 'Stabilität',
-                  'Lambda', 'Omega_log (K)', 'mu*', 'Tc_AD (K)', 'Tc_Eliashberg (K)', 'Tc (K)', 'Stufe', 'Physik-Flags', 'Timestamp']
+                  'Lambda', 'Omega_log (K)', 'mu*', 'Stoner_S', 'Lambda_sf', 'Tc_AD (K)', 'Tc_Eliashberg (K)', 'Tc (K)',
+                  'Stufe', 'Physik-Flags', 'Timestamp']
     rows = []
     if os.path.exists(CSV_FILE):
         with open(CSV_FILE, 'r', encoding='utf-8', errors='ignore') as f:
@@ -898,7 +910,8 @@ def update_csv(name, status, e_fermi="-", dos_val="-", is_metal="-", min_f="-", 
             row.update({'Status': status, 'Timestamp': datetime.now().strftime("%Y-%m-%d %H:%M")})
             for k, v in [('Fermi Energie (eV)', e_fermi), ('DOS @ Fermi', dos_val), ('Metall?', is_metal),
                          ('Min Freq (THz)', min_f), ('Stabilität', stab), ('Lambda', lam), ('Omega_log (K)', wlog),
-                         ('mu*', mu_star), ('Tc_AD (K)', tc_ad), ('Tc_Eliashberg (K)', tc_eli),
+                         ('mu*', mu_star), ('Stoner_S', stoner_s), ('Lambda_sf', lam_sf),
+                         ('Tc_AD (K)', tc_ad), ('Tc_Eliashberg (K)', tc_eli),
                          ('Tc (K)', tc), ('Stufe', stage), ('Physik-Flags', physics_flags)]:
                 if v != "-": row[k] = str(v)
             found = True
@@ -908,6 +921,7 @@ def update_csv(name, status, e_fermi="-", dos_val="-", is_metal="-", min_f="-", 
             'Name': name, 'Status': status, 'Fermi Energie (eV)': str(e_fermi), 'DOS @ Fermi': str(dos_val),
             'Metall?': str(is_metal), 'Min Freq (THz)': str(min_f), 'Stabilität': str(stab),
             'Lambda': str(lam), 'Omega_log (K)': str(wlog), 'mu*': str(mu_star),
+            'Stoner_S': str(stoner_s), 'Lambda_sf': str(lam_sf),
             'Tc_AD (K)': str(tc_ad), 'Tc_Eliashberg (K)': str(tc_eli), 'Tc (K)': str(tc),
             'Stufe': str(stage), 'Physik-Flags': str(physics_flags),
             'Timestamp': datetime.now().strftime("%Y-%m-%d %H:%M")
@@ -2163,9 +2177,12 @@ def main():
 
                     _meta_m = pe.parse_scf_metadata(scf_in)
                     _mag_info = pe.run_magnetism_precheck(work_dir, scf_in, PW_EXE, cores=DEFAULT_CORES)
-                    _pflags_pre = pe.get_physics_flags(_meta_m["elements"], dos_val, _meta_m["nat"], mag_info=_mag_info)
+                    _fsm_info = pe.run_fsm_stoner_check(work_dir, scf_in, PW_EXE, dos_val, mag_info=_mag_info, cores=DEFAULT_CORES)
+                    _pflags_pre = pe.get_physics_flags(_meta_m["elements"], dos_val, _meta_m["nat"], mag_info=_mag_info, fsm_info=_fsm_info, scf_in=scf_in, pseudo_dir=PSEUDO_DIR)
                     if _mag_info.get("checked"):
                         print(f"   🧲 Magnetismus-Check (nspin=2): {_mag_info['type']} (tot={_mag_info['tot_mag_per_atom']:.2f}, abs={_mag_info['abs_mag_per_atom']:.2f} uB/Atom) | Flags: {_pflags_pre}")
+                    if _fsm_info.get("checked"):
+                        print(f"   🌀 FSM-Stoner-Check: S={_fsm_info['stoner_S']:.2f} (I*Ns={_fsm_info['I_Ns']:.2f}, dE={_fsm_info['dE_meV_atom']:.2f} meV/Atom)")
                     if _mag_info.get("is_magnetic") and _mag_info.get("abs_mag_per_atom", 0.0) > 0.35:
                         print(f"   🛑 Stark magnetisch ({_mag_info['type']}) -> konventionelle BCS-Supraleitung unterdrückt.")
                         update_csv(name, "Fertig (Magnetisch)", e_fermi, round(dos_val, 4), "JA", stab="MAGNETISCH", tc="0.0", physics_flags=_pflags_pre)
@@ -2174,7 +2191,7 @@ def main():
                         git_sync(f"Fertig: {name} (Magnetisch)")
                         break
                     print(f"   ⚡ Metall (DOS={dos_val:.3f}, Flags={_pflags_pre}). Berechne Phononen...")
-                    update_csv(name, "Rechnet Phononen...", e_fermi, round(dos_val, 4), "JA", physics_flags=_pflags_pre)
+                    update_csv(name, "Rechnet Phononen...", e_fermi, round(dos_val, 4), "JA", stoner_s=(_fsm_info["stoner_S"] if _fsm_info.get("checked") else "-"), physics_flags=_pflags_pre)
                     
                     row_cur = get_csv_full_info(name)
                     cur_stab = row_cur.get('Stabilität', '-')
@@ -2286,17 +2303,18 @@ def main():
                         lam, wlog, tc = "-", "-", "-"
                         if os.path.exists(matdyn_out) and "JOB DONE" in open(matdyn_out, errors="ignore").read():
                             _meta_sc = pe.parse_scf_metadata(scf_in)
-                            _sc_res = pe.evaluate_superconductivity(work_dir, dos_cell_ev=dos_val, nat=_meta_sc["nat"])
+                            _stoner_val = _fsm_info.get("stoner_S") if "_fsm_info" in locals() and _fsm_info.get("checked") else None
+                            _sc_res = pe.evaluate_superconductivity(work_dir, dos_cell_ev=dos_val, nat=_meta_sc["nat"], stoner_S=_stoner_val)
                             if _sc_res:
                                 _stage_tag = "Stage1_2x2x2"
-                                print(f"      📊 Stufe 1 ({_sc_res['source']}): lam={_sc_res['lambda']}, wlog={_sc_res['omega_log']} K, mu*={_sc_res['mu_star']}, Tc_AD={_sc_res['tc_allen_dynes']} K, Tc_Eli={_sc_res['tc_eliashberg']} K")
-                                if max(_sc_res["tc_allen_dynes"], _sc_res["tc_eliashberg"]) >= 15.0:
-                                    _s2_res = pe.run_stage2_dense_elph(name, work_dir, scf_in, PW_EXE, PH_EXE, Q2R_EXE, MATDYN_EXE, dos_cell_ev=dos_val, cores=DEFAULT_CORES)
+                                print(f"      📊 Stufe 1 ({_sc_res['source']}): lam={_sc_res['lambda']}, wlog={_sc_res['omega_log']} K, mu*={_sc_res['mu_star']}, lam_sf={_sc_res['lambda_sf']}, Tc_AD={_sc_res['tc_allen_dynes']} K, Tc_Eli={_sc_res['tc_eliashberg']} K")
+                                if max(_sc_res["tc_allen_dynes"], _sc_res["tc_eliashberg"]) >= 12.0:
+                                    _s2_res = pe.run_stage2_dense_elph(name, work_dir, scf_in, PW_EXE, PH_EXE, Q2R_EXE, MATDYN_EXE, dos_cell_ev=dos_val, stoner_S=_stoner_val, cores=DEFAULT_CORES)
                                     if _s2_res:
                                         _sc_res, _stage_tag = _s2_res, _s2_res.get("stage", "Stage2_4x4x4")
                                 lam, wlog, tc = str(_sc_res["lambda"]), str(_sc_res["omega_log"]), _sc_res["tc_eliashberg"]
-                                _pflags_fin = pe.get_physics_flags(_meta_sc["elements"], dos_val, _meta_sc["nat"])
-                                update_csv(name, "Fertig (Metall)", e_fermi, round(dos_val, 4), "JA", lam=lam, wlog=wlog, tc=tc, mu_star=_sc_res["mu_star"], tc_ad=_sc_res["tc_allen_dynes"], tc_eli=_sc_res["tc_eliashberg"], stage=_stage_tag, physics_flags=_pflags_fin)
+                                _pflags_fin = pe.get_physics_flags(_meta_sc["elements"], dos_val, _meta_sc["nat"], mag_info=(_mag_info if "_mag_info" in locals() else None), fsm_info=(_fsm_info if "_fsm_info" in locals() else None), scf_in=scf_in, pseudo_dir=PSEUDO_DIR)
+                                update_csv(name, "Fertig (Metall)", e_fermi, round(dos_val, 4), "JA", lam=lam, wlog=wlog, tc=tc, mu_star=_sc_res["mu_star"], stoner_s=(_stoner_val if _stoner_val is not None else "-"), lam_sf=_sc_res["lambda_sf"], tc_ad=_sc_res["tc_allen_dynes"], tc_eli=_sc_res["tc_eliashberg"], stage=_stage_tag, physics_flags=_pflags_fin)
 
                         if tc == "-" and AI_ENABLED and ai_budget_left > 0:
                             print("      ⚠️ Matdyn fertig, aber lambda/omega_log/Tc fehlen -> Frage supraleiterAI...")

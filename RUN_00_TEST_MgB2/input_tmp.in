@@ -1,0 +1,15 @@
+Phonons
+&INPUTPH
+ tr2_ph=1.0d-14,
+ prefix='MgB2',
+ outdir='./tmp',
+ fildyn='00_TEST_MgB2.dyn',
+ ldisp=.true.,
+ asr=.true.,
+ fildvscf='dvscf',
+ electron_phonon='interpolated',
+ el_ph_sigma=0.005,
+ el_ph_nsigma=10,
+ search_sym=.false.,
+ nq1=2, nq2=2, nq3=2
+/

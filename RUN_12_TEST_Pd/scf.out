@@ -1,0 +1,259 @@
+
+     Program PWSCF v.7.6 starts on 19Dec2026 at 21:49:19 
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+         "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+          URL http://www.quantum-espresso.org", 
+     in publications or presentations arising from this work. More details at
+     http://www.quantum-espresso.org/quote
+
+     Parallel version (MPI), running on     8 processors
+
+     MPI processes distributed on     1 nodes
+     63105 MiB available memory on the printing compute node when the environment starts
+
+     Waiting for input...
+     Reading input from standard input
+
+     Current dimensions of program PWSCF are:
+     Max number of different atomic species (ntypx) = 10
+     Max number of k-points (npk) =  40000
+     Max angular momentum in pseudopotentials (lmaxx) =  4
+     Message from routine setup:
+     no reason to have ecutrho>4*ecutwfc
+
+     R & G space division:  proc/nbgrp/npool/nimage =       8
+     Subspace diagonalization in iterative solution of the eigenvalue problem:
+     a serial algorithm will be used
+
+
+     Parallelization info
+     --------------------
+     sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
+     Min         191      74     24                 4949     1229     225
+     Max         192      75     25                 4951     1233     227
+     Sum        1531     595    199                39597     9841    1807
+
+     Using Slab Decomposition
+
+
+
+     bravais-lattice index     =            2
+     lattice parameter (alat)  =       7.4487  a.u.
+     unit-cell volume          =     103.3177 (a.u.)^3
+     number of atoms/cell      =            1
+     number of atomic types    =            1
+     number of electrons       =        18.00
+     number of Kohn-Sham states=           13
+     kinetic-energy cutoff     =      80.0000  Ry
+     charge density cutoff     =     800.0000  Ry
+     scf convergence threshold =      1.0E-08
+     mixing beta               =       0.7000
+     number of iterations used =            6  local-TF  mixing
+     Exchange-correlation= PBE
+                           (   1   4   3   4   0   0   0)
+
+     celldm(1)=   7.448661  celldm(2)=   0.000000  celldm(3)=   0.000000
+     celldm(4)=   0.000000  celldm(5)=   0.000000  celldm(6)=   0.000000
+
+     crystal axes: (cart. coord. in units of alat)
+               a(1) = (  -0.500000   0.000000   0.500000 )  
+               a(2) = (   0.000000   0.500000   0.500000 )  
+               a(3) = (  -0.500000   0.500000   0.000000 )  
+
+     reciprocal axes: (cart. coord. in units 2 pi/alat)
+               b(1) = ( -1.000000 -1.000000  1.000000 )  
+               b(2) = (  1.000000  1.000000  1.000000 )  
+               b(3) = ( -1.000000  1.000000 -1.000000 )  
+
+
+     PseudoPot. # 1 for Pd read from file:
+     /home/marco/ZOS_Cloud_Compute/pseudo/Pd.UPF
+     MD5 check sum: eb77f42b51d86fb18e25f68156a31cf1
+     Pseudo is Norm-conserving, Zval = 18.0
+     Generated using ONCVPSP code by D. R. Hamann
+     Using radial grid of 1410 points,  6 beta functions with: 
+                l(1) =   0
+                l(2) =   0
+                l(3) =   1
+                l(4) =   1
+                l(5) =   2
+                l(6) =   2
+
+     atomic species   valence    mass     pseudopotential
+     Pd               18.00   106.42000     Pd( 1.00)
+
+     48 Sym. Ops., with inversion, found
+
+
+
+   Cartesian axes
+
+     site n.     atom                  positions (alat units)
+         1        Pd     tau(   1) = (   0.0000000   0.0000000   0.0000000  )
+
+     number of k points=   145  Methfessel-Paxton smearing, width (Ry)=  0.0200
+
+     Number of k-points >= 100: set verbosity='high' to print them.
+
+     Dense  grid:    39597 G-vectors     FFT dimensions: (  48,  48,  48)
+
+     Smooth grid:     9841 G-vectors     FFT dimensions: (  30,  30,  30)
+
+     Estimated max dynamical RAM per process >      11.57 MB
+
+     Estimated total dynamical RAM >      92.59 MB
+
+     Initial potential from superposition of free atoms
+
+     starting charge      17.9996, renormalised to      18.0000
+     Starting wfcs are   10 randomized atomic wfcs +    3 random wfcs
+
+     total cpu time spent up to now is        0.7 secs
+
+     Self-consistent Calculation
+
+     iteration #  1     ecut=    80.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.00E-02,  avg # of iterations =  3.8
+
+     Threshold (ethr) on eigenvalues was too large:
+     Diagonalizing with lowered threshold
+
+     Davidson diagonalization with overlap
+     ethr =  9.88E-05,  avg # of iterations =  2.2
+
+     total cpu time spent up to now is        3.0 secs
+
+     total energy              =    -253.20529655 Ry
+     estimated scf accuracy    <       0.01723422 Ry
+
+     iteration #  2     ecut=    80.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  9.57E-05,  avg # of iterations =  1.4
+
+     total cpu time spent up to now is        3.7 secs
+
+     total energy              =    -253.20697252 Ry
+     estimated scf accuracy    <       0.00075856 Ry
+
+     iteration #  3     ecut=    80.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  4.21E-06,  avg # of iterations =  2.3
+
+     total cpu time spent up to now is        4.5 secs
+
+     total energy              =    -253.20705265 Ry
+     estimated scf accuracy    <       0.00005039 Ry
+
+     iteration #  4     ecut=    80.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  2.80E-07,  avg # of iterations =  2.0
+
+     total cpu time spent up to now is        5.3 secs
+
+     total energy              =    -253.20705599 Ry
+     estimated scf accuracy    <       0.00000265 Ry
+
+     iteration #  5     ecut=    80.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  1.47E-08,  avg # of iterations =  2.0
+
+     total cpu time spent up to now is        6.1 secs
+
+     total energy              =    -253.20705647 Ry
+     estimated scf accuracy    <       0.00000014 Ry
+
+     iteration #  6     ecut=    80.00 Ry     beta= 0.70
+     Davidson diagonalization with overlap
+     ethr =  7.62E-10,  avg # of iterations =  1.5
+
+     total cpu time spent up to now is        6.9 secs
+
+     End of self-consistent calculation
+
+     Number of k-points >= 100: set verbosity='high' to print the bands.
+
+     the Fermi energy is    19.1368 ev
+
+!    total energy              =    -253.20705648 Ry
+     estimated scf accuracy    <          1.1E-09 Ry
+     smearing contrib. (-TS)   =      -0.00079208 Ry
+     internal energy E=F+TS    =    -253.20626439 Ry
+
+     The total energy is F=E-TS. E is the sum of the following terms:
+     one-electron contribution =     -79.50286242 Ry
+     hartree contribution      =      50.53780004 Ry
+     xc contribution           =     -24.81001351 Ry
+     ewald contribution        =    -199.43118851 Ry
+
+     convergence has been achieved in   6 iterations
+
+     Forces acting on atoms (cartesian axes, Ry/au):
+
+     atom    1 type  1   force =     0.00000000    0.00000000    0.00000000
+
+     Total force =     0.000000     Total SCF correction =     0.000000
+
+
+     Computing stress (Cartesian axis) and pressure
+
+          total   stress  (Ry/bohr**3)                   (kbar)     P=        0.02
+   0.00000016   0.00000000   0.00000000            0.02        0.00        0.00
+   0.00000000   0.00000016  -0.00000000            0.00        0.02       -0.00
+   0.00000000  -0.00000000   0.00000016            0.00       -0.00        0.02
+
+
+     Writing all to output data dir ./tmp/Pd.save/ :
+     XML data file, charge density, pseudopotentials, collected wavefunctions
+
+     init_run     :      0.51s CPU      0.57s WALL (       1 calls)
+     electrons    :      4.21s CPU      6.19s WALL (       1 calls)
+     forces       :      0.02s CPU      0.02s WALL (       1 calls)
+     stress       :      0.12s CPU      0.13s WALL (       1 calls)
+
+     Called by init_run:
+     wfcinit      :      0.18s CPU      0.25s WALL (       1 calls)
+     potinit      :      0.10s CPU      0.10s WALL (       1 calls)
+     hinit0       :      0.20s CPU      0.20s WALL (       1 calls)
+
+     Called by electrons:
+     c_bands      :      3.63s CPU      5.37s WALL (       7 calls)
+     sum_band     :      0.55s CPU      0.76s WALL (       7 calls)
+     v_of_rho     :      0.03s CPU      0.04s WALL (       7 calls)
+     mix_rho      :      0.01s CPU      0.02s WALL (       7 calls)
+
+     Called by c_bands:
+     init_us_2    :      0.06s CPU      0.09s WALL (    2465 calls)
+     cegterg      :      3.49s CPU      5.16s WALL (    1015 calls)
+
+     Called by *egterg:
+     cdiaghg      :      0.54s CPU      0.64s WALL (    3090 calls)
+     h_psi        :      2.58s CPU      3.90s WALL (    3380 calls)
+     g_psi        :      0.01s CPU      0.01s WALL (    2220 calls)
+
+     Called by h_psi:
+     h_psi:calbec :      0.15s CPU      0.23s WALL (    3380 calls)
+     vloc_psi     :      2.34s CPU      3.56s WALL (    3380 calls)
+     add_vuspsi   :      0.07s CPU      0.10s WALL (    3380 calls)
+
+     General routines
+     calbec       :      0.19s CPU      0.27s WALL (    5845 calls)
+     fft          :      0.21s CPU      0.21s WALL (      90 calls)
+     ffts         :      0.09s CPU      0.10s WALL (     115 calls)
+     fftw         :      2.62s CPU      3.98s WALL (   76835 calls)
+     interpolate  :      0.09s CPU      0.09s WALL (       7 calls)
+
+     Parallel routines
+
+     PWSCF        :      5.01s CPU      7.09s WALL
+
+
+   This run was terminated on:  21:49:26  19Dec2026            
+
+=------------------------------------------------------------------------------=
+   JOB DONE.
+=------------------------------------------------------------------------------=

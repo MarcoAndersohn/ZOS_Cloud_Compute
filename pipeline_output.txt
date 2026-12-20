@@ -1164,3 +1164,28 @@ To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
 
       🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
       ✅ System-RAM und Prozesse sind sauber.
+To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
+   ec97afc3..f8488115  main -> main
+⏩ Überspringe 00_TEST_MgB2 (Bereits vollständig analysiert, STABIL, Tc=18.532K)
+⏩ Überspringe 01_BENCH_Cu (Bereits vollständig analysiert, STABIL, Tc=0.0K)
+⏩ Überspringe 02_BENCH_AlB2 (Bereits vollständig analysiert, STABIL, Tc=3.973K)
+⏩ Überspringe 03_BENCH_Al (Bereits vollständig analysiert, STABIL, Tc=1.897K)
+⏩ Überspringe 04_BENCH_V (Bereits vollständig analysiert, STABIL, Tc=1.693K)
+⏩ Überspringe 05_BENCH_TiN (Bereits vollständig analysiert, STABIL, Tc=12.048K)
+⏩ Überspringe 06_BENCH_Pb (Bereits vollständig analysiert, STABIL, Tc=6.452K)
+⏩ Überspringe 07_BENCH_Nb (Bereits vollständig analysiert, STABIL, Tc=7.984K)
+⏩ Überspringe 08_BENCH_NbC (Bereits vollständig analysiert, STABIL, Tc=17.509K)
+⏩ Überspringe 09_BENCH_H3S_200GPa (Bereits vollständig analysiert, STABIL, Tc=215.005K)
+⏩ Überspringe 10_TEST_Ag (Bereits vollständig analysiert, STABIL, Tc=0.0K)
+
+💎 Job: 11_TEST_Fe
+      🔄 scf.out vorhanden, aber Wellenfunktionen in tmp/ fehlen -> Rechne SCF neu.
+      📉 Setze RAM-Strategie: Standard (david, mix=6, diago_david_ndim=2)
+   1️⃣  SCF (8 Cores, OOM-Lvl 0)
+      🆕 Kein gültiger Speicherstand gefunden -> Starte von vorne (From Scratch).
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PWSCF (from_scratch, 8 Cores)...
+   🧲 Magnetismus-Check (nspin=2): FM (tot=2.03, abs=2.12 uB/Atom) | Flags: MAG(FM:2.12uB)
+   🛑 Stark magnetisch (FM) -> konventionelle BCS-Supraleitung unterdrückt.
+      🧹 Heavy Files & dvscf für 11_TEST_Fe sicher bereinigt (VM Speicher gespart).

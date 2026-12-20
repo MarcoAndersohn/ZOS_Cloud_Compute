@@ -792,6 +792,13 @@ def ensure_clean_scf_after_vcrelax(name, work_dir, scf_in, scf_out):
             c_bohr = math.sqrt(sum((vecs[1][i] + vecs[2][i]) ** 2 for i in range(3)))
         new_in = re.sub(r"celldm\(1\)\s*=\s*[-+0-9.eEdD]+", f"celldm(1) = {a_bohr:.8f}", new_in, flags=re.IGNORECASE)
         new_in = re.sub(r"celldm\(3\)\s*=\s*[-+0-9.eEdD]+", f"celldm(3) = {(c_bohr / a_bohr):.8f}", new_in, flags=re.IGNORECASE)
+    elif ibrav_val == 8:
+        a_bohr = math.sqrt(sum(x * x for x in vecs[0]))
+        b_bohr = math.sqrt(sum(x * x for x in vecs[1]))
+        c_bohr = math.sqrt(sum(x * x for x in vecs[2]))
+        new_in = re.sub(r"celldm\(1\)\s*=\s*[-+0-9.eEdD]+", f"celldm(1) = {a_bohr:.8f}", new_in, flags=re.IGNORECASE)
+        new_in = re.sub(r"celldm\(2\)\s*=\s*[-+0-9.eEdD]+", f"celldm(2) = {(b_bohr / a_bohr):.8f}", new_in, flags=re.IGNORECASE)
+        new_in = re.sub(r"celldm\(3\)\s*=\s*[-+0-9.eEdD]+", f"celldm(3) = {(c_bohr / a_bohr):.8f}", new_in, flags=re.IGNORECASE)
     else:
         bohr_cell = "CELL_PARAMETERS (bohr)\n" + "".join(
             f"  {v[0]:.10f}  {v[1]:.10f}  {v[2]:.10f}\n" for v in vecs

@@ -855,3 +855,221 @@ To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
       📊 Stufe 1 (lambda(b=0.0350)+a2F.dos7): lam=0.7575, wlog=181.99 K, mu*=0.11, lam_sf=0.0296, Tc_AD=5.642 K, Tc_Eli=5.185 K
       🌙 Nachtruhe (00:56): Telegram-Nachricht gepuffert.
       🧹 Heavy Files & dvscf für 16_TEST_Re sicher bereinigt (VM Speicher gespart).
+To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
+   b63b273f..197a7bdb  main -> main
+
+💎 Job: 17_TEST_Sn
+      📉 Setze RAM-Strategie: Standard (david, mix=6, diago_david_ndim=2)
+   1️⃣  SCF (8 Cores, OOM-Lvl 0)
+      🆕 Kein gültiger Speicherstand gefunden -> Starte von vorne (From Scratch).
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PWSCF (from_scratch, 8 Cores)...
+   🔄 vc-relax fertig -> starte sauberen finalen SCF (la2F=.true.) auf entspannter Geometrie...
+      📉 Setze RAM-Strategie: Standard (david, mix=6, diago_david_ndim=2)
+   1️⃣  SCF (8 Cores, OOM-Lvl 0)
+      🆕 Kein gültiger Speicherstand gefunden -> Starte von vorne (From Scratch).
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PWSCF (from_scratch, 8 Cores)...
+   ✅ Finaler sauberer SCF abgeschlossen.
+   🧲 Magnetismus-Check (nspin=2): NM (tot=0.00, abs=0.00 uB/Atom) | Flags: SOC_SCALAR_PP
+   ⚡ Metall (DOS=0.980, Flags=SOC_SCALAR_PP). Berechne Phononen...
+   🔍 PHASE 1: Stabilitätsanalyse für 17_TEST_Sn...
+      🧠 Erbe Kernanzahl von SCF, Starte Phase 1 mit 8 Core(s).
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PHONONEN (Cores: 8)...
+      ⚠️ Phonon Crash/OOM! (Phase: Stabilität)
+      --- PHONON ERROR LOG ---
+           PHONON       :     34.40s CPU     37.69s WALL
+      
+      
+      
+           Representation #   1 mode #   1
+      
+           Self-consistent Calculation
+      
+           Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+      
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine scale_sym_ops (12):
+           incompatible FFT grid
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 1 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+      [Supraleiter-HPC-Knoten:08746] 7 more processes have sent help message help-mpi-api.txt / mpi-abort
+      [Supraleiter-HPC-Knoten:08746] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+      --------------------
+      🛡️ Phonon-Recovery, Versuch 1/3
+      📉 tr2_ph=1.0d-12
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PHONONEN (Cores: 8)...
+      ⚠️ Phonon Crash/OOM! (Phase: Stabilität)
+      --- PHONON ERROR LOG ---
+      
+      
+      
+           Representation #   1 mode #   1
+      
+           Self-consistent Calculation
+      
+           Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+      
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine scale_sym_ops (12):
+           incompatible FFT grid
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 4 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      [Supraleiter-HPC-Knoten:08774] 7 more processes have sent help message help-mpi-api.txt / mpi-abort
+      [Supraleiter-HPC-Knoten:08774] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+      [warn] Epoll MOD(1) on fd 22 failed. Old events were 6; read change was 0 (none); write change was 2 (del); close change was 0 (none): Bad file descriptor
+      --------------------
+      🛡️ Phonon-Recovery, Versuch 2/3
+      🚨 NOTFALL-MODUS, Sym=OFF, tr2_ph=1.0d-10
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PHONONEN (Cores: 8)...
+      ⚠️ Phonon Crash/OOM! (Phase: Stabilität)
+      --- PHONON ERROR LOG ---
+           PHONON       :     34.89s CPU     37.80s WALL
+      
+      
+      
+           Representation #   1 mode #   1
+      
+           Self-consistent Calculation
+      
+           Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+      
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine scale_sym_ops (12):
+           incompatible FFT grid
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 4 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+      [Supraleiter-HPC-Knoten:08810] 7 more processes have sent help message help-mpi-api.txt / mpi-abort
+      [Supraleiter-HPC-Knoten:08810] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+      --------------------
+      🛡️ Phonon-Recovery, Versuch 3/3
+      🤖 Frage Foundry-Agent 'supraleiterAI' (PHONON_FINAL_CRASH_HARD)...
+      🧠 Neuer Foundry-Agent Thread erstellt: conv_02c058045cdfc7e000kZmoaHjebomELUV9Q5tGY9G0K4CrNbjs
+      🔎 AI-Untersuchung 1/20 [RUN_SHELL]: Check All_in_One_Pipeline.py for handling of symmetry/ibrav issues and whether ibrav is used
+      ⚠️ Ungültige KI-Antwort in Schritt 2 (1/3): 'Ich sehe, dass der Befehl fehlgeschlagen ist, weil kein `command` angegeben wurde. Ich habe auch keine READ_FILE oder RUN_SHELL Werkzeuge zur Verfügung - nur die `web___search` Funktion.\n\nLassen Sie mich die Situation analysieren: Sie bitten mich um eine Analyse und scheinen in einem mehrstufigen Un'
+      ⚠️ Ungültige KI-Antwort in Schritt 3 (2/3): '```json\n{\n  "analysis": "Schritt 1/20 ist fehlgeschlagen, weil kein \'command\' Parameter an RUN_SHELL übergeben wurde. Dies war ein Aufruf-Fehler. Da ich nur web___search zur Verfügung habe und keinen Zugriff auf READ_FILE oder RUN_SHELL, kann ich keine Shell-Befehle ausführen. Ich benötige mehr Kont'
+      🔎 AI-Untersuchung 3/20 [RUN_SHELL]: Prüfe aktuellen Status des Jobs und ob matdyn.x erfolgreich lief
+      🛠️ AI-Shell: cd /home/marco/job && ls -la *.out *.in *.log 2>/dev/null; echo '---'; tail -50 matdyn.out 2>/dev/null || echo 'No matdyn.out'; echo '---'; 
+      ⚠️ Ungültige KI-Antwort in Schritt 4 (1/3): '```json\n{\n  "analysis": "Schritt 3 zeigt: (1) Keine matdyn.out und q2r.out Dateien vorhanden - diese werden von Phononen-Berechnungen (Quantum ESPRESSO) erwartet. (2) Ein SCREEN-Prozess läuft seit Dec19 mit All_in_One_Pipeline.py im Verzeichnis ~/ZOS_Cloud_Compute. (3) STDERR zeigt: cd zu /home/marc'
+      ⚠️ Ungültige KI-Antwort in Schritt 5 (2/3): '```json\n{\n  "analysis": "Schritt 3 zeigt: matdyn.out und q2r.out fehlen. Pipeline-Prozess (PID 1355) läuft seit Dec19 in Screen-Session unter ~/ZOS_Cloud_Compute. STDERR: cd zu /home/marco/job fehlgeschlagen, Verzeichnis existiert nicht. Pipeline hängt vermutlich oder ist fehlgeschlagen.",\n  "next_a'
+      🔎 AI-Untersuchung 5/20 [RUN_SHELL]: Prüfe aktuellen Status des Jobs und ob matdyn.x erfolgreich lief
+      🛠️ AI-Shell: cd /home/marco/job && ls -la *.out *.in *.log 2>/dev/null; echo '---'; tail -50 matdyn.out 2>/dev/null || echo 'No matdyn.out'; echo '---'; 
+      ⚠️ Ungültige KI-Antwort in Schritt 6 (1/3): '```json\n{\n  "analysis": "Unverändert zu Schritt 3. Kein Fortschritt: matdyn.out und q2r.out fehlen weiterhin. Pipeline (PID 1355) läuft unverändert seit Dec19 mit 0:27 CPU-Zeit. STDERR unverändert: /home/marco/job existiert nicht. Pipeline ist blockiert.",\n  "conclusion": "Pipeline steckt fest. /hom'
+      ⚠️ Ungültige KI-Antwort in Schritt 7 (2/3): '{"analysis": "Schritte 3 und 5 identisch. Keine matdyn.out/q2r.out. Pipeline PID 1355 seit Dec19 blockiert, kaum CPU. /home/marco/job fehlt. Pipeline hängt fest.", "verdict": "Pipeline stalled", "final": true}'
+      🔎 AI-Untersuchung 7/20 [RUN_SHELL]: Prüfe aktuellen Status des Jobs und ob matdyn.x erfolgreich lief
+      🛠️ AI-Shell: cd /home/marco/job && ls -la *.out *.in *.log 2>/dev/null; echo '---'; tail -50 matdyn.out 2>/dev/null || echo 'No matdyn.out'; echo '---'; 
+      ⚠️ Ungültige KI-Antwort in Schritt 8 (1/3): '{"analysis": "Schritte 3,5,7 alle identisch. matdyn.out/q2r.out fehlen. Pipeline PID 1355 unverändert seit Dec19. /home/marco/job existiert nicht. Kein Fortschritt erkennbar.", "conclusion": "Pipeline dauerhaft blockiert. Eingreifen erforderlich: Prozess killen, /home/marco/job erstellen, Pipeline n'
+      ⚠️ Ungültige KI-Antwort in Schritt 9 (2/3): '{"final": true, "status": "Pipeline stalled since Dec19, matdyn.out and q2r.out missing, /home/marco/job directory not found. Needs manual restart."}'
+      🔎 AI-Untersuchung 9/20 [RUN_SHELL]: Prüfe aktuellen Status des Jobs und ob matdyn.x erfolgreich lief
+      🛠️ AI-Shell: cd /home/marco/job && ls -la *.out *.in *.log 2>/dev/null; echo '---'; tail -50 matdyn.out 2>/dev/null || echo 'No matdyn.out'; echo '---'; 
+      ⚠️ Ungültige KI-Antwort in Schritt 10 (1/3): '{"analysis": "Unchanged since step 3. matdyn.out/q2r.out missing. Pipeline hung since Dec19. /home/marco/job missing.", "verdict": "STALLED - no progress across steps 3/5/7/9", "recommendation": "kill PID 1355, create /home/marco/job, restart pipeline", "final": true}'
+      🧠 KI-Entscheidung [KILL AND RESTART]: -
+      🌙 Nachtruhe (01:46): Telegram-Nachricht gepuffert.
+      ❌ Phononen endgültig fehlgeschlagen.

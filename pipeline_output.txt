@@ -1385,3 +1385,64 @@ To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
 To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
    116d6e4b..dc213af2  main -> main
       ❤️ Git Heartbeat (Phonon)...
+To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
+   dc213af2..3b8b5573  main -> main
+      ⚠️ Phonon Crash/OOM! (Phase: El-Ph)
+      --- PHONON ERROR LOG ---
+      
+            iter #   5 total cpu time : 14924.5 secs   av.it.:   9.3
+            thresh= 1.469E-06 alpha_mix =  0.700 |ddv_scf|^2 =  7.310E-12
+      
+            iter #   6 total cpu time : 15195.0 secs   av.it.:   9.4
+            thresh= 2.704E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.312E-13
+      
+           End of self-consistent calculation
+      
+           Convergence has been achieved 
+      
+           Number of q in the star =    4
+           List of q in the star:
+                1   0.500000000   0.000000000  -0.924090887
+                2   0.000000000  -0.500000000   0.924090887
+                3  -0.500000000   0.000000000  -0.924090887
+                4   0.000000000   0.500000000   0.924090887
+      
+           Diagonalizing the dynamical matrix
+      
+           q = (    0.500000000   0.000000000  -0.924090887 ) 
+      
+       **************************************************************************
+           freq (    1) =       1.215198 [THz] =      40.534630 [cm-1]
+           freq (    2) =       1.915742 [THz] =      63.902287 [cm-1]
+           freq (    3) =       2.224194 [THz] =      74.191140 [cm-1]
+           freq (    4) =       3.125408 [THz] =     104.252403 [cm-1]
+           freq (    5) =       3.492141 [THz] =     116.485301 [cm-1]
+           freq (    6) =       3.723623 [THz] =     124.206701 [cm-1]
+       **************************************************************************
+           Electron-phonon interaction  ...
+      
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 3 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+      
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine lint (876):
+           cannot remap grid on k-point list
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      [Supraleiter-HPC-Knoten:06698] [[28188,0],0] ORTE_ERROR_LOG: Data unpack had inadequate space in file ../../../orte/util/show_help.c at line 513
+      [Supraleiter-HPC-Knoten:06698] 6 more processes have sent help message help-mpi-api.txt / mpi-abort
+      [Supraleiter-HPC-Knoten:06698] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+      --------------------
+      🛡️ Phonon-Recovery, Versuch 2/3
+      🚨 NOTFALL-MODUS, Sym=OFF, tr2_ph=1.0d-10
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PHONONEN (Cores: 8)...
+      ❤️ Git Heartbeat (Phonon)...

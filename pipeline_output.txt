@@ -1461,3 +1461,88 @@ To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
 To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
    330d9fa4..727c254c  main -> main
       ❤️ Git Heartbeat (Phonon)...
+To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
+   727c254c..532e2501  main -> main
+      ⚠️ Phonon Crash/OOM! (Phase: El-Ph)
+      --- PHONON ERROR LOG ---
+            thresh= 1.047E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.042E-09
+      
+            iter #   4 total cpu time : 11450.0 secs   av.it.:   9.5
+            thresh= 4.518E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.157E-10
+      
+            iter #   5 total cpu time : 11722.7 secs   av.it.:   9.3
+            thresh= 1.469E-06 alpha_mix =  0.700 |ddv_scf|^2 =  7.310E-12
+      
+           End of self-consistent calculation
+      
+           Convergence has been achieved 
+      
+           Number of q in the star =    4
+           List of q in the star:
+                1   0.500000000   0.000000000  -0.924090887
+                2   0.000000000  -0.500000000   0.924090887
+                3  -0.500000000   0.000000000  -0.924090887
+                4   0.000000000   0.500000000   0.924090887
+      
+           Diagonalizing the dynamical matrix
+      
+           q = (    0.500000000   0.000000000  -0.924090887 ) 
+      
+       **************************************************************************
+           freq (    1) =      -2.078805 [THz] =     -69.341462 [cm-1]
+           freq (    2) =      -0.865706 [THz] =     -28.876828 [cm-1]
+           freq (    3) =       1.069312 [THz] =      35.668418 [cm-1]
+           freq (    4) =       3.683672 [THz] =     122.874077 [cm-1]
+           freq (    5) =       4.070243 [THz] =     135.768687 [cm-1]
+           freq (    6) =       5.110947 [THz] =     170.482841 [cm-1]
+       **************************************************************************
+           Electron-phonon interaction  ...
+      
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 2 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+      
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine lint (876):
+           cannot remap grid on k-point list
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      [Supraleiter-HPC-Knoten:08592] 7 more processes have sent help message help-mpi-api.txt / mpi-abort
+      [Supraleiter-HPC-Knoten:08592] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+      --------------------
+      🛡️ Phonon-Recovery, Versuch 3/3
+      🤖 Frage Foundry-Agent 'supraleiterAI' (PHONON_FINAL_CRASH_HARD)...
+      🔎 AI-Untersuchung 1/20 [READ_FILE]: Phonon-Berechnung crasht bei Electron-Phonon-Interaktion mit 'cannot remap grid on k-point list' in Routine lint (876). Muss QE-Quellcode lint.f90 prüfen um Ursache zu verstehen - vermutlich Inkompatibilität zwischen k-Punkt-Gitter (12x12x16) und q-Punkt-Gitter (2x2x2) mit force_symmorphic=.true.
+      🔎 AI-Untersuchung 2/20 [RUN_SHELL]: Datei nicht unter erwartetem Pfad. Muss zuerst lint.f90 im QE-Quellcode finden mit find-Befehl.
+      🛠️ AI-Shell: find /home/marco/qe-source -name "lint.f90" -type f 2>/dev/null
+      🔎 AI-Untersuchung 3/20 [READ_FILE]: lint.f90 gefunden unter PP/simple_transport/src/. Jetzt Zeilen um 876 lesen um 'cannot remap grid on k-point list' Fehler zu verstehen.
+      🔎 AI-Untersuchung 4/20 [READ_FILE]: Nur 111 Zeilen in lint.f90, Fehler bei Zeile 876 liegt außerhalb. Vermutlich andere lint-Routine. Suche nach 'cannot remap grid on k-point list' im gesamten QE-Quellcode.
+      🔎 AI-Untersuchung 5/20 [RUN_SHELL]: Die Fehlermeldung 'cannot remap grid on k-point list' kommt aus einer anderen lint-Routine (nicht PP/simple_transport). In Zeile 101 dieser Version ist der Aufruf auskommentiert. Die aktive Routine die den Fehler wirft ist woanders. Suche nach 'cannot remap grid on k-point list' im gesamten QE-Quellcode.
+      🛠️ AI-Shell: grep -r "cannot remap grid on k-point list" /home/marco/qe-source/ --include="*.f90" --include="*.F90" --include="*.f" -l
+      🔎 AI-Untersuchung 6/20 [READ_FILE]: Gefunden in elphon.f90 (PHonon/PH). Das ist die relevante Datei für den Electron-Phonon-Crash. Prüfe den Kontext um 'cannot remap grid on k-point list'.
+      🔎 AI-Untersuchung 7/20 [RUN_SHELL]: Zeilen 860-910 zeigen nicht den Fehler. Suche nach der genauen Zeile mit 'cannot remap grid on k-point list' in elphon.f90 und den umgebenden Kontext.
+      🛠️ AI-Shell: grep -n "cannot remap grid on k-point list" /home/marco/qe-source/PHonon/PH/elphon.f90
+      🔎 AI-Untersuchung 8/20 [READ_FILE]: Zeile 2152 in elphon.f90 enthält den Fehler. Lese den umgebenden Kontext der lint-Subroutine in elphon.f90.
+      🔎 AI-Untersuchung 9/20 [RUN_SHELL]: Der Fehler 'cannot remap grid on k-point list' tritt auf, weil ein k-Punkt aus der dichten Grid-Liste (12x12x16=2304 Punkte, nk1/nk2/nk3 aus a2Fsave) nicht auf das uniforme kxq-Gitter remappt werden kann. Das Problem ist die Kombination force_symmorphic=.true. mit dem q-Gitter (2x2x2). force_symmorphic=.true. deaktiviert Symmorphisierungs-Checks, aber der lint-Algorithmus braucht volle Gittersymmetrie. Prüfe, ob das Problem durch Entfernen von force_symmorphic oder Anpassen der nq-Werte lösbar ist. Zuerst: Prüfe ob force_symmorphic in elphon.f90 oder anderswo den lint-Aufruf beeinflusst.
+      🛠️ AI-Shell: grep -n "force_symmorphic\|search_sym\|lint" /home/marco/qe-source/PHonon/PH/elphon.f90 | head -40
+      🔎 AI-Untersuchung 10/20 [READ_FILE]: lint wird in Zeilen 939, 990, 993 aufgerufen. Prüfe den Kontext der Aufrufe um zu verstehen welche Parameter übergeben werden und ob search_sym/force_symmorphic Einfluss haben.
+      🔎 AI-Untersuchung 11/20 [RUN_SHELL]: Der lint-Aufruf in Zeile 990 verwendet nk1,nk2,nk3 (aus dem Phonon-q-Gitter, 2x2x2) und nks_real (k-Punkte aus der SCF-Rechnung). Der Fehler kommt, weil k-Punkte des 12x12x16-Gitters nicht auf das 2x2x2-q-Gitter gemappt werden können. Das ist ein bekanntes Problem: das q-Gitter (nq1,nq2,nq3) muss das k-Gitter der SCF-Rechnung teilen. 12/2=6, 12/2=6, aber 16/2=8 - das sollte gehen. Prüfe nsymq vs nsym. search_sym=.false. könnte nsymq beeinflussen. Prüfe ph.out weiter oben auf Symmetrie-Informationen.
+      🛠️ AI-Shell: head -150 /home/marco/ZOS_Cloud_Compute/RUN_17_TEST_Sn/ph.out
+      🔎 AI-Untersuchung 12/20 [RUN_SHELL]: Wichtig: search_sym=.false. in der ph.in aber 9 Sym.Ops. werden verwendet. Das q-Gitter hat 4 q-Punkte, SCF hat 875 k-Punkte (Gamma-zentriert, 12x12x16). Der Fehler tritt erst beim letzten q-Punkt im el-ph Teil auf. Prüfe, ob der Fehler mit search_sym=.true. oder Anpassung der nq-Werte vermeidbar ist. Zuerst: Prüfe wie nsymq in elphon.f90 bestimmt wird - ob search_sym darauf Einfluss hat.
+      🛠️ AI-Shell: grep -n "nsymq\|search_sym\|lgamma" /home/marco/qe-source/PHonon/PH/elphon.f90 | head -30
+      🔎 AI-Untersuchung 13/20 [RUN_SHELL]: nsymq kommt aus lr_symm_base. Prüfe ob search_sym=.false. die Symmetrieanalyse für das q-Gitter beeinflusst und ob das der Grund für den lint-Fehler ist. Der Fehler 'cannot remap grid on k-point list' bedeutet: ein k-Punkt des dichten Gitters (12x12x16) kann nicht via Symmetrie-Operationen auf das q-Gitter (2x2x2) abgebildet werden. Das ist typisch wenn das q-Gitter nicht kommensurabel mit dem k-Gitter ist oder Symmetrien fehlen. Problem könnte force_symmorphic=.true. sein - das zwingt symmorphe Symmetrien, was die Anzahl der Symmetrie-Operationen reduziert. Prüfe die effektive Anzahl Symmetrien mit und ohne force_symmorphic.
+      🛠️ AI-Shell: grep -rn "force_symmorphic" /home/marco/qe-source/PHonon/ --include="*.f90" --include="*.F90" | head -20
+      🔎 AI-Untersuchung 14/20 [RUN_SHELL]: force_symmorphic wird nicht in PHonon/, sondern woanders in QE verarbeitet. Der Fehler ist: bei q=(0.5, 0.0, -0.92409) crasht lint. Das Problem ist das Zusammenspiel von nq1/nq2/nq3=2 und dem 12x12x16 k-Gitter mit spezieller Symmetrie. Der einfachste Fix: search_sym=.true. setzen (statt .false.) damit QE die korrekte Symmetrie findet, oder nq1/nq2/nq3 auf Werte setzen die das k-Gitter teilen. Alternativ: force_symmorphic aus scf.in entfernen. force_symmorphic=.true. in scf.in zwingt symmorphe Symmetrie, was nsym reduziert und den lint-Algorithmus brechen kann. Entferne force_symmorphic aus scf.in und starte neu.
+      🛠️ AI-Shell: grep -rn "force_symmorphic" /home/marco/qe-source/ --include="*.f90" --include="*.F90" | head -20
+      🔎 AI-Untersuchung 15/20 [READ_FILE]: force_symmorphic wird in PW/src gelesen. Der Effekt: reduziert Symmetrie-Operationen auf symmorphe. Bei 12x12x16 k-Gitter und 2x2x2 q-Gitter kann das den lint-Algorithmus brechen. Lösung: force_symmorphic aus scf.in entfernen und SCF+Phonon neu starten. Zuvor aber prüfen ob das SCF mit force_symmorphic=.true. bereits lief und die Wellenfunktionen gespeichert wurden (die dann mit anderen Symmetrien nicht kompatibel wären). Die sauberste Lösung: force_symmorphic aus der scf.in entfernen und den gesamten Job neustarten.
+      🔎 AI-Untersuchung 16/20 [RUN_SHELL]: Fehler: kein path. Nutze RUN_SHELL mit cat um scf.in zu lesen und force_symmorphic zu prüfen.
+      🛠️ AI-Shell: cat /home/marco/ZOS_Cloud_Compute/RUN_17_TEST_Sn/scf.in
+      🧠 KI-Entscheidung [PATCH_SCF_AND_RESTART]: force_symmorphic=.true. in scf.in reduziert die Symmetrie-Operationen und verursacht den 'cannot remap grid on k-point list'-Fehler im lint-Algorithmus der el-ph Berechnung. Entferne force_symmorphic=.true., ersetze es mit force_symmorphic=.false. (oder entferne es ganz, da .false. der Default ist). Auch search_sym=.false. in ph.in sollte auf .true. gesetzt werden. SCF muss neu laufen, dann Phonon.
+      🌙 Nachtruhe (07:43): Telegram-Nachricht gepuffert.
+      🩹 KI-Patch erfolgreich in scf.in geschrieben (Backup erstellt).

@@ -74,7 +74,7 @@ except Exception:
 TELEGRAM_CHAT_ID = "711461437"
 TELEGRAM_QUEUE_FILE = "/home/marco/.telegram_queue.txt"
 QUIET_HOURS_START = 22  # 22:00 Uhr (Europe/Berlin)
-QUIET_HOURS_END = 8     # 08:00 Uhr (Europe/Berlin)
+QUIET_HOURS_END = 9     # 09:00 Uhr (Europe/Berlin)
 
 LOGIC_APP_NAME = "AutoRestart-Supraleiter"
 RESOURCE_GROUP = "rg-supraleiter-se"

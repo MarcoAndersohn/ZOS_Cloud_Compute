@@ -1546,3 +1546,206 @@ To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
       🧠 KI-Entscheidung [PATCH_SCF_AND_RESTART]: force_symmorphic=.true. in scf.in reduziert die Symmetrie-Operationen und verursacht den 'cannot remap grid on k-point list'-Fehler im lint-Algorithmus der el-ph Berechnung. Entferne force_symmorphic=.true., ersetze es mit force_symmorphic=.false. (oder entferne es ganz, da .false. der Default ist). Auch search_sym=.false. in ph.in sollte auf .true. gesetzt werden. SCF muss neu laufen, dann Phonon.
       🌙 Nachtruhe (07:43): Telegram-Nachricht gepuffert.
       🩹 KI-Patch erfolgreich in scf.in geschrieben (Backup erstellt).
+To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
+   532e2501..fa4739e6  main -> main
+
+💎 Job: 17_TEST_Sn (AI-Runde 1/15)
+   1️⃣  SCF (8 Cores, OOM-Lvl 0)
+      🆕 Kein gültiger Speicherstand gefunden -> Starte von vorne (From Scratch).
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PWSCF (from_scratch, 8 Cores)...
+   🧲 Magnetismus-Check (nspin=2): NM (tot=0.00, abs=0.00 uB/Atom) | Flags: SOC_SCALAR_PP
+   ⚡ Metall (DOS=0.980, Flags=SOC_SCALAR_PP). Berechne Phononen...
+   ⚛️ Erster Start von Phase 2 für 17_TEST_Sn, Lösche Phase 1 Cache...
+   ⚛️ PHASE 2: Berechne Elektron-Phonon-Kopplung...
+      🧠 Erbe Kernanzahl von SCF, Starte Phase 2 mit 8 Core(s).
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PHONONEN (Cores: 8)...
+      ⚠️ Phonon Crash/OOM! (Phase: El-Ph)
+      --- PHONON ERROR LOG ---
+           PHONON       :     40.16s CPU     45.29s WALL
+      
+      
+      
+           Representation #   1 mode #   1
+      
+           Self-consistent Calculation
+      
+           Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+      
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 4 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine scale_sym_ops (12):
+           incompatible FFT grid
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      [Supraleiter-HPC-Knoten:09952] 7 more processes have sent help message help-mpi-api.txt / mpi-abort
+      [Supraleiter-HPC-Knoten:09952] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+      --------------------
+      🛡️ Phonon-Recovery, Versuch 1/3
+      📉 tr2_ph=1.0d-12
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PHONONEN (Cores: 8)...
+      ⚠️ Phonon Crash/OOM! (Phase: El-Ph)
+      --- PHONON ERROR LOG ---
+           PHONON       :     39.89s CPU     44.67s WALL
+      
+      
+      
+           Representation #   1 mode #   1
+      
+           Self-consistent Calculation
+      
+           Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+      
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine scale_sym_ops (12):
+           incompatible FFT grid
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 6 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+      [Supraleiter-HPC-Knoten:09979] 7 more processes have sent help message help-mpi-api.txt / mpi-abort
+      [Supraleiter-HPC-Knoten:09979] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+      --------------------
+      🛡️ Phonon-Recovery, Versuch 2/3
+      🚨 NOTFALL-MODUS, Sym=OFF, tr2_ph=1.0d-10
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PHONONEN (Cores: 8)...
+      ⚠️ Phonon Crash/OOM! (Phase: El-Ph)
+      --- PHONON ERROR LOG ---
+           PHONON       :     40.43s CPU     45.01s WALL
+      
+      
+      
+           Representation #   1 mode #   1
+      
+           Self-consistent Calculation
+      
+           Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+      
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine scale_sym_ops (12):
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 3 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+           incompatible FFT grid
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      [Supraleiter-HPC-Knoten:10016] 7 more processes have sent help message help-mpi-api.txt / mpi-abort
+      [Supraleiter-HPC-Knoten:10016] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+      --------------------
+      🛡️ Phonon-Recovery, Versuch 3/3
+      🤖 Frage Foundry-Agent 'supraleiterAI' (PHONON_FINAL_CRASH_HARD)...
+      🔎 AI-Untersuchung 1/20 [RUN_SHELL]: Jetzt 17 Sym.Ops. (vorher 9 mit force_symmorphic). Neuer Fehler: 'incompatible FFT grid' in scale_sym_ops. FFT-Grid (80,80,80) ist nicht kompatibel mit allen 17 Symmetrie-Operationen des tetragonalen Gitters. Prüfe scale_sym_ops im QE-Quellcode um die FFT-Grid-Anforderungen zu verstehen.
+      🛠️ AI-Shell: grep -rn "incompatible FFT grid" /home/marco/qe-source/ --include="*.f90" --include="*.F90" -l
+      🔎 AI-Untersuchung 2/20 [RUN_SHELL]: Suche auch nach scale_sym_ops Routine, die den Fehler wirft.
+      🛠️ AI-Shell: grep -rn "scale_sym_ops" /home/marco/qe-source/ --include="*.f90" --include="*.F90" -l
+      🔎 AI-Untersuchung 3/20 [READ_FILE]: Der Fehler 'incompatible FFT grid' kommt aus ruotaijk.f90 via scale_sym_ops. Lese ruotaijk.f90 um die FFT-Kompatibilitätsbedingungen zu verstehen.
+      🔎 AI-Untersuchung 4/20 [RUN_SHELL]: Verstehe den Fehler: FFT-Grid (80,80,80) ist nicht kompatibel mit den 17 Symmetrie-Operationen. Die Bedingung in Zeilen 45-50: MOD(s(2,1)*nr1, nr2) muss 0 sein etc. Bei einem tetragonalen Gitter (ibrav=7, BCT) mit celldm(3)=0.541 braucht der FFT-Grid unterschiedliche Dimensionen in z-Richtung. Die SCF lief mit force_symmorphic=.true. was nur 9 symmorphe SymOps erlaubt die mit (80,80,80) kompatibel sind. Ohne force_symmorphic kommen 17 SymOps, von denen einige Rotationen enthalten die x<->y mischen und daher nr1=nr2 erfordern (was ok ist), aber auch z<->x/y mischen könnten. Prüfe die Symmetrie-Operationen. Besser: FFT-Grid anpassen. QE müsste das automatisch tun - prüfe ob der smooth grid (50,60,60) anders ist. Der Fehler kommt vom PHonon-Code bei symmetrization. Lösung: force_symmorphic wieder rein, aber diesmal den lint-Fehler anders fixen - oder FFT-Grid manuell anpassen.
+      🛠️ AI-Shell: grep -rn "nr1\|nr2\|nr3\|fft_grid" /home/marco/qe-source/PHonon/PH/*.f90 | grep -i "scale_sym\|grid" | head -20
+      🔎 AI-Untersuchung 5/20 [READ_FILE]: phq_setup.f90 Zeile 208 prüft check_grid_sym. Das könnte den Fehler früher abfangen. Aber der Fehler kommt von syme2.f90 oder dvscf_q2r.f90. Wichtig: Die SCF lief erfolgreich mit force_symmorphic=.true. und FFT (80,80,80). Ohne force_symmorphic kommen 8 zusätzliche nicht-symmorphe SymOps die das FFT-Grid nicht respektieren. Beste Lösung: force_symmorphic=.true. beibehalten UND den lint-Fehler anders fixen. Oder: FFT-Grid so wählen dass alle 17 SymOps kompatibel sind. Für BCT mit c/a=0.541 ist das schwierig. force_symmorphic ist der pragmatischere Weg. Prüfe warum lint mit force_symmorphic=.true. und 9 SymOps fehlschlug.
+      🔎 AI-Untersuchung 6/20 [RUN_SHELL]: Fehler bei READ_FILE ohne path. Nutze RUN_SHELL mit grep für check_grid_sym.
+      🛠️ AI-Shell: grep -rn "check_grid_sym" /home/marco/qe-source/ --include="*.f90" --include="*.F90" -l
+      🔎 AI-Untersuchung 7/20 [RUN_SHELL]: Der ursprüngliche Fehler mit force_symmorphic=.true. war 'cannot remap grid on k-point list' in lint. Jetzt mit force_symmorphic entfernt kommt 'incompatible FFT grid'. Der bessere Ansatz: force_symmorphic=.true. beibehalten (SCF lief damit), und den lint-Fehler im el-ph Teil fixen. Der lint-Fehler kam bei einem q-Punkt mit nicht-trivialen Koordinaten. Prüfe ob search_sym=.true. (statt .false.) in ph.in mit force_symmorphic den lint-Fehler behebt. search_sym=.false. deaktiviert die Suche nach zusätzlichen Symmetrien für q-Punkte, was nsymq reduzieren kann. Mit search_sym=.true. findet QE mehr q-Symmetrien und lint könnte funktionieren.
+      🛠️ AI-Shell: cat /home/marco/ZOS_Cloud_Compute/RUN_17_TEST_Sn/ph.in
+      🧠 KI-Entscheidung [PATCH_QE_INPUT]: Zweigleisige Strategie: (1) force_symmorphic=.true. in scf.in belassen (SCF lief damit erfolgreich, FFT-Grid kompatibel). (2) search_sym=.true. in ph.in setzen damit nsymq für jeden q-Punkt korrekt bestimmt wird und der lint-Algorithmus die k-Punkt-Zuordnung erfolgreich durchführen kann. Mit search_sym=.false. wurden möglicherweise zu wenige Symmetrien für den q-Punkt gefunden, was zum 'cannot remap grid on k-point list'-Fehler führte.
+      🌙 Nachtruhe (07:57): Telegram-Nachricht gepuffert.
+      🩹 KI-Patch erfolgreich in ph.in geschrieben (Backup erstellt).

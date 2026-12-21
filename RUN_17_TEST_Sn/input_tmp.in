@@ -1,6 +1,6 @@
 Phonons
 &INPUTPH
- tr2_ph=1.0d-10,
+ tr2_ph=1.0d-14,
  prefix='Sn',
  outdir='./tmp',
  fildyn='17_TEST_Sn.dyn',
@@ -10,6 +10,6 @@ Phonons
  electron_phonon='interpolated',
  el_ph_sigma=0.005,
  el_ph_nsigma=10,
- search_sym=.true.,
+ search_sym=.false.,
  nq1=2, nq2=2, nq3=2
 /

@@ -1749,3 +1749,69 @@ To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
       🧠 KI-Entscheidung [PATCH_QE_INPUT]: Zweigleisige Strategie: (1) force_symmorphic=.true. in scf.in belassen (SCF lief damit erfolgreich, FFT-Grid kompatibel). (2) search_sym=.true. in ph.in setzen damit nsymq für jeden q-Punkt korrekt bestimmt wird und der lint-Algorithmus die k-Punkt-Zuordnung erfolgreich durchführen kann. Mit search_sym=.false. wurden möglicherweise zu wenige Symmetrien für den q-Punkt gefunden, was zum 'cannot remap grid on k-point list'-Fehler führte.
       🌙 Nachtruhe (07:57): Telegram-Nachricht gepuffert.
       🩹 KI-Patch erfolgreich in ph.in geschrieben (Backup erstellt).
+To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
+   fa4739e6..13b9b9f3  main -> main
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PHONONEN (Cores: 8)...
+      ⚠️ Phonon Crash/OOM! (Phase: El-Ph)
+      --- PHONON ERROR LOG ---
+           PHONON       :     40.32s CPU     45.58s WALL
+      
+      
+      
+           Representation #   1 mode #   1
+      
+           Self-consistent Calculation
+      
+           Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+           Message from routine scale_sym_ops:
+           found rotation not compatible with FFT grid
+      
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine scale_sym_ops (12):
+           incompatible FFT grid
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 4 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+      [Supraleiter-HPC-Knoten:10093] 7 more processes have sent help message help-mpi-api.txt / mpi-abort
+      [Supraleiter-HPC-Knoten:10093] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+      --------------------
+      🛡️ Phonon-Recovery, Versuch 3/3
+      🤖 Frage Foundry-Agent 'supraleiterAI' (PHONON_FINAL_CRASH_HARD)...
+      🔎 AI-Untersuchung 1/20 [RUN_SHELL]: search_sym=.true. brachte nichts - immer noch 17 SymOps und FFT-Grid-Inkompatibilität. Der Fehler kam sofort bei q=0 ohne vorherige Berechnung. Die SCF-Wellenfunktionen wurden OHNE force_symmorphic erstellt (Patch war PATCH_SCF_AND_RESTART, aber die SCF wurde offenbar nicht neu gestartet - die alten Wellenfunktionen mit force_symmorphic=.true. sind noch da). Prüfe ob tmp/-Verzeichnis noch alte force_symmorphic-Daten enthält und ob SCF tatsächlich neu lief.
+      🛠️ AI-Shell: ls -la /home/marco/ZOS_Cloud_Compute/RUN_17_TEST_Sn/tmp/Sn.save/ 2>/dev/null | head -20
+      🔎 AI-Untersuchung 2/20 [RUN_SHELL]: Die SCF-Daten sind vom 21. Dez 07:51 - das ist HEUTE. Die SCF wurde also neu gestartet (mit force_symmorphic entfernt). Das Problem ist jetzt: 17 SymOps sind inkompatibel mit FFT-Grid (80,80,80). Lösung: force_symmorphic=.true. WIEDER in scf.in setzen UND SCF neu laufen lassen. Das gibt nur 9 symmorphe SymOps die mit (80,80,80) kompatibel sind. Dann den lint-Fehler separat behandeln. Oder alternativ: nr1/nr2/nr3 im QE so wählen dass alle 17 SymOps kompatibel sind. Für BCT (ibrav=7) mit c/a=0.541 mischen einige SymOps z mit x/y. Dafür müssen nr1=nr2 und nr3 passend sein. (80,80,80) ist kubisch - das kann nicht funktionieren. Besser force_symmorphic=.true. verwenden.
+      🛠️ AI-Shell: grep -c "force_symmorphic" /home/marco/ZOS_Cloud_Compute/RUN_17_TEST_Sn/scf.in
+      🧠 KI-Entscheidung [PATCH_SCF_AND_RESTART]: force_symmorphic wurde aus scf.in entfernt, was 17 SymOps ergibt die mit FFT-Grid (80,80,80) inkompatibel sind. Setze force_symmorphic=.true. wieder ein. Das gibt 9 symmorphe SymOps, die mit (80,80,80) kompatibel sind. Die SCF muss neu laufen. Dann für den lint-Fehler bei el-ph: search_sym=.true. in ph.in lassen (bereits gesetzt). Mit 9 SymOps und search_sym=.true. sollte lint die k-Punkt-Zuordnung korrekt machen können. Falls nicht, muss der lint-Algorithmus im QE-Quellcode gepatcht werden.
+      🩹 KI-Patch erfolgreich in scf.in geschrieben (Backup erstellt).

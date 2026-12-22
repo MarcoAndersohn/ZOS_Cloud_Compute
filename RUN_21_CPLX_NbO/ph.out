@@ -1,5 +1,5 @@
 
-     Program PHONON v.7.6 starts on 21Dec2026 at 21:54:27 
+     Program PHONON v.7.6 starts on 22Dec2026 at  1: 9: 3 
 
      This program is part of the open-source Quantum ESPRESSO suite
      for quantum simulation of materials; please cite
@@ -13,7 +13,7 @@
      Parallel version (MPI), running on     8 processors
 
      MPI processes distributed on     1 nodes
-     61872 MiB available memory on the printing compute node when the environment starts
+     62357 MiB available memory on the printing compute node when the environment starts
 
      Waiting for input...
      Reading input from standard input
@@ -66,6 +66,8 @@
         1   1   1   1   2   1   1   2   2   1   1   2   1   1
        4  -0.500000000  -0.500000000  -0.500000000       8
         3   2   2   3   1   3   3   1
+
+     Saving dvscf to file. Distribute only q points, not irreducible representations.
 
      Calculation of q =    0.0000000   0.0000000   0.0000000
 
@@ -171,7 +173,7 @@
 
 
      Alpha used in Ewald sum =   2.8000
-     PHONON       :     16.14s CPU     17.69s WALL
+     PHONON       :     15.95s CPU     17.89s WALL
 
 
 
@@ -179,46 +181,46 @@
 
      Self-consistent Calculation
 
-     Pert. #  1: Fermi energy shift (Ry) =    -5.3422E-25    -1.1167E-37
-     Pert. #  2: Fermi energy shift (Ry) =     0.0000E+00     7.8366E-38
-     Pert. #  3: Fermi energy shift (Ry) =    -1.0340E-25    -3.9183E-39
+     Pert. #  1: Fermi energy shift (Ry) =     2.9296E-25    -1.1167E-37
+     Pert. #  2: Fermi energy shift (Ry) =    -2.7573E-25     7.8366E-38
+     Pert. #  3: Fermi energy shift (Ry) =    -6.8932E-25    -3.9183E-39
 
-      iter #   1 total cpu time :    52.5 secs   av.it.:   8.1
+      iter #   1 total cpu time :    52.8 secs   av.it.:   8.1
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  8.191E-07
 
-     Pert. #  1: Fermi energy shift (Ry) =    -1.5510E-25     5.6632E-40
+     Pert. #  1: Fermi energy shift (Ry) =    -8.6165E-27     5.6632E-40
      Pert. #  2: Fermi energy shift (Ry) =    -2.0680E-25    -3.6734E-40
-     Pert. #  3: Fermi energy shift (Ry) =    -1.3786E-25    -2.1428E-40
+     Pert. #  3: Fermi energy shift (Ry) =     1.7233E-26    -2.1428E-40
 
-      iter #   2 total cpu time :   105.8 secs   av.it.:  16.6
+      iter #   2 total cpu time :   106.0 secs   av.it.:  16.6
       thresh= 9.050E-05 alpha_mix =  0.700 |ddv_scf|^2 =  7.273E-07
 
-     Pert. #  1: Fermi energy shift (Ry) =     2.2403E-25     1.3469E-39
-     Pert. #  2: Fermi energy shift (Ry) =     0.0000E+00    -3.9183E-39
-     Pert. #  3: Fermi energy shift (Ry) =    -5.1699E-26    -1.9592E-39
+     Pert. #  1: Fermi energy shift (Ry) =     5.1699E-26     1.3469E-39
+     Pert. #  2: Fermi energy shift (Ry) =     1.3786E-25    -3.9183E-39
+     Pert. #  3: Fermi energy shift (Ry) =    -6.8932E-26    -1.9592E-39
 
-      iter #   3 total cpu time :   156.1 secs   av.it.:  15.5
+      iter #   3 total cpu time :   156.3 secs   av.it.:  15.5
       thresh= 8.528E-05 alpha_mix =  0.700 |ddv_scf|^2 =  7.888E-11
 
-     Pert. #  1: Fermi energy shift (Ry) =    -5.1699E-26     1.5306E-41
-     Pert. #  2: Fermi energy shift (Ry) =     0.0000E+00     0.0000E+00
-     Pert. #  3: Fermi energy shift (Ry) =     2.4126E-25    -9.5662E-42
+     Pert. #  1: Fermi energy shift (Ry) =     3.4466E-25     1.5306E-41
+     Pert. #  2: Fermi energy shift (Ry) =     2.7573E-25     0.0000E+00
+     Pert. #  3: Fermi energy shift (Ry) =    -6.8932E-26    -9.5662E-42
 
       iter #   4 total cpu time :   210.5 secs   av.it.:  17.1
       thresh= 8.882E-07 alpha_mix =  0.700 |ddv_scf|^2 =  3.130E-12
 
-     Pert. #  1: Fermi energy shift (Ry) =    -3.7912E-25     2.2959E-41
-     Pert. #  2: Fermi energy shift (Ry) =    -1.3786E-25    -1.5306E-41
-     Pert. #  3: Fermi energy shift (Ry) =     1.7233E-25     1.7219E-41
+     Pert. #  1: Fermi energy shift (Ry) =     5.1699E-26     2.2959E-41
+     Pert. #  2: Fermi energy shift (Ry) =     4.1359E-25    -1.5306E-41
+     Pert. #  3: Fermi energy shift (Ry) =     2.9296E-25     1.7219E-41
 
       iter #   5 total cpu time :   262.9 secs   av.it.:  16.5
       thresh= 1.769E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.548E-13
 
-     Pert. #  1: Fermi energy shift (Ry) =    -3.6189E-25     0.0000E+00
-     Pert. #  2: Fermi energy shift (Ry) =     0.0000E+00     7.6530E-42
-     Pert. #  3: Fermi energy shift (Ry) =    -3.4466E-26    -1.9132E-42
+     Pert. #  1: Fermi energy shift (Ry) =    -3.4466E-26     0.0000E+00
+     Pert. #  2: Fermi energy shift (Ry) =     1.3786E-25     7.6530E-42
+     Pert. #  3: Fermi energy shift (Ry) =     8.6165E-26    -1.9132E-42
 
-      iter #   6 total cpu time :   314.1 secs   av.it.:  15.9
+      iter #   6 total cpu time :   314.6 secs   av.it.:  15.9
       thresh= 3.935E-08 alpha_mix =  0.700 |ddv_scf|^2 =  6.892E-15
 
      End of self-consistent calculation
@@ -230,46 +232,46 @@
 
      Self-consistent Calculation
 
-     Pert. #  1: Fermi energy shift (Ry) =     6.8932E-26     4.3101E-38
-     Pert. #  2: Fermi energy shift (Ry) =     5.5145E-25    -7.8366E-38
-     Pert. #  3: Fermi energy shift (Ry) =     1.3786E-25     6.8571E-38
+     Pert. #  1: Fermi energy shift (Ry) =    -8.6165E-26     4.3101E-38
+     Pert. #  2: Fermi energy shift (Ry) =    -6.8932E-26    -7.8366E-38
+     Pert. #  3: Fermi energy shift (Ry) =     4.9975E-25     6.8571E-38
 
-      iter #   1 total cpu time :   344.1 secs   av.it.:   6.5
+      iter #   1 total cpu time :   347.4 secs   av.it.:   6.5
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.746E-07
 
-     Pert. #  1: Fermi energy shift (Ry) =    -2.5849E-26     3.3673E-40
-     Pert. #  2: Fermi energy shift (Ry) =     8.6165E-27    -1.2245E-40
-     Pert. #  3: Fermi energy shift (Ry) =     8.6165E-27     4.7448E-40
+     Pert. #  1: Fermi energy shift (Ry) =    -1.0771E-26     3.3673E-40
+     Pert. #  2: Fermi energy shift (Ry) =     1.7233E-26    -1.2245E-40
+     Pert. #  3: Fermi energy shift (Ry) =    -4.5236E-26     4.7448E-40
 
-      iter #   2 total cpu time :   396.8 secs   av.it.:  16.4
+      iter #   2 total cpu time :   400.1 secs   av.it.:  16.4
       thresh= 4.179E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.049E-07
 
-     Pert. #  1: Fermi energy shift (Ry) =     4.5236E-26     0.0000E+00
-     Pert. #  2: Fermi energy shift (Ry) =     1.7233E-26    -6.1224E-40
+     Pert. #  1: Fermi energy shift (Ry) =    -9.4781E-26     0.0000E+00
+     Pert. #  2: Fermi energy shift (Ry) =     5.1699E-26    -6.1224E-40
      Pert. #  3: Fermi energy shift (Ry) =     3.8774E-26    -2.1428E-39
 
-      iter #   3 total cpu time :   447.6 secs   av.it.:  15.6
+      iter #   3 total cpu time :   450.8 secs   av.it.:  15.6
       thresh= 3.239E-05 alpha_mix =  0.700 |ddv_scf|^2 =  8.767E-10
 
-     Pert. #  1: Fermi energy shift (Ry) =    -1.0555E-25    -4.7831E-43
-     Pert. #  2: Fermi energy shift (Ry) =     2.5849E-26     0.0000E+00
-     Pert. #  3: Fermi energy shift (Ry) =    -6.4623E-27     0.0000E+00
+     Pert. #  1: Fermi energy shift (Ry) =     8.6165E-26    -4.7831E-43
+     Pert. #  2: Fermi energy shift (Ry) =     6.0315E-26     0.0000E+00
+     Pert. #  3: Fermi energy shift (Ry) =    -2.1541E-27     0.0000E+00
 
-      iter #   4 total cpu time :   499.2 secs   av.it.:  16.0
+      iter #   4 total cpu time :   502.3 secs   av.it.:  16.0
       thresh= 2.961E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.832E-12
 
-     Pert. #  1: Fermi energy shift (Ry) =     3.6620E-26     3.8265E-42
-     Pert. #  2: Fermi energy shift (Ry) =    -6.8932E-26     1.1479E-41
-     Pert. #  3: Fermi energy shift (Ry) =    -6.0315E-26     1.2914E-41
+     Pert. #  1: Fermi energy shift (Ry) =    -4.0928E-26     3.8265E-42
+     Pert. #  2: Fermi energy shift (Ry) =    -3.4466E-26     1.1479E-41
+     Pert. #  3: Fermi energy shift (Ry) =     8.6165E-26     1.2914E-41
 
-      iter #   5 total cpu time :   553.0 secs   av.it.:  16.9
+      iter #   5 total cpu time :   555.9 secs   av.it.:  16.9
       thresh= 1.353E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.252E-13
 
-     Pert. #  1: Fermi energy shift (Ry) =     1.3140E-25     3.8265E-42
-     Pert. #  2: Fermi energy shift (Ry) =    -5.1699E-26     1.1479E-41
-     Pert. #  3: Fermi energy shift (Ry) =     8.8319E-26    -1.1001E-41
+     Pert. #  1: Fermi energy shift (Ry) =    -2.1541E-27     3.8265E-42
+     Pert. #  2: Fermi energy shift (Ry) =    -8.6165E-27     1.1479E-41
+     Pert. #  3: Fermi energy shift (Ry) =    -1.4863E-25    -1.1001E-41
 
-      iter #   6 total cpu time :   603.5 secs   av.it.:  15.6
+      iter #   6 total cpu time :   606.3 secs   av.it.:  15.6
       thresh= 3.538E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.089E-15
 
      End of self-consistent calculation
@@ -281,39 +283,39 @@
 
      Self-consistent Calculation
 
-     Pert. #  1: Fermi energy shift (Ry) =     9.6504E-25     5.6326E-39
+     Pert. #  1: Fermi energy shift (Ry) =    -1.7922E-24     5.6326E-39
      Pert. #  2: Fermi energy shift (Ry) =    -4.4116E-24    -2.1551E-38
-     Pert. #  3: Fermi energy shift (Ry) =    -6.0660E-24     5.8775E-39
+     Pert. #  3: Fermi energy shift (Ry) =    -5.5145E-25     5.8775E-39
 
-      iter #   1 total cpu time :   632.4 secs   av.it.:   6.1
+      iter #   1 total cpu time :   637.9 secs   av.it.:   6.1
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  5.436E-08
 
-     Pert. #  1: Fermi energy shift (Ry) =    -2.5849E-26     3.0612E-41
+     Pert. #  1: Fermi energy shift (Ry) =     6.0315E-26     3.0612E-41
      Pert. #  2: Fermi energy shift (Ry) =     1.3786E-25     0.0000E+00
-     Pert. #  3: Fermi energy shift (Ry) =    -6.8932E-26    -2.1428E-40
+     Pert. #  3: Fermi energy shift (Ry) =    -3.4466E-25    -2.1428E-40
 
-      iter #   2 total cpu time :   685.3 secs   av.it.:  16.5
+      iter #   2 total cpu time :   690.7 secs   av.it.:  16.5
       thresh= 2.331E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.775E-09
 
-     Pert. #  1: Fermi energy shift (Ry) =    -2.6711E-25    -5.1418E-41
-     Pert. #  2: Fermi energy shift (Ry) =     6.8932E-26    -2.1046E-41
-     Pert. #  3: Fermi energy shift (Ry) =     6.8932E-26     2.2959E-41
+     Pert. #  1: Fermi energy shift (Ry) =    -7.7548E-26    -5.1418E-41
+     Pert. #  2: Fermi energy shift (Ry) =    -2.0680E-25    -2.1046E-41
+     Pert. #  3: Fermi energy shift (Ry) =     1.7233E-25     2.2959E-41
 
-      iter #   3 total cpu time :   737.8 secs   av.it.:  16.6
+      iter #   3 total cpu time :   743.6 secs   av.it.:  16.6
       thresh= 6.910E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.630E-11
 
-     Pert. #  1: Fermi energy shift (Ry) =    -8.6165E-27    -1.3393E-41
-     Pert. #  2: Fermi energy shift (Ry) =     0.0000E+00     3.8265E-42
-     Pert. #  3: Fermi energy shift (Ry) =    -1.0340E-25    -9.5662E-43
+     Pert. #  1: Fermi energy shift (Ry) =    -3.4466E-25    -1.3393E-41
+     Pert. #  2: Fermi energy shift (Ry) =     6.8932E-26     3.8265E-42
+     Pert. #  3: Fermi energy shift (Ry) =     1.0340E-25    -9.5662E-43
 
-      iter #   4 total cpu time :   790.5 secs   av.it.:  16.6
+      iter #   4 total cpu time :   796.6 secs   av.it.:  16.6
       thresh= 5.128E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.305E-13
 
-     Pert. #  1: Fermi energy shift (Ry) =    -1.6371E-25     9.5662E-43
-     Pert. #  2: Fermi energy shift (Ry) =     0.0000E+00     3.8265E-42
-     Pert. #  3: Fermi energy shift (Ry) =    -2.7573E-25    -4.7831E-42
+     Pert. #  1: Fermi energy shift (Ry) =     1.7233E-25     9.5662E-43
+     Pert. #  2: Fermi energy shift (Ry) =     1.3786E-25     3.8265E-42
+     Pert. #  3: Fermi energy shift (Ry) =    -3.4466E-26    -4.7831E-42
 
-      iter #   5 total cpu time :   842.4 secs   av.it.:  16.3
+      iter #   5 total cpu time :   849.0 secs   av.it.:  16.3
       thresh= 4.801E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.799E-15
 
      End of self-consistent calculation
@@ -325,46 +327,46 @@
 
      Self-consistent Calculation
 
-     Pert. #  1: Fermi energy shift (Ry) =    -1.0340E-25    -1.2147E-37
-     Pert. #  2: Fermi energy shift (Ry) =     5.6007E-26    -1.2539E-37
-     Pert. #  3: Fermi energy shift (Ry) =    -6.1392E-26     0.0000E+00
+     Pert. #  1: Fermi energy shift (Ry) =    -6.8932E-26    -1.2147E-37
+     Pert. #  2: Fermi energy shift (Ry) =    -1.6371E-25    -1.2539E-37
+     Pert. #  3: Fermi energy shift (Ry) =    -1.4002E-26     0.0000E+00
 
-      iter #   1 total cpu time :   871.7 secs   av.it.:   6.2
+      iter #   1 total cpu time :   881.1 secs   av.it.:   6.2
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  7.172E-08
 
-     Pert. #  1: Fermi energy shift (Ry) =    -2.5849E-26    -9.4897E-40
-     Pert. #  2: Fermi energy shift (Ry) =    -1.1632E-25    -9.7958E-40
-     Pert. #  3: Fermi energy shift (Ry) =    -2.0464E-26     0.0000E+00
+     Pert. #  1: Fermi energy shift (Ry) =    -8.6165E-27    -9.4897E-40
+     Pert. #  2: Fermi energy shift (Ry) =     1.7233E-26    -9.7958E-40
+     Pert. #  3: Fermi energy shift (Ry) =     2.1541E-26     0.0000E+00
 
-      iter #   2 total cpu time :   925.8 secs   av.it.:  16.9
+      iter #   2 total cpu time :   935.0 secs   av.it.:  16.9
       thresh= 2.678E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.334E-08
 
-     Pert. #  1: Fermi energy shift (Ry) =    -3.4466E-26    -7.6530E-40
-     Pert. #  2: Fermi energy shift (Ry) =     1.3786E-25    -9.7958E-40
-     Pert. #  3: Fermi energy shift (Ry) =    -5.3853E-26     9.7958E-40
+     Pert. #  1: Fermi energy shift (Ry) =     8.6165E-26    -7.6530E-40
+     Pert. #  2: Fermi energy shift (Ry) =     2.5849E-26    -9.7958E-40
+     Pert. #  3: Fermi energy shift (Ry) =    -1.6371E-25     9.7958E-40
 
-      iter #   3 total cpu time :   977.2 secs   av.it.:  16.0
+      iter #   3 total cpu time :   986.4 secs   av.it.:  16.0
       thresh= 2.082E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.291E-10
 
-     Pert. #  1: Fermi energy shift (Ry) =    -2.0680E-25    -3.6352E-41
-     Pert. #  2: Fermi energy shift (Ry) =     1.7233E-25     3.0612E-41
-     Pert. #  3: Fermi energy shift (Ry) =     2.5634E-25     3.0612E-41
+     Pert. #  1: Fermi energy shift (Ry) =     1.0340E-25    -3.6352E-41
+     Pert. #  2: Fermi energy shift (Ry) =     6.8932E-26     3.0612E-41
+     Pert. #  3: Fermi energy shift (Ry) =    -1.7664E-25     3.0612E-41
 
-      iter #   4 total cpu time :  1029.3 secs   av.it.:  16.2
+      iter #   4 total cpu time :  1038.4 secs   av.it.:  16.2
       thresh= 2.072E-06 alpha_mix =  0.700 |ddv_scf|^2 =  7.273E-13
 
-     Pert. #  1: Fermi energy shift (Ry) =    -3.2743E-25    -9.5662E-42
-     Pert. #  2: Fermi energy shift (Ry) =     8.6165E-27    -8.6096E-42
-     Pert. #  3: Fermi energy shift (Ry) =    -2.7357E-25    -1.0284E-41
+     Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00    -9.5662E-42
+     Pert. #  2: Fermi energy shift (Ry) =    -4.3082E-26    -8.6096E-42
+     Pert. #  3: Fermi energy shift (Ry) =     3.4466E-26    -1.0284E-41
 
-      iter #   5 total cpu time :  1083.2 secs   av.it.:  17.0
+      iter #   5 total cpu time :  1092.2 secs   av.it.:  17.0
       thresh= 8.528E-08 alpha_mix =  0.700 |ddv_scf|^2 =  6.040E-14
 
-     Pert. #  1: Fermi energy shift (Ry) =     1.8956E-25    -2.1046E-41
-     Pert. #  2: Fermi energy shift (Ry) =    -2.7573E-25     2.9655E-41
-     Pert. #  3: Fermi energy shift (Ry) =     1.2925E-26    -4.0895E-41
+     Pert. #  1: Fermi energy shift (Ry) =     1.0340E-25    -2.1046E-41
+     Pert. #  2: Fermi energy shift (Ry) =    -8.6165E-26     2.9655E-41
+     Pert. #  3: Fermi energy shift (Ry) =     8.6165E-27    -4.0895E-41
 
-      iter #   6 total cpu time :  1135.7 secs   av.it.:  16.3
+      iter #   6 total cpu time :  1144.1 secs   av.it.:  16.3
       thresh= 2.458E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.338E-15
 
      End of self-consistent calculation
@@ -376,46 +378,46 @@
 
      Self-consistent Calculation
 
-     Pert. #  1: Fermi energy shift (Ry) =    -1.0340E-25     9.4040E-38
-     Pert. #  2: Fermi energy shift (Ry) =     6.2039E-25     0.0000E+00
-     Pert. #  3: Fermi energy shift (Ry) =     0.0000E+00    -1.0971E-37
+     Pert. #  1: Fermi energy shift (Ry) =     6.8932E-25     9.4040E-38
+     Pert. #  2: Fermi energy shift (Ry) =     5.5145E-25     0.0000E+00
+     Pert. #  3: Fermi energy shift (Ry) =     2.0680E-25    -1.0971E-37
 
-      iter #   1 total cpu time :  1169.6 secs   av.it.:   7.4
+      iter #   1 total cpu time :  1180.7 secs   av.it.:   7.4
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  7.102E-08
 
-     Pert. #  1: Fermi energy shift (Ry) =     3.1235E-26    -4.8979E-40
-     Pert. #  2: Fermi energy shift (Ry) =    -3.6835E-25     2.4489E-40
-     Pert. #  3: Fermi energy shift (Ry) =    -1.4217E-25     0.0000E+00
+     Pert. #  1: Fermi energy shift (Ry) =     7.5394E-27    -4.8979E-40
+     Pert. #  2: Fermi energy shift (Ry) =    -7.0009E-26     2.4489E-40
+     Pert. #  3: Fermi energy shift (Ry) =     9.2627E-26     0.0000E+00
 
-      iter #   2 total cpu time :  1222.9 secs   av.it.:  16.7
+      iter #   2 total cpu time :  1234.0 secs   av.it.:  16.7
       thresh= 2.665E-05 alpha_mix =  0.700 |ddv_scf|^2 =  9.346E-09
 
-     Pert. #  1: Fermi energy shift (Ry) =     8.4011E-26     0.0000E+00
-     Pert. #  2: Fermi energy shift (Ry) =    -1.3786E-25    -3.0612E-41
-     Pert. #  3: Fermi energy shift (Ry) =    -8.6165E-27    -7.6530E-42
+     Pert. #  1: Fermi energy shift (Ry) =    -6.6778E-26     0.0000E+00
+     Pert. #  2: Fermi energy shift (Ry) =     3.2312E-25    -3.0612E-41
+     Pert. #  3: Fermi energy shift (Ry) =    -2.6280E-25    -7.6530E-42
 
-      iter #   3 total cpu time :  1275.7 secs   av.it.:  16.4
+      iter #   3 total cpu time :  1286.5 secs   av.it.:  16.4
       thresh= 9.668E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.241E-09
 
-     Pert. #  1: Fermi energy shift (Ry) =     1.7233E-26     0.0000E+00
-     Pert. #  2: Fermi energy shift (Ry) =     1.6371E-25     1.5306E-41
-     Pert. #  3: Fermi energy shift (Ry) =    -1.7233E-26     0.0000E+00
+     Pert. #  1: Fermi energy shift (Ry) =    -1.8525E-25     0.0000E+00
+     Pert. #  2: Fermi energy shift (Ry) =     1.5079E-25     1.5306E-41
+     Pert. #  3: Fermi energy shift (Ry) =    -3.4035E-25     0.0000E+00
 
-      iter #   4 total cpu time :  1326.8 secs   av.it.:  15.8
+      iter #   4 total cpu time :  1337.3 secs   av.it.:  15.8
       thresh= 3.523E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.687E-11
 
-     Pert. #  1: Fermi energy shift (Ry) =     5.6007E-26     7.6530E-42
-     Pert. #  2: Fermi energy shift (Ry) =     1.3786E-25    -7.6530E-42
-     Pert. #  3: Fermi energy shift (Ry) =    -2.4988E-25     1.5306E-41
+     Pert. #  1: Fermi energy shift (Ry) =    -1.1632E-25     7.6530E-42
+     Pert. #  2: Fermi energy shift (Ry) =    -2.7573E-25    -7.6530E-42
+     Pert. #  3: Fermi energy shift (Ry) =     7.7548E-26     1.5306E-41
 
-      iter #   5 total cpu time :  1379.6 secs   av.it.:  16.6
+      iter #   5 total cpu time :  1389.7 secs   av.it.:  16.6
       thresh= 4.108E-07 alpha_mix =  0.700 |ddv_scf|^2 =  3.410E-13
 
-     Pert. #  1: Fermi energy shift (Ry) =     1.9387E-25     2.6785E-41
-     Pert. #  2: Fermi energy shift (Ry) =    -1.2063E-25    -1.9132E-41
-     Pert. #  3: Fermi energy shift (Ry) =     5.1699E-26    -1.9132E-42
+     Pert. #  1: Fermi energy shift (Ry) =    -1.2925E-25     2.6785E-41
+     Pert. #  2: Fermi energy shift (Ry) =     5.1699E-26    -1.9132E-41
+     Pert. #  3: Fermi energy shift (Ry) =     1.3786E-25    -1.9132E-42
 
-      iter #   6 total cpu time :  1428.9 secs   av.it.:  15.2
+      iter #   6 total cpu time :  1438.8 secs   av.it.:  15.2
       thresh= 5.839E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.284E-15
 
      End of self-consistent calculation
@@ -427,39 +429,39 @@
 
      Self-consistent Calculation
 
-     Pert. #  1: Fermi energy shift (Ry) =    -5.5145E-25    -4.7020E-38
-     Pert. #  2: Fermi energy shift (Ry) =    -8.2718E-25     7.8366E-39
-     Pert. #  3: Fermi energy shift (Ry) =     5.5145E-25    -1.1755E-38
+     Pert. #  1: Fermi energy shift (Ry) =    -1.3786E-25    -4.7020E-38
+     Pert. #  2: Fermi energy shift (Ry) =     2.7573E-25     7.8366E-39
+     Pert. #  3: Fermi energy shift (Ry) =    -6.8932E-25    -1.1755E-38
 
-      iter #   1 total cpu time :  1463.0 secs   av.it.:   7.7
+      iter #   1 total cpu time :  1475.4 secs   av.it.:   7.7
       thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.214E-07
 
      Pert. #  1: Fermi energy shift (Ry) =    -1.3786E-25    -2.4489E-40
-     Pert. #  2: Fermi energy shift (Ry) =     6.8932E-26    -6.1224E-41
-     Pert. #  3: Fermi energy shift (Ry) =     4.1359E-25     1.2245E-40
+     Pert. #  2: Fermi energy shift (Ry) =     0.0000E+00    -6.1224E-41
+     Pert. #  3: Fermi energy shift (Ry) =    -2.7573E-25     1.2245E-40
 
-      iter #   2 total cpu time :  1517.1 secs   av.it.:  17.0
+      iter #   2 total cpu time :  1529.0 secs   av.it.:  17.0
       thresh= 3.484E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.568E-08
 
-     Pert. #  1: Fermi energy shift (Ry) =    -2.7573E-25     0.0000E+00
+     Pert. #  1: Fermi energy shift (Ry) =     2.7573E-25     0.0000E+00
      Pert. #  2: Fermi energy shift (Ry) =    -2.7573E-25     3.0612E-41
-     Pert. #  3: Fermi energy shift (Ry) =     0.0000E+00     1.8367E-40
+     Pert. #  3: Fermi energy shift (Ry) =    -1.3786E-25     1.8367E-40
 
-      iter #   3 total cpu time :  1570.4 secs   av.it.:  16.8
+      iter #   3 total cpu time :  1582.1 secs   av.it.:  16.8
       thresh= 1.252E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.092E-11
 
-     Pert. #  1: Fermi energy shift (Ry) =    -1.3786E-25     0.0000E+00
-     Pert. #  2: Fermi energy shift (Ry) =     4.1359E-25    -4.7831E-42
-     Pert. #  3: Fermi energy shift (Ry) =     1.3786E-25    -2.3915E-42
+     Pert. #  1: Fermi energy shift (Ry) =     4.1359E-25     0.0000E+00
+     Pert. #  2: Fermi energy shift (Ry) =    -1.3786E-25    -4.7831E-42
+     Pert. #  3: Fermi energy shift (Ry) =     0.0000E+00    -2.3915E-42
 
-      iter #   4 total cpu time :  1624.1 secs   av.it.:  16.9
+      iter #   4 total cpu time :  1635.4 secs   av.it.:  16.9
       thresh= 6.397E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.095E-12
 
-     Pert. #  1: Fermi energy shift (Ry) =     0.0000E+00    -9.5662E-43
-     Pert. #  2: Fermi energy shift (Ry) =    -1.3786E-25     0.0000E+00
+     Pert. #  1: Fermi energy shift (Ry) =     4.1359E-25    -9.5662E-43
+     Pert. #  2: Fermi energy shift (Ry) =    -4.1359E-25     0.0000E+00
      Pert. #  3: Fermi energy shift (Ry) =     0.0000E+00     4.7831E-43
 
-      iter #   5 total cpu time :  1675.3 secs   av.it.:  16.0
+      iter #   5 total cpu time :  1686.3 secs   av.it.:  16.0
       thresh= 1.047E-07 alpha_mix =  0.700 |ddv_scf|^2 =  5.450E-15
 
      End of self-consistent calculation
@@ -494,6 +496,213 @@
      freq (   17) =      14.295337 [THz] =     476.841119 [cm-1]
      freq (   18) =      14.295337 [THz] =     476.841119 [cm-1]
  **************************************************************************
+     Electron-phonon interaction  ...
+
+     Gaussian Broadening:   0.005 Ry, ngauss=   0
+     DOS = 15.678729 states/spin/Ry/Unit Cell at Ef= 16.337936 eV
+     lambda(    1)=  0.0000   gamma=    0.00 GHz
+     lambda(    2)=  0.0000   gamma=    0.00 GHz
+     lambda(    3)=  0.0000   gamma=    0.00 GHz
+     lambda(    4)=  0.0000   gamma=    0.00 GHz
+     lambda(    5)=  0.0000   gamma=    0.00 GHz
+     lambda(    6)=  0.0000   gamma=    0.00 GHz
+     lambda(    7)=  0.0000   gamma=    0.00 GHz
+     lambda(    8)=  0.0000   gamma=    0.00 GHz
+     lambda(    9)=  0.0000   gamma=    0.00 GHz
+     lambda(   10)=  0.0000   gamma=    0.00 GHz
+     lambda(   11)=  0.0000   gamma=    0.00 GHz
+     lambda(   12)=  0.0000   gamma=    0.00 GHz
+     lambda(   13)=  0.0000   gamma=    0.00 GHz
+     lambda(   14)=  0.0000   gamma=    0.00 GHz
+     lambda(   15)=  0.0000   gamma=    0.00 GHz
+     lambda(   16)=  0.0000   gamma=    0.00 GHz
+     lambda(   17)=  0.0000   gamma=    0.00 GHz
+     lambda(   18)=  0.0000   gamma=    0.00 GHz
+     Gaussian Broadening:   0.010 Ry, ngauss=   0
+     DOS = 15.241791 states/spin/Ry/Unit Cell at Ef= 16.328267 eV
+     lambda(    1)=  0.0000   gamma=    0.00 GHz
+     lambda(    2)=  0.0000   gamma=    0.00 GHz
+     lambda(    3)=  0.0000   gamma=    0.00 GHz
+     lambda(    4)=  0.0021   gamma=    0.63 GHz
+     lambda(    5)=  0.0021   gamma=    0.63 GHz
+     lambda(    6)=  0.0021   gamma=    0.63 GHz
+     lambda(    7)=  0.0005   gamma=    0.20 GHz
+     lambda(    8)=  0.0005   gamma=    0.20 GHz
+     lambda(    9)=  0.0005   gamma=    0.20 GHz
+     lambda(   10)=  0.0022   gamma=    2.71 GHz
+     lambda(   11)=  0.0022   gamma=    2.71 GHz
+     lambda(   12)=  0.0022   gamma=    2.71 GHz
+     lambda(   13)=  0.0002   gamma=    0.59 GHz
+     lambda(   14)=  0.0002   gamma=    0.59 GHz
+     lambda(   15)=  0.0002   gamma=    0.59 GHz
+     lambda(   16)=  0.0004   gamma=    1.20 GHz
+     lambda(   17)=  0.0004   gamma=    1.20 GHz
+     lambda(   18)=  0.0004   gamma=    1.20 GHz
+     Gaussian Broadening:   0.015 Ry, ngauss=   0
+     DOS = 15.664523 states/spin/Ry/Unit Cell at Ef= 16.316782 eV
+     lambda(    1)=  0.0000   gamma=    0.00 GHz
+     lambda(    2)=  0.0000   gamma=    0.00 GHz
+     lambda(    3)=  0.0000   gamma=    0.00 GHz
+     lambda(    4)=  0.0095   gamma=    2.89 GHz
+     lambda(    5)=  0.0095   gamma=    2.89 GHz
+     lambda(    6)=  0.0095   gamma=    2.89 GHz
+     lambda(    7)=  0.0032   gamma=    1.34 GHz
+     lambda(    8)=  0.0032   gamma=    1.34 GHz
+     lambda(    9)=  0.0032   gamma=    1.34 GHz
+     lambda(   10)=  0.0077   gamma=    9.78 GHz
+     lambda(   11)=  0.0077   gamma=    9.78 GHz
+     lambda(   12)=  0.0077   gamma=    9.78 GHz
+     lambda(   13)=  0.0010   gamma=    3.11 GHz
+     lambda(   14)=  0.0010   gamma=    3.11 GHz
+     lambda(   15)=  0.0010   gamma=    3.11 GHz
+     lambda(   16)=  0.0019   gamma=    5.86 GHz
+     lambda(   17)=  0.0019   gamma=    5.86 GHz
+     lambda(   18)=  0.0019   gamma=    5.86 GHz
+     Gaussian Broadening:   0.020 Ry, ngauss=   0
+     DOS = 16.034158 states/spin/Ry/Unit Cell at Ef= 16.306603 eV
+     lambda(    1)=  0.0000   gamma=    0.01 GHz
+     lambda(    2)=  0.0000   gamma=    0.01 GHz
+     lambda(    3)=  0.0000   gamma=    0.01 GHz
+     lambda(    4)=  0.0199   gamma=    6.18 GHz
+     lambda(    5)=  0.0199   gamma=    6.18 GHz
+     lambda(    6)=  0.0199   gamma=    6.18 GHz
+     lambda(    7)=  0.0069   gamma=    3.02 GHz
+     lambda(    8)=  0.0069   gamma=    3.02 GHz
+     lambda(    9)=  0.0069   gamma=    3.02 GHz
+     lambda(   10)=  0.0128   gamma=   16.62 GHz
+     lambda(   11)=  0.0128   gamma=   16.62 GHz
+     lambda(   12)=  0.0128   gamma=   16.62 GHz
+     lambda(   13)=  0.0025   gamma=    7.47 GHz
+     lambda(   14)=  0.0025   gamma=    7.47 GHz
+     lambda(   15)=  0.0025   gamma=    7.47 GHz
+     lambda(   16)=  0.0042   gamma=   13.16 GHz
+     lambda(   17)=  0.0042   gamma=   13.16 GHz
+     lambda(   18)=  0.0042   gamma=   13.16 GHz
+     Gaussian Broadening:   0.025 Ry, ngauss=   0
+     DOS = 16.203742 states/spin/Ry/Unit Cell at Ef= 16.296040 eV
+     lambda(    1)=  0.0000   gamma=    0.02 GHz
+     lambda(    2)=  0.0000   gamma=    0.02 GHz
+     lambda(    3)=  0.0000   gamma=    0.02 GHz
+     lambda(    4)=  0.0324   gamma=   10.16 GHz
+     lambda(    5)=  0.0324   gamma=   10.16 GHz
+     lambda(    6)=  0.0324   gamma=   10.16 GHz
+     lambda(    7)=  0.0112   gamma=    4.89 GHz
+     lambda(    8)=  0.0112   gamma=    4.89 GHz
+     lambda(    9)=  0.0112   gamma=    4.89 GHz
+     lambda(   10)=  0.0168   gamma=   22.05 GHz
+     lambda(   11)=  0.0168   gamma=   22.05 GHz
+     lambda(   12)=  0.0168   gamma=   22.05 GHz
+     lambda(   13)=  0.0041   gamma=   12.50 GHz
+     lambda(   14)=  0.0041   gamma=   12.50 GHz
+     lambda(   15)=  0.0041   gamma=   12.50 GHz
+     lambda(   16)=  0.0066   gamma=   20.98 GHz
+     lambda(   17)=  0.0066   gamma=   20.98 GHz
+     lambda(   18)=  0.0066   gamma=   20.98 GHz
+     Gaussian Broadening:   0.030 Ry, ngauss=   0
+     DOS = 16.265898 states/spin/Ry/Unit Cell at Ef= 16.283235 eV
+     lambda(    1)=  0.0000   gamma=    0.03 GHz
+     lambda(    2)=  0.0000   gamma=    0.03 GHz
+     lambda(    3)=  0.0000   gamma=    0.03 GHz
+     lambda(    4)=  0.0463   gamma=   14.59 GHz
+     lambda(    5)=  0.0463   gamma=   14.59 GHz
+     lambda(    6)=  0.0463   gamma=   14.59 GHz
+     lambda(    7)=  0.0155   gamma=    6.83 GHz
+     lambda(    8)=  0.0155   gamma=    6.83 GHz
+     lambda(    9)=  0.0155   gamma=    6.83 GHz
+     lambda(   10)=  0.0195   gamma=   25.75 GHz
+     lambda(   11)=  0.0195   gamma=   25.75 GHz
+     lambda(   12)=  0.0195   gamma=   25.75 GHz
+     lambda(   13)=  0.0057   gamma=   17.42 GHz
+     lambda(   14)=  0.0057   gamma=   17.42 GHz
+     lambda(   15)=  0.0057   gamma=   17.42 GHz
+     lambda(   16)=  0.0088   gamma=   27.97 GHz
+     lambda(   17)=  0.0088   gamma=   27.97 GHz
+     lambda(   18)=  0.0088   gamma=   27.97 GHz
+     Gaussian Broadening:   0.035 Ry, ngauss=   0
+     DOS = 16.306971 states/spin/Ry/Unit Cell at Ef= 16.267775 eV
+     lambda(    1)=  0.0000   gamma=    0.05 GHz
+     lambda(    2)=  0.0000   gamma=    0.05 GHz
+     lambda(    3)=  0.0000   gamma=    0.05 GHz
+     lambda(    4)=  0.0606   gamma=   19.14 GHz
+     lambda(    5)=  0.0606   gamma=   19.14 GHz
+     lambda(    6)=  0.0606   gamma=   19.14 GHz
+     lambda(    7)=  0.0193   gamma=    8.53 GHz
+     lambda(    8)=  0.0193   gamma=    8.53 GHz
+     lambda(    9)=  0.0193   gamma=    8.53 GHz
+     lambda(   10)=  0.0212   gamma=   27.96 GHz
+     lambda(   11)=  0.0212   gamma=   27.96 GHz
+     lambda(   12)=  0.0212   gamma=   27.96 GHz
+     lambda(   13)=  0.0070   gamma=   21.73 GHz
+     lambda(   14)=  0.0070   gamma=   21.73 GHz
+     lambda(   15)=  0.0070   gamma=   21.73 GHz
+     lambda(   16)=  0.0105   gamma=   33.40 GHz
+     lambda(   17)=  0.0105   gamma=   33.40 GHz
+     lambda(   18)=  0.0105   gamma=   33.40 GHz
+     Gaussian Broadening:   0.040 Ry, ngauss=   0
+     DOS = 16.387553 states/spin/Ry/Unit Cell at Ef= 16.250321 eV
+     lambda(    1)=  0.0000   gamma=    0.07 GHz
+     lambda(    2)=  0.0000   gamma=    0.07 GHz
+     lambda(    3)=  0.0000   gamma=    0.07 GHz
+     lambda(    4)=  0.0744   gamma=   23.62 GHz
+     lambda(    5)=  0.0744   gamma=   23.62 GHz
+     lambda(    6)=  0.0744   gamma=   23.62 GHz
+     lambda(    7)=  0.0223   gamma=    9.91 GHz
+     lambda(    8)=  0.0223   gamma=    9.91 GHz
+     lambda(    9)=  0.0223   gamma=    9.91 GHz
+     lambda(   10)=  0.0219   gamma=   29.13 GHz
+     lambda(   11)=  0.0219   gamma=   29.13 GHz
+     lambda(   12)=  0.0219   gamma=   29.13 GHz
+     lambda(   13)=  0.0081   gamma=   25.27 GHz
+     lambda(   14)=  0.0081   gamma=   25.27 GHz
+     lambda(   15)=  0.0081   gamma=   25.27 GHz
+     lambda(   16)=  0.0116   gamma=   37.22 GHz
+     lambda(   17)=  0.0116   gamma=   37.22 GHz
+     lambda(   18)=  0.0116   gamma=   37.22 GHz
+     Gaussian Broadening:   0.045 Ry, ngauss=   0
+     DOS = 16.545850 states/spin/Ry/Unit Cell at Ef= 16.231965 eV
+     lambda(    1)=  0.0000   gamma=    0.10 GHz
+     lambda(    2)=  0.0000   gamma=    0.10 GHz
+     lambda(    3)=  0.0000   gamma=    0.10 GHz
+     lambda(    4)=  0.0874   gamma=   28.01 GHz
+     lambda(    5)=  0.0874   gamma=   28.01 GHz
+     lambda(    6)=  0.0874   gamma=   28.01 GHz
+     lambda(    7)=  0.0247   gamma=   11.06 GHz
+     lambda(    8)=  0.0247   gamma=   11.06 GHz
+     lambda(    9)=  0.0247   gamma=   11.06 GHz
+     lambda(   10)=  0.0222   gamma=   29.75 GHz
+     lambda(   11)=  0.0222   gamma=   29.75 GHz
+     lambda(   12)=  0.0222   gamma=   29.75 GHz
+     lambda(   13)=  0.0090   gamma=   28.11 GHz
+     lambda(   14)=  0.0090   gamma=   28.11 GHz
+     lambda(   15)=  0.0090   gamma=   28.11 GHz
+     lambda(   16)=  0.0123   gamma=   39.79 GHz
+     lambda(   17)=  0.0123   gamma=   39.79 GHz
+     lambda(   18)=  0.0123   gamma=   39.79 GHz
+     Gaussian Broadening:   0.050 Ry, ngauss=   0
+     DOS = 16.788697 states/spin/Ry/Unit Cell at Ef= 16.213705 eV
+     lambda(    1)=  0.0000   gamma=    0.14 GHz
+     lambda(    2)=  0.0000   gamma=    0.14 GHz
+     lambda(    3)=  0.0000   gamma=    0.14 GHz
+     lambda(    4)=  0.0990   gamma=   32.20 GHz
+     lambda(    5)=  0.0990   gamma=   32.20 GHz
+     lambda(    6)=  0.0990   gamma=   32.20 GHz
+     lambda(    7)=  0.0265   gamma=   12.07 GHz
+     lambda(    8)=  0.0265   gamma=   12.07 GHz
+     lambda(    9)=  0.0265   gamma=   12.07 GHz
+     lambda(   10)=  0.0222   gamma=   30.15 GHz
+     lambda(   11)=  0.0222   gamma=   30.15 GHz
+     lambda(   12)=  0.0222   gamma=   30.15 GHz
+     lambda(   13)=  0.0095   gamma=   30.34 GHz
+     lambda(   14)=  0.0095   gamma=   30.34 GHz
+     lambda(   15)=  0.0095   gamma=   30.34 GHz
+     lambda(   16)=  0.0127   gamma=   41.53 GHz
+     lambda(   17)=  0.0127   gamma=   41.53 GHz
+     lambda(   18)=  0.0127   gamma=   41.53 GHz
+
+
+     Number of q in the star =    1
+     List of q in the star:
+          1   0.000000000   0.000000000   0.000000000
 
      Calculation of q =    0.0000000   0.0000000  -0.5000000
 
@@ -598,7 +807,7 @@
      Estimated total dynamical RAM >     674.05 MB
 
      The potential is recalculated from file :
-     ./tmp/_ph0/NbO.save/charge-density
+     ./tmp/_ph0/NbO.q_2/NbO.save/charge-density
 
      Starting wfcs are   42 atomic wfcs
      Checking if some PAW data can be deallocated... 
@@ -608,7 +817,7 @@
 
      ethr =  1.75E-11,  avg # of iterations = 30.1
 
-     total cpu time spent up to now is       95.0 secs
+     total cpu time spent up to now is       94.7 secs
 
      End of band structure calculation
 
@@ -616,7 +825,7 @@
 
      the Fermi energy is    16.3274 ev
 
-     Writing config to output data dir ./tmp/_ph0/NbO.save/ :
+     Writing config to output data dir ./tmp/_ph0/NbO.q_2/NbO.save/ :
      XML data file
 
      Phonons                                                                    
@@ -733,1428 +942,3 @@
 
      Message from routine init_vloc:
      Interpolation table for Vloc re-allocated
-
-     Alpha used in Ewald sum =   2.8000
-     PHONON       :  26m 6.19s CPU  30m 1.96s WALL
-
-
-
-     Representation #   1 mode #   1
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  1825.0 secs   av.it.:   8.4
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.296E-04
-
-      iter #   2 total cpu time :  1858.8 secs   av.it.:  14.3
-      thresh= 1.816E-03 alpha_mix =  0.700 |ddv_scf|^2 =  2.245E-02
-
-      iter #   3 total cpu time :  1892.2 secs   av.it.:  14.1
-      thresh= 1.816E-03 alpha_mix =  0.700 |ddv_scf|^2 =  7.152E-06
-
-      iter #   4 total cpu time :  1923.0 secs   av.it.:  12.8
-      thresh= 2.674E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.411E-06
-
-      iter #   5 total cpu time :  1952.8 secs   av.it.:  12.5
-      thresh= 1.188E-04 alpha_mix =  0.700 |ddv_scf|^2 =  5.247E-08
-
-      iter #   6 total cpu time :  1983.8 secs   av.it.:  13.0
-      thresh= 2.291E-05 alpha_mix =  0.700 |ddv_scf|^2 =  2.616E-10
-
-      iter #   7 total cpu time :  2015.1 secs   av.it.:  13.1
-      thresh= 1.617E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.141E-11
-
-      iter #   8 total cpu time :  2044.1 secs   av.it.:  12.0
-      thresh= 5.604E-07 alpha_mix =  0.700 |ddv_scf|^2 =  4.824E-13
-
-      iter #   9 total cpu time :  2076.5 secs   av.it.:  13.7
-      thresh= 6.945E-08 alpha_mix =  0.700 |ddv_scf|^2 =  5.433E-14
-
-      iter #  10 total cpu time :  2107.5 secs   av.it.:  13.0
-      thresh= 2.331E-08 alpha_mix =  0.700 |ddv_scf|^2 =  4.039E-15
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   2 modes #   2   3
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  2141.4 secs   av.it.:   5.4
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.037E-07
-
-      iter #   2 total cpu time :  2210.0 secs   av.it.:  14.8
-      thresh= 3.221E-05 alpha_mix =  0.700 |ddv_scf|^2 =  5.064E-09
-
-      iter #   3 total cpu time :  2281.8 secs   av.it.:  15.6
-      thresh= 7.116E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.218E-10
-
-      iter #   4 total cpu time :  2352.5 secs   av.it.:  15.4
-      thresh= 1.794E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.616E-12
-
-      iter #   5 total cpu time :  2422.8 secs   av.it.:  15.3
-      thresh= 1.271E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.525E-14
-
-      iter #   6 total cpu time :  2490.8 secs   av.it.:  14.7
-      thresh= 2.554E-08 alpha_mix =  0.700 |ddv_scf|^2 =  6.055E-16
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   3 modes #   4   5
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  2527.1 secs   av.it.:   6.0
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  2.099E-07
-
-      iter #   2 total cpu time :  2598.4 secs   av.it.:  15.5
-      thresh= 4.581E-05 alpha_mix =  0.700 |ddv_scf|^2 =  7.824E-08
-
-      iter #   3 total cpu time :  2668.7 secs   av.it.:  15.2
-      thresh= 2.797E-05 alpha_mix =  0.700 |ddv_scf|^2 =  8.167E-10
-
-      iter #   4 total cpu time :  2740.0 secs   av.it.:  15.5
-      thresh= 2.858E-06 alpha_mix =  0.700 |ddv_scf|^2 =  5.452E-12
-
-      iter #   5 total cpu time :  2812.6 secs   av.it.:  15.9
-      thresh= 2.335E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.664E-13
-
-      iter #   6 total cpu time :  2882.0 secs   av.it.:  14.9
-      thresh= 4.079E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.119E-15
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   4 modes #   6   7
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  2923.8 secs   av.it.:   7.3
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  5.232E-07
-
-      iter #   2 total cpu time :  2995.6 secs   av.it.:  15.6
-      thresh= 7.233E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.634E-07
-
-      iter #   3 total cpu time :  3065.6 secs   av.it.:  15.1
-      thresh= 4.043E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.067E-10
-
-      iter #   4 total cpu time :  3138.2 secs   av.it.:  15.8
-      thresh= 1.033E-06 alpha_mix =  0.700 |ddv_scf|^2 =  7.641E-12
-
-      iter #   5 total cpu time :  3208.1 secs   av.it.:  15.2
-      thresh= 2.764E-07 alpha_mix =  0.700 |ddv_scf|^2 =  3.067E-13
-
-      iter #   6 total cpu time :  3276.1 secs   av.it.:  14.6
-      thresh= 5.538E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.259E-15
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   5 mode #   8
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  3298.8 secs   av.it.:   7.7
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  2.324E-06
-
-      iter #   2 total cpu time :  3333.2 secs   av.it.:  14.8
-      thresh= 1.524E-04 alpha_mix =  0.700 |ddv_scf|^2 =  3.438E-06
-
-      iter #   3 total cpu time :  3366.1 secs   av.it.:  14.0
-      thresh= 1.524E-04 alpha_mix =  0.700 |ddv_scf|^2 =  3.159E-07
-
-      iter #   4 total cpu time :  3397.7 secs   av.it.:  13.4
-      thresh= 5.620E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.533E-10
-
-      iter #   5 total cpu time :  3430.7 secs   av.it.:  14.1
-      thresh= 2.129E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.481E-11
-
-      iter #   6 total cpu time :  3462.5 secs   av.it.:  13.5
-      thresh= 3.849E-07 alpha_mix =  0.700 |ddv_scf|^2 =  7.652E-14
-
-      iter #   7 total cpu time :  3493.6 secs   av.it.:  13.1
-      thresh= 2.766E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.517E-14
-
-      iter #   8 total cpu time :  3525.4 secs   av.it.:  13.5
-      thresh= 1.232E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.356E-16
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   6 modes #   9  10
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  3569.2 secs   av.it.:   7.7
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  8.212E-07
-
-      iter #   2 total cpu time :  3641.8 secs   av.it.:  15.7
-      thresh= 9.062E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.416E-07
-
-      iter #   3 total cpu time :  3711.8 secs   av.it.:  15.1
-      thresh= 6.645E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.373E-10
-
-      iter #   4 total cpu time :  3785.6 secs   av.it.:  16.1
-      thresh= 2.091E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.580E-11
-
-      iter #   5 total cpu time :  3857.2 secs   av.it.:  15.6
-      thresh= 5.080E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.441E-13
-
-      iter #   6 total cpu time :  3925.5 secs   av.it.:  14.7
-      thresh= 8.025E-08 alpha_mix =  0.700 |ddv_scf|^2 =  7.666E-15
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   7 mode #  11
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  3950.8 secs   av.it.:   8.8
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  4.323E-04
-
-      iter #   2 total cpu time :  3984.8 secs   av.it.:  14.5
-      thresh= 2.079E-03 alpha_mix =  0.700 |ddv_scf|^2 =  2.271E-02
-
-      iter #   3 total cpu time :  4018.7 secs   av.it.:  14.4
-      thresh= 2.079E-03 alpha_mix =  0.700 |ddv_scf|^2 =  4.612E-05
-
-      iter #   4 total cpu time :  4049.4 secs   av.it.:  12.7
-      thresh= 6.791E-04 alpha_mix =  0.700 |ddv_scf|^2 =  9.961E-06
-
-      iter #   5 total cpu time :  4079.7 secs   av.it.:  12.6
-      thresh= 3.156E-04 alpha_mix =  0.700 |ddv_scf|^2 =  4.961E-07
-
-      iter #   6 total cpu time :  4109.9 secs   av.it.:  12.7
-      thresh= 7.043E-05 alpha_mix =  0.700 |ddv_scf|^2 =  2.407E-10
-
-      iter #   7 total cpu time :  4142.3 secs   av.it.:  13.6
-      thresh= 1.552E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.571E-11
-
-      iter #   8 total cpu time :  4171.6 secs   av.it.:  12.2
-      thresh= 5.071E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.822E-12
-
-      iter #   9 total cpu time :  4202.0 secs   av.it.:  12.7
-      thresh= 1.680E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.393E-13
-
-      iter #  10 total cpu time :  4231.2 secs   av.it.:  12.1
-      thresh= 3.733E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.277E-15
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   8 mode #  12
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  4251.2 secs   av.it.:   6.7
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.803E-05
-
-      iter #   2 total cpu time :  4285.1 secs   av.it.:  14.5
-      thresh= 6.167E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.828E-03
-
-      iter #   3 total cpu time :  4318.9 secs   av.it.:  14.4
-      thresh= 6.167E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.123E-05
-
-      iter #   4 total cpu time :  4348.4 secs   av.it.:  12.0
-      thresh= 3.351E-04 alpha_mix =  0.700 |ddv_scf|^2 =  9.923E-07
-
-      iter #   5 total cpu time :  4378.9 secs   av.it.:  12.7
-      thresh= 9.961E-05 alpha_mix =  0.700 |ddv_scf|^2 =  6.703E-08
-
-      iter #   6 total cpu time :  4408.8 secs   av.it.:  12.6
-      thresh= 2.589E-05 alpha_mix =  0.700 |ddv_scf|^2 =  2.852E-11
-
-      iter #   7 total cpu time :  4442.5 secs   av.it.:  14.3
-      thresh= 5.340E-07 alpha_mix =  0.700 |ddv_scf|^2 =  4.921E-13
-
-      iter #   8 total cpu time :  4473.1 secs   av.it.:  13.0
-      thresh= 7.015E-08 alpha_mix =  0.700 |ddv_scf|^2 =  3.845E-13
-
-      iter #   9 total cpu time :  4502.6 secs   av.it.:  12.2
-      thresh= 6.201E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.957E-15
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   9 modes #  13  14
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  4545.4 secs   av.it.:   7.5
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.770E-07
-
-      iter #   2 total cpu time :  4617.8 secs   av.it.:  15.7
-      thresh= 6.140E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.588E-07
-
-      iter #   3 total cpu time :  4688.5 secs   av.it.:  15.3
-      thresh= 3.985E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.234E-09
-
-      iter #   4 total cpu time :  4760.7 secs   av.it.:  15.5
-      thresh= 3.513E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.939E-11
-
-      iter #   5 total cpu time :  4832.3 secs   av.it.:  15.5
-      thresh= 5.421E-07 alpha_mix =  0.700 |ddv_scf|^2 =  7.689E-13
-
-      iter #   6 total cpu time :  4901.5 secs   av.it.:  14.9
-      thresh= 8.769E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.290E-14
-
-      iter #   7 total cpu time :  4974.0 secs   av.it.:  15.7
-      thresh= 1.136E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.556E-16
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #  10 mode #  15
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  4994.4 secs   av.it.:   6.5
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  2.615E-06
-
-      iter #   2 total cpu time :  5030.0 secs   av.it.:  15.0
-      thresh= 1.617E-04 alpha_mix =  0.700 |ddv_scf|^2 =  3.089E-05
-
-      iter #   3 total cpu time :  5065.1 secs   av.it.:  14.8
-      thresh= 1.617E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.570E-07
-
-      iter #   4 total cpu time :  5096.6 secs   av.it.:  13.1
-      thresh= 5.069E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.317E-10
-
-      iter #   5 total cpu time :  5128.8 secs   av.it.:  13.4
-      thresh= 1.148E-06 alpha_mix =  0.700 |ddv_scf|^2 =  5.306E-13
-
-      iter #   6 total cpu time :  5161.3 secs   av.it.:  13.7
-      thresh= 7.284E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.619E-14
-
-      iter #   7 total cpu time :  5193.0 secs   av.it.:  13.2
-      thresh= 1.272E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.570E-16
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #  11 modes #  16  17
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  5229.7 secs   av.it.:   6.2
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  2.304E-07
-
-      iter #   2 total cpu time :  5301.0 secs   av.it.:  15.5
-      thresh= 4.800E-05 alpha_mix =  0.700 |ddv_scf|^2 =  5.654E-08
-
-      iter #   3 total cpu time :  5371.4 secs   av.it.:  15.3
-      thresh= 2.378E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.326E-10
-
-      iter #   4 total cpu time :  5442.8 secs   av.it.:  15.5
-      thresh= 1.151E-06 alpha_mix =  0.700 |ddv_scf|^2 =  7.845E-13
-
-      iter #   5 total cpu time :  5514.2 secs   av.it.:  15.5
-      thresh= 8.857E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.755E-14
-
-      iter #   6 total cpu time :  5583.6 secs   av.it.:  15.0
-      thresh= 1.325E-08 alpha_mix =  0.700 |ddv_scf|^2 =  4.655E-16
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #  12 mode #  18
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  5605.5 secs   av.it.:   7.3
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.646E-04
-
-      iter #   2 total cpu time :  5639.3 secs   av.it.:  14.2
-      thresh= 1.283E-03 alpha_mix =  0.700 |ddv_scf|^2 =  1.140E-02
-
-      iter #   3 total cpu time :  5672.9 secs   av.it.:  14.1
-      thresh= 1.283E-03 alpha_mix =  0.700 |ddv_scf|^2 =  1.448E-06
-
-      iter #   4 total cpu time :  5702.7 secs   av.it.:  12.2
-      thresh= 1.203E-04 alpha_mix =  0.700 |ddv_scf|^2 =  2.075E-07
-
-      iter #   5 total cpu time :  5732.0 secs   av.it.:  12.0
-      thresh= 4.555E-05 alpha_mix =  0.700 |ddv_scf|^2 =  5.837E-10
-
-      iter #   6 total cpu time :  5765.4 secs   av.it.:  14.2
-      thresh= 2.416E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.327E-10
-
-      iter #   7 total cpu time :  5796.9 secs   av.it.:  13.2
-      thresh= 1.525E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.532E-13
-
-      iter #   8 total cpu time :  5828.8 secs   av.it.:  13.3
-      thresh= 8.082E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.582E-13
-
-      iter #   9 total cpu time :  5859.6 secs   av.it.:  12.9
-      thresh= 3.978E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.178E-15
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-     Number of q in the star =    3
-     List of q in the star:
-          1   0.000000000   0.000000000  -0.500000000
-          2   0.000000000  -0.500000000   0.000000000
-          3  -0.500000000   0.000000000   0.000000000
-
-     Diagonalizing the dynamical matrix
-
-     q = (    0.000000000   0.000000000  -0.500000000 ) 
-
- **************************************************************************
-     freq (    1) =       3.476993 [THz] =     115.979995 [cm-1]
-     freq (    2) =       3.476993 [THz] =     115.979995 [cm-1]
-     freq (    3) =       4.419406 [THz] =     147.415528 [cm-1]
-     freq (    4) =       4.419406 [THz] =     147.415528 [cm-1]
-     freq (    5) =       4.649647 [THz] =     155.095531 [cm-1]
-     freq (    6) =       4.649647 [THz] =     155.095531 [cm-1]
-     freq (    7) =       5.413645 [THz] =     180.579764 [cm-1]
-     freq (    8) =       6.939985 [THz] =     231.492978 [cm-1]
-     freq (    9) =       7.152540 [THz] =     238.583060 [cm-1]
-     freq (   10) =       9.299324 [THz] =     310.192061 [cm-1]
-     freq (   11) =       9.471842 [THz] =     315.946635 [cm-1]
-     freq (   12) =       9.471842 [THz] =     315.946635 [cm-1]
-     freq (   13) =      14.457166 [THz] =     482.239139 [cm-1]
-     freq (   14) =      14.457166 [THz] =     482.239139 [cm-1]
-     freq (   15) =      14.549070 [THz] =     485.304738 [cm-1]
-     freq (   16) =      14.549070 [THz] =     485.304738 [cm-1]
-     freq (   17) =      16.541249 [THz] =     551.756674 [cm-1]
-     freq (   18) =      16.705521 [THz] =     557.236206 [cm-1]
- **************************************************************************
-
-     Calculation of q =    0.0000000  -0.5000000  -0.5000000
-
-     Parallelization info
-     --------------------
-     sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
-     Min         507     202     64                24426     6188    1130
-     Max         509     203     65                24427     6193    1131
-     Sum        4061    1617    517               195413    49509    9045
-
-     Using Slab Decomposition
-
-
-     Title: 
-     Phonons                                                                    
-
-
-     bravais-lattice index     =            1
-     lattice parameter (alat)  =       8.0030  a.u.
-     unit-cell volume          =     512.5849 (a.u.)^3
-     number of atoms/cell      =            6
-     number of atomic types    =            2
-     number of electrons       =        57.00
-     number of Kohn-Sham states=           35
-     kinetic-energy cutoff     =      80.0000  Ry
-     charge density cutoff     =     800.0000  Ry
-     Exchange-correlation= PBE
-                           (   1   4   3   4   0   0   0)
-
-     celldm(1)=   8.003045  celldm(2)=   0.000000  celldm(3)=   0.000000
-     celldm(4)=   0.000000  celldm(5)=   0.000000  celldm(6)=   0.000000
-
-     crystal axes: (cart. coord. in units of alat)
-               a(1) = (   1.000000   0.000000   0.000000 )  
-               a(2) = (   0.000000   1.000000   0.000000 )  
-               a(3) = (   0.000000   0.000000   1.000000 )  
-
-     reciprocal axes: (cart. coord. in units 2 pi/alat)
-               b(1) = (  1.000000  0.000000  0.000000 )  
-               b(2) = (  0.000000  1.000000  0.000000 )  
-               b(3) = (  0.000000  0.000000  1.000000 )  
-
-
-     PseudoPot. # 1 for Nb read from file:
-     /home/marco/ZOS_Cloud_Compute/pseudo/Nb.UPF
-     MD5 check sum: 411d72ad547312f8017e2943ceca08cc
-     Pseudo is Projector augmented-wave + core cor, Zval = 13.0
-     Generated using "atomic" code by A. Dal Corso  v.5.0.99 svn rev. 10869
-     Shape of augmentation charge: PSQ
-     Using radial grid of 1227 points,  6 beta functions with: 
-                l(1) =   0
-                l(2) =   0
-                l(3) =   1
-                l(4) =   1
-                l(5) =   2
-                l(6) =   2
-     Q(r) pseudized with 0 coefficients 
-
-
-     PseudoPot. # 2 for O  read from file:
-     /home/marco/ZOS_Cloud_Compute/pseudo/O.UPF
-     MD5 check sum: 0234752ac141de4415c5fc33072bef88
-     Pseudo is Projector augmented-wave + core cor, Zval =  6.0
-     Generated using "atomic" code by A. Dal Corso  v.5.0.99 svn rev. 10869
-     Shape of augmentation charge: BESSEL
-     Using radial grid of 1095 points,  4 beta functions with: 
-                l(1) =   0
-                l(2) =   0
-                l(3) =   1
-                l(4) =   1
-     Q(r) pseudized with 0 coefficients 
-
-
-     atomic species   valence    mass     pseudopotential
-     Nb               13.00    92.90640     Nb( 1.00)
-     O                 6.00    15.99940     O ( 1.00)
-
-     48 Sym. Ops., with inversion, found
-
-
-
-   Cartesian axes
-
-     site n.     atom                  positions (alat units)
-         1        Nb     tau(   1) = (   0.0000000   0.5000000   0.5000000  )
-         2        Nb     tau(   2) = (   0.5000000   0.0000000   0.5000000  )
-         3        Nb     tau(   3) = (   0.5000000   0.5000000   0.0000000  )
-         4        O      tau(   4) = (   0.5000000   0.0000000   0.0000000  )
-         5        O      tau(   5) = (   0.0000000   0.5000000   0.0000000  )
-         6        O      tau(   6) = (   0.0000000   0.0000000   0.5000000  )
-
-     number of k points=   252  Methfessel-Paxton smearing, width (Ry)=  0.0200
-
-     Number of k-points >= 100: set verbosity='high' to print them.
-
-     Dense  grid:   195413 G-vectors     FFT dimensions: (  75,  75,  75)
-
-     Smooth grid:    49509 G-vectors     FFT dimensions: (  45,  45,  45)
-
-     Estimated max dynamical RAM per process >      84.28 MB
-
-     Estimated total dynamical RAM >     674.25 MB
-
-     The potential is recalculated from file :
-     ./tmp/_ph0/NbO.save/charge-density
-
-     Starting wfcs are   42 atomic wfcs
-     Checking if some PAW data can be deallocated... 
-
-     Band Structure Calculation
-     Davidson diagonalization with overlap
-
-     ethr =  1.75E-11,  avg # of iterations = 30.1
-
-     total cpu time spent up to now is      191.0 secs
-
-     End of band structure calculation
-
-     Number of k-points >= 100: set verbosity='high' to print the bands.
-
-     the Fermi energy is    16.3274 ev
-
-     Writing config to output data dir ./tmp/_ph0/NbO.save/ :
-     XML data file
-
-     Phonons                                                                    
-
-     bravais-lattice index     =            1
-     lattice parameter (alat)  =       8.0030  a.u.
-     unit-cell volume          =     512.5849 (a.u.)^3
-     number of atoms/cell      =            6
-     number of atomic types    =            2
-     kinetic-energy cut-off    =      80.0000  Ry
-     charge density cut-off    =     800.0000  Ry
-     convergence threshold     =      1.0E-14
-     beta                      =       0.7000
-     number of iterations used =            4
-     Exchange-correlation= PBE
-                           (   1   4   3   4   0   0   0)
-
-
-     celldm(1)=    8.00305  celldm(2)=    0.00000  celldm(3)=    0.00000
-     celldm(4)=    0.00000  celldm(5)=    0.00000  celldm(6)=    0.00000
-
-     crystal axes: (cart. coord. in units of alat)
-               a(1) = (  1.0000  0.0000  0.0000 )  
-               a(2) = (  0.0000  1.0000  0.0000 )  
-               a(3) = (  0.0000  0.0000  1.0000 )  
-
-     reciprocal axes: (cart. coord. in units 2 pi/alat)
-               b(1) = (  1.0000  0.0000  0.0000 )  
-               b(2) = (  0.0000  1.0000  0.0000 )  
-               b(3) = (  0.0000  0.0000  1.0000 )  
-
-
-     Atoms inside the unit cell: 
-
-     Cartesian axes
-
-     site n.  atom      mass           positions (alat units)
-        1  Nb     92.9064   tau(    1) = (    0.00000    0.50000    0.50000  )
-        2  Nb     92.9064   tau(    2) = (    0.50000    0.00000    0.50000  )
-        3  Nb     92.9064   tau(    3) = (    0.50000    0.50000    0.00000  )
-        4  O      15.9994   tau(    4) = (    0.50000    0.00000    0.00000  )
-        5  O      15.9994   tau(    5) = (    0.00000    0.50000    0.00000  )
-        6  O      15.9994   tau(    6) = (    0.00000    0.00000    0.50000  )
-
-     Computing dynamical matrix for 
-                    q = (   0.0000000  -0.5000000  -0.5000000 )
-
-     17 Sym.Ops. (with q -> -q+G )
-
-
-     G cutoff = 1297.8987  (  24427 G-vectors)     FFT grid: ( 75, 75, 75)
-     G cutoff =  519.1595  (   6193 G-vectors)  smooth grid: ( 45, 45, 45)
-
-     number of k points=   252  Methfessel-Paxton smearing, width (Ry)=  0.0200
-
-     PseudoPot. # 1 for Nb read from file:
-     /home/marco/ZOS_Cloud_Compute/pseudo/Nb.UPF
-     MD5 check sum: 411d72ad547312f8017e2943ceca08cc
-     Pseudo is Projector augmented-wave + core cor, Zval = 13.0
-     Generated using "atomic" code by A. Dal Corso  v.5.0.99 svn rev. 10869
-     Shape of augmentation charge: PSQ
-     Using radial grid of 1227 points,  6 beta functions with: 
-                l(1) =   0
-                l(2) =   0
-                l(3) =   1
-                l(4) =   1
-                l(5) =   2
-                l(6) =   2
-     Q(r) pseudized with 0 coefficients 
-
-
-     PseudoPot. # 2 for O  read from file:
-     /home/marco/ZOS_Cloud_Compute/pseudo/O.UPF
-     MD5 check sum: 0234752ac141de4415c5fc33072bef88
-     Pseudo is Projector augmented-wave + core cor, Zval =  6.0
-     Generated using "atomic" code by A. Dal Corso  v.5.0.99 svn rev. 10869
-     Shape of augmentation charge: BESSEL
-     Using radial grid of 1095 points,  4 beta functions with: 
-                l(1) =   0
-                l(2) =   0
-                l(3) =   1
-                l(4) =   1
-     Q(r) pseudized with 0 coefficients 
-
-
-
-     Atomic displacements:
-     There are   14 irreducible representations
-
-     Representation     1      1 modes -  To be done
-
-     Representation     2      1 modes -  To be done
-
-     Representation     3      1 modes -  To be done
-
-     Representation     4      1 modes -  To be done
-
-     Representation     5      2 modes -  To be done
-
-     Representation     6      1 modes -  To be done
-
-     Representation     7      1 modes -  To be done
-
-     Representation     8      2 modes -  To be done
-
-     Representation     9      2 modes -  To be done
-
-     Representation    10      1 modes -  To be done
-
-     Representation    11      1 modes -  To be done
-
-     Representation    12      2 modes -  To be done
-
-     Representation    13      1 modes -  To be done
-
-     Representation    14      1 modes -  To be done
-
-
-
-     Alpha used in Ewald sum =   2.8000
-     PHONON       :      1h26m CPU      1h39m WALL
-
-
-
-     Representation #   1 mode #   1
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  6009.9 secs   av.it.:   8.3
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  2.787E-05
-
-      iter #   2 total cpu time :  6043.9 secs   av.it.:  14.4
-      thresh= 5.279E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.059E-04
-
-      iter #   3 total cpu time :  6076.8 secs   av.it.:  13.8
-      thresh= 5.279E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.180E-06
-
-      iter #   4 total cpu time :  6107.9 secs   av.it.:  13.1
-      thresh= 1.086E-04 alpha_mix =  0.700 |ddv_scf|^2 =  8.466E-09
-
-      iter #   5 total cpu time :  6139.8 secs   av.it.:  13.4
-      thresh= 9.201E-06 alpha_mix =  0.700 |ddv_scf|^2 =  8.417E-11
-
-      iter #   6 total cpu time :  6172.7 secs   av.it.:  14.0
-      thresh= 9.175E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.661E-12
-
-      iter #   7 total cpu time :  6205.0 secs   av.it.:  13.6
-      thresh= 1.631E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.372E-14
-
-      iter #   8 total cpu time :  6237.1 secs   av.it.:  13.7
-      thresh= 2.524E-08 alpha_mix =  0.700 |ddv_scf|^2 =  6.279E-16
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   2 mode #   2
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  6258.2 secs   av.it.:   7.2
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.040E-05
-
-      iter #   2 total cpu time :  6293.4 secs   av.it.:  14.9
-      thresh= 5.513E-04 alpha_mix =  0.700 |ddv_scf|^2 =  7.829E-04
-
-      iter #   3 total cpu time :  6328.3 secs   av.it.:  14.8
-      thresh= 5.513E-04 alpha_mix =  0.700 |ddv_scf|^2 =  6.107E-07
-
-      iter #   4 total cpu time :  6358.9 secs   av.it.:  12.6
-      thresh= 7.815E-05 alpha_mix =  0.700 |ddv_scf|^2 =  3.111E-08
-
-      iter #   5 total cpu time :  6390.2 secs   av.it.:  13.0
-      thresh= 1.764E-05 alpha_mix =  0.700 |ddv_scf|^2 =  8.004E-11
-
-      iter #   6 total cpu time :  6423.4 secs   av.it.:  14.0
-      thresh= 8.947E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.025E-13
-
-      iter #   7 total cpu time :  6455.3 secs   av.it.:  13.4
-      thresh= 7.762E-08 alpha_mix =  0.700 |ddv_scf|^2 =  6.234E-15
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   3 mode #   3
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  6472.6 secs   av.it.:   5.4
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  4.871E-07
-
-      iter #   2 total cpu time :  6504.3 secs   av.it.:  13.2
-      thresh= 6.979E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.571E-08
-
-      iter #   3 total cpu time :  6537.3 secs   av.it.:  13.8
-      thresh= 1.253E-05 alpha_mix =  0.700 |ddv_scf|^2 =  2.727E-11
-
-      iter #   4 total cpu time :  6570.2 secs   av.it.:  13.7
-      thresh= 5.222E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.677E-12
-
-      iter #   5 total cpu time :  6601.6 secs   av.it.:  13.0
-      thresh= 1.295E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.226E-14
-
-      iter #   6 total cpu time :  6634.3 secs   av.it.:  13.7
-      thresh= 1.107E-08 alpha_mix =  0.700 |ddv_scf|^2 =  9.536E-17
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   4 mode #   4
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  6652.5 secs   av.it.:   5.8
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.034E-07
-
-      iter #   2 total cpu time :  6685.8 secs   av.it.:  14.1
-      thresh= 5.508E-05 alpha_mix =  0.700 |ddv_scf|^2 =  5.921E-09
-
-      iter #   3 total cpu time :  6720.1 secs   av.it.:  14.6
-      thresh= 7.695E-06 alpha_mix =  0.700 |ddv_scf|^2 =  4.796E-11
-
-      iter #   4 total cpu time :  6753.9 secs   av.it.:  14.5
-      thresh= 6.926E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.711E-12
-
-      iter #   5 total cpu time :  6786.6 secs   av.it.:  13.8
-      thresh= 1.308E-07 alpha_mix =  0.700 |ddv_scf|^2 =  6.357E-14
-
-      iter #   6 total cpu time :  6818.4 secs   av.it.:  13.4
-      thresh= 2.521E-08 alpha_mix =  0.700 |ddv_scf|^2 =  6.398E-16
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   5 modes #   5   6
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  6857.7 secs   av.it.:   6.7
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.655E-06
-
-      iter #   2 total cpu time :  6932.9 secs   av.it.:  16.2
-      thresh= 1.912E-04 alpha_mix =  0.700 |ddv_scf|^2 =  9.192E-05
-
-      iter #   3 total cpu time :  7007.9 secs   av.it.:  16.0
-      thresh= 1.912E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.172E-07
-
-      iter #   4 total cpu time :  7075.3 secs   av.it.:  14.1
-      thresh= 3.424E-05 alpha_mix =  0.700 |ddv_scf|^2 =  2.219E-09
-
-      iter #   5 total cpu time :  7145.5 secs   av.it.:  14.9
-      thresh= 4.710E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.268E-09
-
-      iter #   6 total cpu time :  7213.3 secs   av.it.:  14.2
-      thresh= 3.562E-06 alpha_mix =  0.700 |ddv_scf|^2 =  5.088E-12
-
-      iter #   7 total cpu time :  7285.5 secs   av.it.:  15.4
-      thresh= 2.256E-07 alpha_mix =  0.700 |ddv_scf|^2 =  8.652E-14
-
-      iter #   8 total cpu time :  7359.0 secs   av.it.:  15.8
-      thresh= 2.941E-08 alpha_mix =  0.700 |ddv_scf|^2 =  5.229E-15
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   6 mode #   7
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  7380.8 secs   av.it.:   7.1
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  5.224E-07
-
-      iter #   2 total cpu time :  7414.7 secs   av.it.:  14.3
-      thresh= 7.227E-05 alpha_mix =  0.700 |ddv_scf|^2 =  2.590E-08
-
-      iter #   3 total cpu time :  7448.8 secs   av.it.:  14.5
-      thresh= 1.609E-05 alpha_mix =  0.700 |ddv_scf|^2 =  2.953E-10
-
-      iter #   4 total cpu time :  7482.3 secs   av.it.:  14.1
-      thresh= 1.718E-06 alpha_mix =  0.700 |ddv_scf|^2 =  9.345E-12
-
-      iter #   5 total cpu time :  7514.5 secs   av.it.:  13.4
-      thresh= 3.057E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.003E-13
-
-      iter #   6 total cpu time :  7547.8 secs   av.it.:  14.0
-      thresh= 4.476E-08 alpha_mix =  0.700 |ddv_scf|^2 =  7.776E-16
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   7 mode #   8
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  7572.5 secs   av.it.:   8.6
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  8.229E-05
-
-      iter #   2 total cpu time :  7608.0 secs   av.it.:  14.9
-      thresh= 9.071E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.801E-03
-
-      iter #   3 total cpu time :  7643.0 secs   av.it.:  14.7
-      thresh= 9.071E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.226E-05
-
-      iter #   4 total cpu time :  7674.8 secs   av.it.:  13.1
-      thresh= 3.501E-04 alpha_mix =  0.700 |ddv_scf|^2 =  9.095E-08
-
-      iter #   5 total cpu time :  7706.1 secs   av.it.:  12.8
-      thresh= 3.016E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.365E-11
-
-      iter #   6 total cpu time :  7741.1 secs   av.it.:  14.7
-      thresh= 6.607E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.722E-11
-
-      iter #   7 total cpu time :  7772.7 secs   av.it.:  13.0
-      thresh= 4.150E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.088E-12
-
-      iter #   8 total cpu time :  7803.8 secs   av.it.:  12.7
-      thresh= 1.043E-07 alpha_mix =  0.700 |ddv_scf|^2 =  7.134E-16
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   8 modes #   9  10
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  7849.2 secs   av.it.:   8.2
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  8.942E-06
-
-      iter #   2 total cpu time :  7925.1 secs   av.it.:  16.2
-      thresh= 2.990E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.906E-04
-
-      iter #   3 total cpu time :  8000.2 secs   av.it.:  16.0
-      thresh= 2.990E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.594E-06
-
-      iter #   4 total cpu time :  8069.8 secs   av.it.:  14.7
-      thresh= 1.263E-04 alpha_mix =  0.700 |ddv_scf|^2 =  5.411E-08
-
-      iter #   5 total cpu time :  8140.4 secs   av.it.:  15.1
-      thresh= 2.326E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.548E-09
-
-      iter #   6 total cpu time :  8209.4 secs   av.it.:  14.6
-      thresh= 6.744E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.052E-11
-
-      iter #   7 total cpu time :  8283.9 secs   av.it.:  16.0
-      thresh= 3.244E-07 alpha_mix =  0.700 |ddv_scf|^2 =  4.071E-12
-
-      iter #   8 total cpu time :  8351.7 secs   av.it.:  14.1
-      thresh= 2.018E-07 alpha_mix =  0.700 |ddv_scf|^2 =  7.582E-15
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   9 modes #  11  12
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  8394.2 secs   av.it.:   7.3
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  4.583E-07
-
-      iter #   2 total cpu time :  8467.1 secs   av.it.:  15.6
-      thresh= 6.770E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.188E-07
-
-      iter #   3 total cpu time :  8538.7 secs   av.it.:  15.3
-      thresh= 3.447E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.070E-10
-
-      iter #   4 total cpu time :  8611.2 secs   av.it.:  15.4
-      thresh= 1.034E-06 alpha_mix =  0.700 |ddv_scf|^2 =  4.787E-12
-
-      iter #   5 total cpu time :  8681.8 secs   av.it.:  15.1
-      thresh= 2.188E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.965E-13
-
-      iter #   6 total cpu time :  8750.7 secs   av.it.:  14.7
-      thresh= 4.433E-08 alpha_mix =  0.700 |ddv_scf|^2 =  9.596E-16
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #  10 mode #  13
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  8770.8 secs   av.it.:   6.6
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  4.886E-06
-
-      iter #   2 total cpu time :  8804.2 secs   av.it.:  14.2
-      thresh= 2.210E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.158E-05
-
-      iter #   3 total cpu time :  8836.8 secs   av.it.:  13.7
-      thresh= 2.210E-04 alpha_mix =  0.700 |ddv_scf|^2 =  6.017E-07
-
-      iter #   4 total cpu time :  8867.6 secs   av.it.:  12.9
-      thresh= 7.757E-05 alpha_mix =  0.700 |ddv_scf|^2 =  2.212E-08
-
-      iter #   5 total cpu time :  8898.7 secs   av.it.:  13.0
-      thresh= 1.487E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.684E-11
-
-      iter #   6 total cpu time :  8930.8 secs   av.it.:  13.5
-      thresh= 6.844E-07 alpha_mix =  0.700 |ddv_scf|^2 =  5.797E-13
-
-      iter #   7 total cpu time :  8962.0 secs   av.it.:  13.0
-      thresh= 7.614E-08 alpha_mix =  0.700 |ddv_scf|^2 =  4.990E-14
-
-      iter #   8 total cpu time :  8992.9 secs   av.it.:  13.0
-      thresh= 2.234E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.811E-16
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #  11 mode #  14
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  9010.3 secs   av.it.:   5.4
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  2.520E-07
-
-      iter #   2 total cpu time :  9041.9 secs   av.it.:  13.3
-      thresh= 5.020E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.767E-09
-
-      iter #   3 total cpu time :  9075.4 secs   av.it.:  14.3
-      thresh= 4.204E-06 alpha_mix =  0.700 |ddv_scf|^2 =  4.386E-11
-
-      iter #   4 total cpu time :  9108.4 secs   av.it.:  14.1
-      thresh= 6.623E-07 alpha_mix =  0.700 |ddv_scf|^2 =  2.113E-12
-
-      iter #   5 total cpu time :  9139.5 secs   av.it.:  13.1
-      thresh= 1.453E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.522E-14
-
-      iter #   6 total cpu time :  9170.5 secs   av.it.:  13.0
-      thresh= 1.234E-08 alpha_mix =  0.700 |ddv_scf|^2 =  5.473E-17
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #  12 modes #  15  16
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  9206.3 secs   av.it.:   5.9
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.752E-07
-
-      iter #   2 total cpu time :  9278.3 secs   av.it.:  15.5
-      thresh= 4.185E-05 alpha_mix =  0.700 |ddv_scf|^2 =  3.423E-08
-
-      iter #   3 total cpu time :  9349.9 secs   av.it.:  15.4
-      thresh= 1.850E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.291E-10
-
-      iter #   4 total cpu time :  9421.9 secs   av.it.:  15.4
-      thresh= 1.136E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.391E-13
-
-      iter #   5 total cpu time :  9493.8 secs   av.it.:  15.3
-      thresh= 7.994E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.022E-14
-
-      iter #   6 total cpu time :  9563.9 secs   av.it.:  14.9
-      thresh= 1.011E-08 alpha_mix =  0.700 |ddv_scf|^2 =  2.361E-16
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #  13 mode #  17
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  9585.5 secs   av.it.:   7.2
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  5.563E-07
-
-      iter #   2 total cpu time :  9618.3 secs   av.it.:  14.0
-      thresh= 7.459E-05 alpha_mix =  0.700 |ddv_scf|^2 =  2.951E-08
-
-      iter #   3 total cpu time :  9651.2 secs   av.it.:  14.0
-      thresh= 1.718E-05 alpha_mix =  0.700 |ddv_scf|^2 =  3.472E-10
-
-      iter #   4 total cpu time :  9683.7 secs   av.it.:  13.8
-      thresh= 1.863E-06 alpha_mix =  0.700 |ddv_scf|^2 =  8.414E-12
-
-      iter #   5 total cpu time :  9713.3 secs   av.it.:  12.3
-      thresh= 2.901E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.220E-14
-
-      iter #   6 total cpu time :  9747.2 secs   av.it.:  14.4
-      thresh= 1.105E-08 alpha_mix =  0.700 |ddv_scf|^2 =  5.403E-16
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #  14 mode #  18
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time :  9768.8 secs   av.it.:   7.4
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.996E-06
-
-      iter #   2 total cpu time :  9803.1 secs   av.it.:  14.5
-      thresh= 1.413E-04 alpha_mix =  0.700 |ddv_scf|^2 =  7.208E-07
-
-      iter #   3 total cpu time :  9836.3 secs   av.it.:  13.9
-      thresh= 8.490E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.712E-10
-
-      iter #   4 total cpu time :  9870.6 secs   av.it.:  14.5
-      thresh= 2.171E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.009E-11
-
-      iter #   5 total cpu time :  9903.6 secs   av.it.:  13.8
-      thresh= 5.485E-07 alpha_mix =  0.700 |ddv_scf|^2 =  9.612E-13
-
-      iter #   6 total cpu time :  9935.3 secs   av.it.:  13.1
-      thresh= 9.804E-08 alpha_mix =  0.700 |ddv_scf|^2 =  5.428E-15
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-     Number of q in the star =    3
-     List of q in the star:
-          1   0.000000000  -0.500000000  -0.500000000
-          2  -0.500000000  -0.500000000   0.000000000
-          3  -0.500000000   0.000000000  -0.500000000
-
-     Diagonalizing the dynamical matrix
-
-     q = (    0.000000000  -0.500000000  -0.500000000 ) 
-
- **************************************************************************
-     freq (    1) =       4.403652 [THz] =     146.890031 [cm-1]
-     freq (    2) =       4.500536 [THz] =     150.121711 [cm-1]
-     freq (    3) =       4.500536 [THz] =     150.121711 [cm-1]
-     freq (    4) =       4.503619 [THz] =     150.224563 [cm-1]
-     freq (    5) =       5.692834 [THz] =     189.892500 [cm-1]
-     freq (    6) =       5.887278 [THz] =     196.378462 [cm-1]
-     freq (    7) =       7.132533 [THz] =     237.915702 [cm-1]
-     freq (    8) =       7.132533 [THz] =     237.915702 [cm-1]
-     freq (    9) =       8.147523 [THz] =     271.772115 [cm-1]
-     freq (   10) =       8.342517 [THz] =     278.276405 [cm-1]
-     freq (   11) =       9.191145 [THz] =     306.583613 [cm-1]
-     freq (   12) =      10.762057 [THz] =     358.983575 [cm-1]
-     freq (   13) =      14.544401 [THz] =     485.148984 [cm-1]
-     freq (   14) =      14.544401 [THz] =     485.148984 [cm-1]
-     freq (   15) =      16.735528 [THz] =     558.237114 [cm-1]
-     freq (   16) =      16.735528 [THz] =     558.237114 [cm-1]
-     freq (   17) =      16.790800 [THz] =     560.080800 [cm-1]
-     freq (   18) =      18.220297 [THz] =     607.763690 [cm-1]
- **************************************************************************
-
-     Calculation of q =   -0.5000000  -0.5000000  -0.5000000
-
-     Parallelization info
-     --------------------
-     sticks:   dense  smooth     PW     G-vecs:    dense   smooth      PW
-     Min         507     202     68                24426     6188    1182
-     Max         509     203     69                24427     6193    1185
-     Sum        4061    1617    545               195413    49509    9459
-
-     Using Slab Decomposition
-
-
-     Title: 
-     Phonons                                                                    
-
-
-     bravais-lattice index     =            1
-     lattice parameter (alat)  =       8.0030  a.u.
-     unit-cell volume          =     512.5849 (a.u.)^3
-     number of atoms/cell      =            6
-     number of atomic types    =            2
-     number of electrons       =        57.00
-     number of Kohn-Sham states=           35
-     kinetic-energy cutoff     =      80.0000  Ry
-     charge density cutoff     =     800.0000  Ry
-     Exchange-correlation= PBE
-                           (   1   4   3   4   0   0   0)
-
-     celldm(1)=   8.003045  celldm(2)=   0.000000  celldm(3)=   0.000000
-     celldm(4)=   0.000000  celldm(5)=   0.000000  celldm(6)=   0.000000
-
-     crystal axes: (cart. coord. in units of alat)
-               a(1) = (   1.000000   0.000000   0.000000 )  
-               a(2) = (   0.000000   1.000000   0.000000 )  
-               a(3) = (   0.000000   0.000000   1.000000 )  
-
-     reciprocal axes: (cart. coord. in units 2 pi/alat)
-               b(1) = (  1.000000  0.000000  0.000000 )  
-               b(2) = (  0.000000  1.000000  0.000000 )  
-               b(3) = (  0.000000  0.000000  1.000000 )  
-
-
-     PseudoPot. # 1 for Nb read from file:
-     /home/marco/ZOS_Cloud_Compute/pseudo/Nb.UPF
-     MD5 check sum: 411d72ad547312f8017e2943ceca08cc
-     Pseudo is Projector augmented-wave + core cor, Zval = 13.0
-     Generated using "atomic" code by A. Dal Corso  v.5.0.99 svn rev. 10869
-     Shape of augmentation charge: PSQ
-     Using radial grid of 1227 points,  6 beta functions with: 
-                l(1) =   0
-                l(2) =   0
-                l(3) =   1
-                l(4) =   1
-                l(5) =   2
-                l(6) =   2
-     Q(r) pseudized with 0 coefficients 
-
-
-     PseudoPot. # 2 for O  read from file:
-     /home/marco/ZOS_Cloud_Compute/pseudo/O.UPF
-     MD5 check sum: 0234752ac141de4415c5fc33072bef88
-     Pseudo is Projector augmented-wave + core cor, Zval =  6.0
-     Generated using "atomic" code by A. Dal Corso  v.5.0.99 svn rev. 10869
-     Shape of augmentation charge: BESSEL
-     Using radial grid of 1095 points,  4 beta functions with: 
-                l(1) =   0
-                l(2) =   0
-                l(3) =   1
-                l(4) =   1
-     Q(r) pseudized with 0 coefficients 
-
-
-     atomic species   valence    mass     pseudopotential
-     Nb               13.00    92.90640     Nb( 1.00)
-     O                 6.00    15.99940     O ( 1.00)
-
-     48 Sym. Ops., with inversion, found
-
-
-
-   Cartesian axes
-
-     site n.     atom                  positions (alat units)
-         1        Nb     tau(   1) = (   0.0000000   0.5000000   0.5000000  )
-         2        Nb     tau(   2) = (   0.5000000   0.0000000   0.5000000  )
-         3        Nb     tau(   3) = (   0.5000000   0.5000000   0.0000000  )
-         4        O      tau(   4) = (   0.5000000   0.0000000   0.0000000  )
-         5        O      tau(   5) = (   0.0000000   0.5000000   0.0000000  )
-         6        O      tau(   6) = (   0.0000000   0.0000000   0.5000000  )
-
-     number of k points=   112  Methfessel-Paxton smearing, width (Ry)=  0.0200
-
-     Number of k-points >= 100: set verbosity='high' to print them.
-
-     Dense  grid:   195413 G-vectors     FFT dimensions: (  75,  75,  75)
-
-     Smooth grid:    49509 G-vectors     FFT dimensions: (  45,  45,  45)
-
-     Estimated max dynamical RAM per process >      84.30 MB
-
-     Estimated total dynamical RAM >     674.42 MB
-
-     The potential is recalculated from file :
-     ./tmp/_ph0/NbO.save/charge-density
-
-     Starting wfcs are   42 atomic wfcs
-     Checking if some PAW data can be deallocated... 
-
-     Band Structure Calculation
-     Davidson diagonalization with overlap
-
-     ethr =  1.75E-11,  avg # of iterations = 29.5
-
-     total cpu time spent up to now is      233.6 secs
-
-     End of band structure calculation
-
-     Number of k-points >= 100: set verbosity='high' to print the bands.
-
-     the Fermi energy is    16.3274 ev
-
-     Writing config to output data dir ./tmp/_ph0/NbO.save/ :
-     XML data file
-
-     Phonons                                                                    
-
-     bravais-lattice index     =            1
-     lattice parameter (alat)  =       8.0030  a.u.
-     unit-cell volume          =     512.5849 (a.u.)^3
-     number of atoms/cell      =            6
-     number of atomic types    =            2
-     kinetic-energy cut-off    =      80.0000  Ry
-     charge density cut-off    =     800.0000  Ry
-     convergence threshold     =      1.0E-14
-     beta                      =       0.7000
-     number of iterations used =            4
-     Exchange-correlation= PBE
-                           (   1   4   3   4   0   0   0)
-
-
-     celldm(1)=    8.00305  celldm(2)=    0.00000  celldm(3)=    0.00000
-     celldm(4)=    0.00000  celldm(5)=    0.00000  celldm(6)=    0.00000
-
-     crystal axes: (cart. coord. in units of alat)
-               a(1) = (  1.0000  0.0000  0.0000 )  
-               a(2) = (  0.0000  1.0000  0.0000 )  
-               a(3) = (  0.0000  0.0000  1.0000 )  
-
-     reciprocal axes: (cart. coord. in units 2 pi/alat)
-               b(1) = (  1.0000  0.0000  0.0000 )  
-               b(2) = (  0.0000  1.0000  0.0000 )  
-               b(3) = (  0.0000  0.0000  1.0000 )  
-
-
-     Atoms inside the unit cell: 
-
-     Cartesian axes
-
-     site n.  atom      mass           positions (alat units)
-        1  Nb     92.9064   tau(    1) = (    0.00000    0.50000    0.50000  )
-        2  Nb     92.9064   tau(    2) = (    0.50000    0.00000    0.50000  )
-        3  Nb     92.9064   tau(    3) = (    0.50000    0.50000    0.00000  )
-        4  O      15.9994   tau(    4) = (    0.50000    0.00000    0.00000  )
-        5  O      15.9994   tau(    5) = (    0.00000    0.50000    0.00000  )
-        6  O      15.9994   tau(    6) = (    0.00000    0.00000    0.50000  )
-
-     Computing dynamical matrix for 
-                    q = (  -0.5000000  -0.5000000  -0.5000000 )
-
-     49 Sym.Ops. (with q -> -q+G )
-
-
-     G cutoff = 1297.8987  (  24427 G-vectors)     FFT grid: ( 75, 75, 75)
-     G cutoff =  519.1595  (   6193 G-vectors)  smooth grid: ( 45, 45, 45)
-
-     number of k points=   112  Methfessel-Paxton smearing, width (Ry)=  0.0200
-
-     PseudoPot. # 1 for Nb read from file:
-     /home/marco/ZOS_Cloud_Compute/pseudo/Nb.UPF
-     MD5 check sum: 411d72ad547312f8017e2943ceca08cc
-     Pseudo is Projector augmented-wave + core cor, Zval = 13.0
-     Generated using "atomic" code by A. Dal Corso  v.5.0.99 svn rev. 10869
-     Shape of augmentation charge: PSQ
-     Using radial grid of 1227 points,  6 beta functions with: 
-                l(1) =   0
-                l(2) =   0
-                l(3) =   1
-                l(4) =   1
-                l(5) =   2
-                l(6) =   2
-     Q(r) pseudized with 0 coefficients 
-
-
-     PseudoPot. # 2 for O  read from file:
-     /home/marco/ZOS_Cloud_Compute/pseudo/O.UPF
-     MD5 check sum: 0234752ac141de4415c5fc33072bef88
-     Pseudo is Projector augmented-wave + core cor, Zval =  6.0
-     Generated using "atomic" code by A. Dal Corso  v.5.0.99 svn rev. 10869
-     Shape of augmentation charge: BESSEL
-     Using radial grid of 1095 points,  4 beta functions with: 
-                l(1) =   0
-                l(2) =   0
-                l(3) =   1
-                l(4) =   1
-     Q(r) pseudized with 0 coefficients 
-
-
-
-     Atomic displacements:
-     There are    8 irreducible representations
-
-     Representation     1      3 modes -  To be done
-
-     Representation     2      2 modes -  To be done
-
-     Representation     3      2 modes -  To be done
-
-     Representation     4      3 modes -  To be done
-
-     Representation     5      1 modes -  To be done
-
-     Representation     6      3 modes -  To be done
-
-     Representation     7      3 modes -  To be done
-
-     Representation     8      1 modes -  To be done
-
-
-
-     Alpha used in Ewald sum =   2.8000
-     PHONON       :      2h24m CPU      2h46m WALL
-
-
-
-     Representation #   1 modes #   1   2   3
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time : 10022.6 secs   av.it.:   5.8
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  3.254E-08
-
-      iter #   2 total cpu time : 10075.1 secs   av.it.:  15.9
-      thresh= 1.804E-05 alpha_mix =  0.700 |ddv_scf|^2 =  4.778E-10
-
-      iter #   3 total cpu time : 10129.2 secs   av.it.:  16.5
-      thresh= 2.186E-06 alpha_mix =  0.700 |ddv_scf|^2 =  1.805E-12
-
-      iter #   4 total cpu time : 10182.6 secs   av.it.:  16.1
-      thresh= 1.344E-07 alpha_mix =  0.700 |ddv_scf|^2 =  9.169E-14
-
-      iter #   5 total cpu time : 10233.6 secs   av.it.:  15.3
-      thresh= 3.028E-08 alpha_mix =  0.700 |ddv_scf|^2 =  9.176E-16
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   2 modes #   4   5
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time : 10251.9 secs   av.it.:   5.5
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  6.194E-08
-
-      iter #   2 total cpu time : 10284.4 secs   av.it.:  14.4
-      thresh= 2.489E-05 alpha_mix =  0.700 |ddv_scf|^2 =  2.553E-10
-
-      iter #   3 total cpu time : 10318.9 secs   av.it.:  15.5
-      thresh= 1.598E-06 alpha_mix =  0.700 |ddv_scf|^2 =  3.193E-12
-
-      iter #   4 total cpu time : 10350.4 secs   av.it.:  13.9
-      thresh= 1.787E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.033E-13
-
-      iter #   5 total cpu time : 10382.0 secs   av.it.:  14.0
-      thresh= 3.213E-08 alpha_mix =  0.700 |ddv_scf|^2 =  1.762E-15
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   3 modes #   6   7
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time : 10403.6 secs   av.it.:   7.2
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.254E-07
-
-      iter #   2 total cpu time : 10438.2 secs   av.it.:  15.6
-      thresh= 3.541E-05 alpha_mix =  0.700 |ddv_scf|^2 =  5.362E-09
-
-      iter #   3 total cpu time : 10472.9 secs   av.it.:  15.6
-      thresh= 7.322E-06 alpha_mix =  0.700 |ddv_scf|^2 =  6.833E-11
-
-      iter #   4 total cpu time : 10507.2 secs   av.it.:  15.4
-      thresh= 8.266E-07 alpha_mix =  0.700 |ddv_scf|^2 =  1.928E-12
-
-      iter #   5 total cpu time : 10539.7 secs   av.it.:  14.4
-      thresh= 1.389E-07 alpha_mix =  0.700 |ddv_scf|^2 =  4.167E-15
-
-     End of self-consistent calculation
-
-     Convergence has been achieved 
-
-
-     Representation #   4 modes #   8   9  10
-
-     Self-consistent Calculation
-
-      iter #   1 total cpu time : 10575.6 secs   av.it.:   8.4
-      thresh= 1.000E-02 alpha_mix =  0.700 |ddv_scf|^2 =  1.566E-06
-
-      iter #   2 total cpu time : 10631.6 secs   av.it.:  17.2
-      thresh= 1.252E-04 alpha_mix =  0.700 |ddv_scf|^2 =  4.359E-06
-
-      iter #   3 total cpu time : 10685.6 secs   av.it.:  16.5
-      thresh= 1.252E-04 alpha_mix =  0.700 |ddv_scf|^2 =  1.066E-07
-
-      iter #   4 total cpu time : 10737.2 secs   av.it.:  15.5
-      thresh= 3.266E-05 alpha_mix =  0.700 |ddv_scf|^2 =  1.740E-10
-
-      iter #   5 total cpu time : 10790.2 secs   av.it.:  16.1
-      thresh= 1.319E-06 alpha_mix =  0.700 |ddv_scf|^2 =  2.772E-12

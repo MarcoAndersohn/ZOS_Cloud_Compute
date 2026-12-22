@@ -1,0 +1,56 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'YNi2B2C'
+  outdir = './tmp_mag/'
+  pseudo_dir='/home/marco/ZOS_Cloud_Compute/pseudo/'
+  forc_conv_thr = 1.0d-9
+  tstress = .true.
+  tprnfor = .true.
+/
+&SYSTEM
+ nspin = 2,
+ starting_magnetization(1) = 0.5,
+ starting_magnetization(2) = 0.5,
+ starting_magnetization(3) = 0.5,
+ starting_magnetization(4) = 0.5,
+
+  ibrav = 7
+  celldm(1) = 6.68849260
+  celldm(3) = 2.94892180
+  nat = 6
+  ntyp = 4
+  ecutwfc = 80.0
+  ecutrho = 800.0
+  occupations = 'smearing'
+  smearing = 'methfessel-paxton'
+  degauss = 0.02
+  
+  force_symmorphic = .true.
+/
+&ELECTRONS
+ electron_maxstep = 150,
+ mixing_mode='local-TF',
+ diago_david_ndim = 2,
+ mixing_ndim = 6,
+ diagonalization='david',
+  conv_thr = 1.0d-9
+  mixing_beta = 0.7
+/
+
+
+ATOMIC_SPECIES
+  Y   88.9059  Y.UPF
+  Ni  58.6934  Ni.UPF
+  B   10.8110  B.UPF
+  C   12.0110  C.UPF
+ATOMIC_POSITIONS (crystal)
+Y               -0.0000000000       -0.0000000000        0.0000000000
+C                0.0000000000        0.5000000000        0.5000000000
+Ni              -0.5000000000        0.7500000000        0.2500000000
+Ni               0.5000000000        0.2500000000       -0.2500000000
+B                0.0000000000        0.3570306502        0.3570306502
+B                0.0000000000       -0.3570306502       -0.3570306502
+K_POINTS automatic
+  10 10 10 0 0 0
+
+! SMART_OOM_LEVEL=0

@@ -1,4 +1,0 @@
-{
-  "old": "            f.write(\n                f\"Phonons\\n&INPUTPH\\n\"\n                f\" tr2_ph={tr2},\\n\"\n                f\" prefix='{prefix}',\\n\"\n                f\" outdir='./tmp',\\n\"\n                f\" fildyn='{name}.dyn',\\n\"\n                f\" ldisp=.true.,\\n\"\n                f\"{elph_lines}\"\n                f\"{sym_line}\"\n                f\" nq1={nq1}, nq2={nq2}, nq3={nq3}\\n\"\n                f\"/\\n\"\n            )",
-  "new": "            f.write(\n                f\"Phonons\\n&INPUTPH\\n\"\n                f\" tr2_ph={tr2},\\n\"\n                f\" prefix='{prefix}',\\n\"\n                f\" outdir='./tmp',\\n\"\n                f\" fildyn='{name}.dyn',\\n\"\n                f\" ldisp=.true.,\\n\"\n                f\" asr=.true.,\\n\"\n                f\"{elph_lines}\"\n                f\"{sym_line}\"\n                f\" nq1={nq1}, nq2={nq2}, nq3={nq3}\\n\"\n                f\"/\\n\"\n            )"
-}

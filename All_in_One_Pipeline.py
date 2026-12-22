@@ -2169,6 +2169,11 @@ def main():
                 print(f"⏩ Überspringe {name} (Ist ein Isolator)")
                 continue
 
+            if "Magnetisch" in last_status:
+                cleanup_heavy_files(work_dir, name)
+                print(f"⏩ Überspringe {name} (Bereits vollständig analysiert, MAGNETISCH)")
+                continue
+
             if "Metall" in last_status:
                 if stability == "INSTABIL":
                     cleanup_heavy_files(work_dir, name)

@@ -1,4 +1,0 @@
-{
-  "old": "ml = re.search(r\"lambda\\s*=\\s*([0-9\\.]+)\", mc)",
-  "new": "ml = re.search(r\"lambda\\s+([0-9\\.]+)\", mc)"
-}

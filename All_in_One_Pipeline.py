@@ -98,7 +98,7 @@ AI_CONVERSATION_FILE = "/home/marco/.supraleiter_agent_conversation"
 AI_HISTORY_FALLBACK_FILE = "/home/marco/.supraleiter_agent_history.json"
 AI_IDLE_CHECK_SECONDS = 600        # 10 Min: CPU < 5% und kein Log-Fortschritt -> KI fragen
 AI_STALL_CHECK_SECONDS = 1800      # 30 Min: Kein Log-Fortschritt trotz CPU -> KI fragen
-MAX_AI_PATCHES_PER_JOB = 15         # Agent darf bis zu 5x pro Material iterieren, bis Tc steht
+MAX_AI_PATCHES_PER_JOB = 6         # Agent darf bis zu 5x pro Material iterieren, bis Tc steht
 ALLOW_AUTO_PYTHON_PATCH = True    # False = speichert Code-Patch sicher als Datei; True = patcht nach AST-Prüfung
 
 FORCE_RETRY_LIST = []
@@ -525,6 +525,98 @@ def _execute_ai_tool(decision, work_dir):
 
     return "Unbekanntes Tool."
 
+
+def _norm_qe_input(txt):
+    lines = []
+    for line in (txt or "").splitlines():
+        line = re.sub(r"[!#].*$", "", line).strip().lower()
+        if line:
+            lines.append(re.sub(r"\s+", " ", line))
+    return "\n".join(lines)
+
+def _qe_hash(txt):
+    return hashlib.sha256(_norm_qe_input(txt).encode("utf-8")).hexdigest()[:12]
+
+def _load_ai_ledger(work_dir):
+    p = os.path.join(work_dir, ".ai_attempt_ledger.json")
+    if os.path.exists(p):
+        try:
+            return json.load(open(p, "r", encoding="utf-8"))
+        except Exception:
+            pass
+    return []
+
+def _save_ai_ledger(work_dir, ledger):
+    p = os.path.join(work_dir, ".ai_attempt_ledger.json")
+    tmp = p + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(ledger[-20:], f, indent=2, ensure_ascii=False)
+    os.replace(tmp, p)
+
+def _format_ai_ledger(work_dir):
+    ledger = _load_ai_ledger(work_dir)
+    if not ledger:
+        return ""
+    lines = ["\n=== BISHERIGE AI-VERSUCHE (Kontrolliertes Backtracking) ==="]
+    for i, e in enumerate(ledger[-8:], 1):
+        lines.append(
+            f"  #{i} [{e.get('phase')}/{e.get('event')}] pair={e.get('pair_hash')} "
+            f"(scf={e.get('scf_hash')}, ph={e.get('ph_hash')}) -> {e.get('action')}: {str(e.get('reason', ''))[:110]}"
+        )
+    lines.append(
+        "REGEL: Ein Schritt zurueck (Backtracking auf eine fruehere Basis-Datei) ist ERLAUBT, "
+        "aber NUR in Kombination mit einem NEUEN Parameter (z.B. k-Gitter, ecutwfc, degauss, nq). "
+        "Exakt dieselbe (scf.in, ph.in)-Kombination darf NICHT erneut getestet werden."
+    )
+    return "\n".join(lines) + "\n"
+
+def _check_and_record_backtrack(work_dir, phase, event_type, act, input_file, patched_text, reason):
+    scf_p = os.path.join(work_dir, "scf.in")
+    ph_p = os.path.join(work_dir, "ph.in")
+    cur_scf = open(scf_p, "r", errors="ignore").read() if os.path.exists(scf_p) else ""
+    cur_ph = open(ph_p, "r", errors="ignore").read() if os.path.exists(ph_p) else ""
+    target_base = "scf.in" if act == "PATCH_SCF_AND_RESTART" else os.path.basename(input_file)
+
+    new_scf = patched_text if target_base == "scf.in" else cur_scf
+    new_ph = patched_text if target_base == "ph.in" else cur_ph
+    sh, ph = _qe_hash(new_scf), _qe_hash(new_ph)
+    pair = _qe_hash(sh + "|" + ph)
+
+    ledger = _load_ai_ledger(work_dir)
+    if not ledger:
+        sh0, ph0 = _qe_hash(cur_scf), _qe_hash(cur_ph)
+        ledger.append({
+            "phase": phase, "event": event_type, "action": "INITIAL_FAILED",
+            "scf_hash": sh0, "ph_hash": ph0, "pair_hash": _qe_hash(sh0 + "|" + ph0),
+            "reason": "Ausgangszustand vor erstem AI-Patch"
+        })
+
+    if sum(1 for e in ledger if e.get("pair_hash") == pair) >= 1:
+        _save_ai_ledger(work_dir, ledger)
+        return False, (
+            f"PING-PONG BLOCKIERT: Die exakte Kombination (scf={sh}, ph={ph}) wurde bereits getestet und ist gescheitert. "
+            "Backtracking auf eine fruehere Basis-Datei ist erlaubt, ABER nur wenn du gleichzeitig einen NEUEN Parameter aenderst "
+            "(z.B. k-Gitter, degauss, ecutwfc, mixing_beta) – oder gib SKIP zurueck."
+        )
+
+    tkey = "scf_hash" if target_base == "scf.in" else "ph_hash"
+    th = sh if tkey == "scf_hash" else ph
+    if sum(1 for e in ledger if e.get(tkey) == th) >= 2:
+        _save_ai_ledger(work_dir, ledger)
+        return False, (
+            f"BACKTRACK-LIMIT ERREICHT: {target_base} (hash={th}) wurde bereits 2x verwendet. "
+            "Teste eine grundlegend neue Hypothese oder gib SKIP zurueck."
+        )
+
+    ledger.append({
+        "phase": phase, "event": event_type, "action": act,
+        "scf_hash": sh, "ph_hash": ph, "pair_hash": pair,
+        "reason": str(reason or "")[:140]
+    })
+    _save_ai_ledger(work_dir, ledger)
+    return True, "OK"
+
+
 def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_pct=None, mem_pct=None, idle_sec=0, extra_note="", extra_file=None):
     """Multi-Step-Agent: darf Dateien lesen und Shell-Befehle ausführen, bevor er final entscheidet."""
     if not AI_ENABLED:
@@ -629,6 +721,13 @@ def ask_ai_supervisor(event_type, job_name, phase, input_file, output_file, cpu_
                     "Entweder liefere den vollstaendigen neuen Dateiinhalt in 'patched_input', ODER loese das Problem per RUN_SHELL "
                     "und gib danach 'RETRY_STEP' (aktuellen Schritt neu laufen lassen) oder 'RESTART_PHONON' (Phononen sauber neu rechnen) zurueck."
                 )
+                continue
+
+        if act in ("PATCH_QE_INPUT", "PATCH_SCF_AND_RESTART") and str(decision.get("patched_input") or "").strip():
+            _bt_ok, _bt_msg = _check_and_record_backtrack(work_dir, phase, event_type, act, input_file, decision.get("patched_input"), decision.get("reason", ""))
+            if not _bt_ok and step < AI_MAX_INVESTIGATION_STEPS:
+                print(f"      🔁 {_bt_msg[:130]}")
+                prompt = _bt_msg
                 continue
 
         print(f"      🧠 KI-Entscheidung [{act}]: {decision.get('reason', '-')}")
@@ -2321,6 +2420,10 @@ def main():
                                         _sc_res, _stage_tag = _s2_res, _s2_res.get("stage", "Stage2_4x4x4")
                                 lam, wlog, tc = str(_sc_res["lambda"]), str(_sc_res["omega_log"]), _sc_res["tc_eliashberg"]
                                 _pflags_fin = pe.get_physics_flags(_meta_sc["elements"], dos_val, _meta_sc["nat"], mag_info=(_mag_info if "_mag_info" in locals() else None), fsm_info=(_fsm_info if "_fsm_info" in locals() else None), scf_in=scf_in, pseudo_dir=PSEUDO_DIR)
+                                if _sc_res.get("smear_spread_pct", 0.0) > 40.0:
+                                    _pflags_fin = (_pflags_fin + ";" if _pflags_fin != "OK" else "") + f"SMEAR_SENS({_sc_res['smear_spread_pct']:.0f}%)"
+                                if _sc_res.get("gap_ratio") and float(tc) > 0.5:
+                                    print(f"      📐 Starkkopplung: 2*Delta_0/(kB*Tc) = {_sc_res['gap_ratio']} (BCS=3.53) | Smearing-Spread = {_sc_res.get('smear_spread_pct', 0.0):.1f}%")
                                 update_csv(name, "Fertig (Metall)", e_fermi, round(dos_val, 4), "JA", lam=lam, wlog=wlog, tc=tc, mu_star=_sc_res["mu_star"], stoner_s=(_stoner_val if _stoner_val is not None else "-"), lam_sf=_sc_res["lambda_sf"], tc_ad=_sc_res["tc_allen_dynes"], tc_eli=_sc_res["tc_eliashberg"], stage=_stage_tag, physics_flags=_pflags_fin)
 
                         if tc == "-" and AI_ENABLED and ai_budget_left > 0:

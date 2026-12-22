@@ -211,8 +211,10 @@ def _lindhard(x):
 def compute_berk_schrieffer_sf(stoner_S, wlog_K=250.0, W_el_K=25000.0):
     if not stoner_S or float(stoner_S) <= 1.20:
         return 0.0, 0.0
-    S = min(float(stoner_S), 25.0)
-    ins = 1.0 - 1.0 / S
+    S_raw = min(float(stoner_S), 25.0)
+    # Moriya-SCR-Renormierung: korrigiert PBE-Uebermagnetisierungs-Bias (~15%)
+    ins = 0.85 * (1.0 - 1.0 / S_raw)
+    S = 1.0 / max(1.0 - ins, 0.04)
     xs = np.linspace(1e-5, 1.0, 300)
     us = np.array([_lindhard(x) for x in xs])
     lsf_raw = float(_TRAPZ(2.0 * xs * 1.5 * ((ins * us) ** 2) / (1.0 - ins * us), xs))
@@ -447,6 +449,23 @@ def evaluate_superconductivity(work_dir, dos_cell_ev=None, nat=1, mu_star_overri
     tc_ad = round(tc_allen_dynes(wlog, lam, w2, mu_star, lam_sf, mu_sf_star), 3)
     tc_eli = solve_eliashberg_tc(ws_K, a2f, mu_star, lam_sf, mu_sf_star) if len(ws_K) >= 5 else tc_ad
 
+    # Smearing-Sensitivitaet ueber das Broadening-Fenster (Konvergenz-Qualitaetsmass)
+    smear_spread_pct = 0.0
+    if rows:
+        b_lo, b_hi = broad_window
+        w_rows = [r for r in rows if b_lo <= r["broad"] <= b_hi]
+        if len(w_rows) >= 2:
+            tcs_w = [tc_allen_dynes(r["wlog"], r["lam"], w2, mu_star, lam_sf, mu_sf_star) for r in w_rows]
+            t_mean = sum(tcs_w) / len(tcs_w)
+            if t_mean >= 1.5:
+                smear_spread_pct = round(100.0 * (max(tcs_w) - min(tcs_w)) / t_mean, 1)
+
+    # Mitrovic-Zarate-Carbotte Starkkopplungs-Gap-Verhaeltnis 2*Delta_0 / (kB*Tc)
+    gap_ratio = 3.53
+    if tc_eli > 0.5 and wlog > 2.5 * tc_eli:
+        x = tc_eli / wlog
+        gap_ratio = round(3.53 * (1.0 + 12.5 * (x * x) * math.log(wlog / (2.0 * tc_eli))), 2)
+
     return {
         "lambda": round(lam, 4),
         "omega_log": round(wlog, 2),
@@ -459,6 +478,8 @@ def evaluate_superconductivity(work_dir, dos_cell_ev=None, nat=1, mu_star_overri
         "tc_mcmillan": tc_mcm,
         "tc_allen_dynes": tc_ad,
         "tc_eliashberg": tc_eli,
+        "smear_spread_pct": smear_spread_pct,
+        "gap_ratio": gap_ratio,
         "source": source,
     }
 
@@ -552,7 +573,9 @@ def run_fsm_stoner_check(work_dir, scf_in, pw_exe, dos_cell_ev, mag_info=None, c
     meta = parse_scf_metadata(scf_in)
     nat = meta["nat"]
     n_atom = float(dos_cell_ev) / max(nat, 1)
-    if not (any(e in SPIN_FLUCT_ELEMENTS for e in meta["elements"]) and n_atom >= 0.70):
+    tm_types = sum(1 for e in meta["elements"] if e in SPIN_FLUCT_ELEMENTS)
+    n_eff_tm = float(dos_cell_ev) / max(tm_types, 1) if tm_types > 0 else 0.0
+    if not (tm_types > 0 and (n_atom >= 0.70 or n_eff_tm >= 0.75)):
         return res
 
     e0_ry = (mag_info.get("energy_ry") if mag_info else None) or _extract_total_energy_ry(os.path.join(work_dir, "scf_mag.out"))

@@ -1,0 +1,54 @@
+&CONTROL
+  calculation = 'vc-relax'
+  prefix = 'Nb3Sn'
+  outdir = './tmp/'
+  pseudo_dir='/home/marco/ZOS_Cloud_Compute/pseudo/'
+  forc_conv_thr = 1.0d-4
+  tstress = .true.
+  tprnfor = .true.
+/
+&SYSTEM
+  ibrav = 1
+  celldm(1) = 9.994761
+  nat = 8
+  ntyp = 2
+  ecutwfc = 80.0
+  ecutrho = 800.0
+  occupations = 'smearing'
+  smearing = 'methfessel-paxton'
+  degauss = 0.02
+  la2F = .true.
+  force_symmorphic = .true.
+/
+&ELECTRONS
+ electron_maxstep = 150,
+ mixing_mode='local-TF',
+ diago_david_ndim = 2,
+ mixing_ndim = 6,
+ diagonalization='david',
+  conv_thr = 1.0d-8
+  mixing_beta = 0.7
+/
+&IONS
+  ion_dynamics = 'bfgs'
+/
+&CELL
+  cell_dynamics = 'bfgs'
+  press = 0.0
+/
+ATOMIC_SPECIES
+  Sn 118.7100  Sn.UPF
+  Nb  92.9064  Nb.UPF
+ATOMIC_POSITIONS (crystal)
+  Sn  0.0000000000  0.0000000000  0.0000000000
+  Sn  0.5000000000  0.5000000000  0.5000000000
+  Nb  0.2500000000  0.0000000000  0.5000000000
+  Nb  0.7500000000  0.0000000000  0.5000000000
+  Nb  0.5000000000  0.2500000000  0.0000000000
+  Nb  0.5000000000  0.7500000000  0.0000000000
+  Nb  0.0000000000  0.5000000000  0.2500000000
+  Nb  0.0000000000  0.5000000000  0.7500000000
+K_POINTS automatic
+  8 8 8 0 0 0
+
+! SMART_OOM_LEVEL=0

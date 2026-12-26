@@ -1,0 +1,63 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'YBCO7'
+  outdir = './tmp_mag/'
+  pseudo_dir='/home/marco/ZOS_Cloud_Compute/pseudo/'
+  forc_conv_thr = 1.0d-9
+  tstress = .true.
+  tprnfor = .true.
+/
+&SYSTEM
+ nspin = 2,
+ starting_magnetization(1) = 0.5,
+ starting_magnetization(2) = 0.5,
+ starting_magnetization(3) = 0.5,
+ starting_magnetization(4) = 0.5,
+
+  ibrav = 8
+  celldm(1) = 7.24261981
+  celldm(2) = 1.02135329
+  celldm(3) = 3.09039059
+  nat = 13
+  ntyp = 4
+  ecutwfc = 80.0
+  ecutrho = 800.0
+  occupations = 'smearing'
+  smearing = 'methfessel-paxton'
+  degauss = 0.02
+  
+/
+&ELECTRONS
+ electron_maxstep = 150,
+ mixing_mode='local-TF',
+ diago_david_ndim = 2,
+ mixing_ndim = 6,
+ diagonalization='david',
+  conv_thr = 1.0d-9
+  mixing_beta = 0.7
+/
+
+
+ATOMIC_SPECIES
+  Y   88.9059  Y.UPF
+  Ba 137.3270  Ba.UPF
+  Cu  63.5460  Cu.UPF
+  O   15.9994  O.UPF
+ATOMIC_POSITIONS (crystal)
+Y                0.5000000000        0.5000000000        0.5000000000
+Ba               0.5000000000        0.5000000000        0.1803909807
+Ba               0.5000000000        0.5000000000        0.8196090193
+Cu               0.0000000000        0.0000000000        0.0000000000
+Cu               0.0000000000        0.0000000000        0.3534704038
+Cu               0.0000000000        0.0000000000        0.6465295962
+O                0.0000000000        0.5000000000        0.0000000000
+O                0.5000000000        0.0000000000        0.3803244241
+O                0.5000000000        0.0000000000        0.6196755759
+O                0.0000000000        0.5000000000        0.3790358936
+O                0.0000000000        0.5000000000        0.6209641064
+O                0.0000000000        0.0000000000        0.1584226203
+O                0.0000000000        0.0000000000        0.8415773797
+K_POINTS automatic
+  6 6 2 0 0 0
+
+! SMART_OOM_LEVEL=0

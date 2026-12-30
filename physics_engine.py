@@ -448,6 +448,7 @@ def evaluate_superconductivity(work_dir, dos_cell_ev=None, nat=1, mu_star_overri
     tc_mcm = round(tc_mcmillan(wlog, lam, mu_star, lam_sf, mu_sf_star), 3)
     tc_ad = round(tc_allen_dynes(wlog, lam, w2, mu_star, lam_sf, mu_sf_star), 3)
     tc_eli = solve_eliashberg_tc(ws_K, a2f, mu_star, lam_sf, mu_sf_star) if len(ws_K) >= 5 else tc_ad
+    tc_nosf = round(tc_allen_dynes(wlog, lam, w2, estimate_mu_star_bg(dos_cell_ev, nat, 0.10, 0.16), 0.0, 0.0), 3)
 
     # Smearing-Sensitivitaet ueber das Broadening-Fenster (Konvergenz-Qualitaetsmass)
     smear_spread_pct = 0.0
@@ -478,6 +479,7 @@ def evaluate_superconductivity(work_dir, dos_cell_ev=None, nat=1, mu_star_overri
         "tc_mcmillan": tc_mcm,
         "tc_allen_dynes": tc_ad,
         "tc_eliashberg": tc_eli,
+        "tc_nosf": tc_nosf,
         "smear_spread_pct": smear_spread_pct,
         "gap_ratio": gap_ratio,
         "source": source,

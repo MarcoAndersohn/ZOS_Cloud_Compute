@@ -1,0 +1,48 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'HfH3'
+  outdir = './tmp/'
+ pseudo_dir='/home/marco/ZOS_Cloud_Compute/pseudo/'
+  forc_conv_thr = 1.0d-3
+  tstress = .true.
+  tprnfor = .true.
+/
+&SYSTEM
+  force_symmorphic = .true.,
+  la2F = .true.,
+  ibrav = 0
+  nat = 4
+  ntyp = 2
+  ecutwfc = 80.0
+  ecutrho = 800.0
+  occupations = 'smearing'
+  smearing = 'methfessel-paxton'
+  degauss = 0.02
+/
+&ELECTRONS
+ electron_maxstep = 150,
+ mixing_beta = 0.7,
+ mixing_mode='local-TF',
+ diago_david_ndim = 2,
+ mixing_ndim = 6,
+ diagonalization='david',
+  conv_thr = 1.0d-6
+/
+
+
+ATOMIC_SPECIES
+  Hf   178.4900  Hf.UPF
+  H    1.0080    H.UPF
+ATOMIC_POSITIONS (angstrom)
+Hf               0.5954386837        1.9805005665        0.5409085460
+H                2.1425653122        0.4393798116        0.5494052392
+H                2.1392759570        1.9936467774        2.0840309461
+H                0.5977900664        0.4459599331        2.0944430798
+K_POINTS automatic
+  12 12 12 0 0 0
+CELL_PARAMETERS (bohr)
+  5.8379632002  0.0109554472  -0.0070017641
+  -0.0063506552  5.8385332984  -0.0299850441
+  0.0037398001  0.0309166602  5.8387790289
+
+! SMART_OOM_LEVEL=0

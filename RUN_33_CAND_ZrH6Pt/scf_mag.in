@@ -1,0 +1,58 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'ZrH6Pt'
+  outdir = './tmp_mag/'
+  pseudo_dir='/home/marco/ZOS_Cloud_Compute/pseudo/'
+  forc_conv_thr = 1.0d-9
+  tstress = .true.
+  tprnfor = .true.
+/
+&SYSTEM
+ nspin = 2,
+ starting_magnetization(1) = 0.5,
+ starting_magnetization(2) = 0.5,
+ starting_magnetization(3) = 0.5,
+
+  force_symmorphic = .true.,
+  
+  ibrav = 0
+  nat = 8
+  ntyp = 3
+  ecutwfc = 80.0
+  ecutrho = 800.0
+  occupations = 'smearing'
+  smearing = 'methfessel-paxton'
+  degauss = 0.02
+/
+&ELECTRONS
+ electron_maxstep = 150,
+ mixing_beta = 0.7,
+ mixing_mode='local-TF',
+ diago_david_ndim = 2,
+ mixing_ndim = 6,
+ diagonalization='david',
+  conv_thr = 1.0d-9
+/
+
+
+ATOMIC_SPECIES
+  H    1.00      H.UPF
+  Pt   195.0800  Pt.UPF
+  Zr   91.2240   Zr.UPF
+ATOMIC_POSITIONS (angstrom)
+H                1.7734047252        1.0238702254        0.7121534619
+H                3.7545304348        1.0238687192        0.7121539616
+H                2.7639674150        2.7395692747        0.7121537293
+H                3.9456187997       -0.9135425075        2.1364603230
+H                1.5823225736       -0.9135429460        2.1364609645
+H                2.7639698880       -2.9602265073        2.1364607131
+Pt               2.7639680816        1.5957676893        2.1364623671
+Zr               2.7639704624       -1.5957722106        0.7121536830
+K_POINTS automatic
+  8 8 8 0 0 0
+CELL_PARAMETERS (bohr)
+  5.2231474459  -9.0466445707  0.0000008201
+  5.2231418599  9.0466423257  0.0000011905
+  0.0000007861  -0.0000000756  5.3830997988
+
+! SMART_OOM_LEVEL=0

@@ -1,0 +1,48 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'TiH2_a'
+  outdir = './tmp/'
+  pseudo_dir='/home/marco/ZOS_Cloud_Compute/pseudo/'
+  forc_conv_thr = 1.0d-3
+  tstress = .true.
+  tprnfor = .true.
+/
+&SYSTEM
+  force_symmorphic = .true.,
+  la2F = .true.,
+ nosym=.true.,
+  ibrav = 0
+  nat = 3
+  ntyp = 2
+  ecutwfc = 80.0
+  ecutrho = 800.0
+  occupations = 'smearing'
+  smearing = 'methfessel-paxton'
+  degauss = 0.02
+/
+&ELECTRONS
+ electron_maxstep = 150,
+ mixing_beta = 0.7,
+ mixing_mode='local-TF',
+ diago_david_ndim = 2,
+ mixing_ndim = 6,
+ diagonalization='david',
+  conv_thr = 1.0d-6
+/
+
+
+ATOMIC_SPECIES
+  H    1.00      H.UPF
+  Ti   47.8670   Ti.UPF
+ATOMIC_POSITIONS (angstrom)
+Ti               0.0000001493       -0.0000001592       -0.0000000805
+H                2.7078528191        1.9147412654        4.6901457017
+H                0.9026174478        0.6382467460        1.5633815612
+K_POINTS automatic
+  12 12 12 0 0 0
+CELL_PARAMETERS (bohr)
+  5.1171000050  0.0000001266  2.9543651788
+  1.7056996476  4.8244495075  2.9543649067
+  -0.0000012775  0.0000001020  5.9087236037
+
+! SMART_OOM_LEVEL=0

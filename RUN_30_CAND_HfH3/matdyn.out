@@ -1,0 +1,1038 @@
+
+     Program MATDYN v.7.6 starts on 31Dec2026 at  1:25:24 
+
+     This program is part of the open-source Quantum ESPRESSO suite
+     for quantum simulation of materials; please cite
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+         "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+         "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+          URL http://www.quantum-espresso.org", 
+     in publications or presentations arising from this work. More details at
+     http://www.quantum-espresso.org/quote
+
+     Parallel version (MPI), running on     1 processors
+
+     MPI processes distributed on     1 nodes
+     55703 MiB available memory on the printing compute node when the environment starts
+
+ mass for atomic type   1 not given; uses mass from file 30_CAND_HfH3.fc                                                                                                                                                                                                                                                 
+ mass for atomic type   2 not given; uses mass from file 30_CAND_HfH3.fc                                                                                                                                                                                                                                                 
+     Message from routine matdyn:
+     Z* not found in file 30_CAND_HfH3.fc, TO-LO splitting at q=0 will be absent!
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.7395%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.7712%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.2130%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  51.6479%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  93.7426%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|: 136.1179%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.9686%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.7255%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  32.7233%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  50.1047%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  89.9436%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|: 134.8524%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  97.4208%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  53.8286%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  34.2718%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.3029%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.5901%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.1786%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  32.9401%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  49.6556%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  87.3793%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|: 131.6478%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  99.3677%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  55.8514%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  35.5568%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.1603%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.4043%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.9967%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.8042%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  50.4174%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  86.7927%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|: 127.8913%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  98.6098%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  56.8170%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  36.5657%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.0420%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.1036%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.9008%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  35.0537%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  52.1877%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  88.3346%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|: 125.0055%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  95.5360%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  56.2402%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  36.8366%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.5813%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.3810%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.5251%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  36.2351%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  54.4152%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  91.5933%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|: 123.9374%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.1865%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.5122%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  42.3576%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  69.2371%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|: 101.1226%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  85.5752%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  52.2281%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.9875%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.9148%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.1792%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.9564%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  30.2598%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  43.3546%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  71.7460%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|: 109.2797%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  94.9443%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  56.9629%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  36.3151%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.2745%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.1245%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.1033%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.5442%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  45.1295%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  75.0460%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|: 116.6079%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|: 102.8350%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  61.2290%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  38.6470%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.8114%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.3434%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.2210%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  32.9364%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  47.0955%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  77.8906%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|: 119.2833%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|: 104.4956%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  62.7175%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  39.8841%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.8797%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.3694%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.8152%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.8535%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  48.4403%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  78.9638%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|: 115.6435%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  98.7368%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  60.4578%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  39.3151%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.9263%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.7150%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.5825%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.8432%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  48.5080%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  77.7101%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|: 107.9151%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  89.4009%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  55.8897%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  37.2783%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.9251%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.1959%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.6451%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  32.9108%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  47.2634%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  74.7754%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  99.9530%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  81.0458%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  51.3245%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  34.8298%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.4005%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.0851%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.4512%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.5152%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  45.3202%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  71.4986%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  94.5199%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  76.0636%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  48.2927%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  32.9245%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.0068%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.8903%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.4714%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  30.2382%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  43.4968%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  69.0945%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  92.8322%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  75.1800%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  47.4053%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  32.0768%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.1937%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.0451%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.0103%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.5044%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  42.4094%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  68.2714%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  95.1632%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  78.4728%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  48.7836%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  32.4546%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.1607%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.7875%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.4406%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.0419%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  46.3601%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  60.4408%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  58.4502%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  43.3925%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.1643%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.5204%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.8305%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.1023%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.7912%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  34.9234%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  49.6868%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  66.4391%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  65.1535%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  47.8386%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.7893%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.2445%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.1600%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.3204%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.8248%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  37.9040%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  54.8684%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  74.9789%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  73.6129%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  52.9848%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  36.7873%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.2963%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.8579%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.0118%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  30.8516%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  41.0345%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  60.2614%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  82.9390%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  80.0585%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  56.4012%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  38.7994%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.8072%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.2562%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.5587%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.8890%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  42.7994%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  63.0681%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  85.4687%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  80.0959%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  55.8327%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  38.6032%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.9280%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.6176%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.1855%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.3168%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  42.1027%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  61.3796%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  80.6268%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  73.6958%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  51.6905%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  36.3290%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.5832%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.7236%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.5193%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.4869%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  39.3980%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  56.3816%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  71.9602%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  65.2337%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  46.5382%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.3122%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.5500%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.0938%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.9553%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.3623%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  36.1877%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  50.9245%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  64.0580%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  58.5024%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  42.5206%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  30.8347%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.7355%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.4953%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.2713%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.7561%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.7310%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  47.0190%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  59.2035%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  54.9843%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  40.5495%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.5503%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.6860%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.4610%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.0751%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.0751%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  32.6250%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  45.4412%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  57.9785%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  54.9667%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  40.8485%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.6651%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.6103%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.2255%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.6600%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.1829%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  34.0986%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  40.3672%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  40.2172%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.8196%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.9637%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.4477%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  20.3657%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  20.4041%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.5702%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.9548%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  36.6053%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  43.7381%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  43.7199%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  36.5718%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.9289%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.9317%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.6260%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.6304%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.9460%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  32.0541%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  41.1973%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  49.8470%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  49.5788%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  40.7206%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.6972%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.9927%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.4278%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.4875%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.1862%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  35.6566%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  46.8283%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  57.3498%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  56.2161%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  44.8930%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  34.2663%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.8754%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.1309%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.3549%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.6096%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  38.0448%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  50.8208%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  62.5300%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  60.1025%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  46.7989%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  35.2423%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.5854%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.8615%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.3008%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  30.0374%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  37.6108%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  50.2986%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  61.4270%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  58.2801%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  45.0804%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.9759%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.6706%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.1628%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.7319%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.5524%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  34.6748%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  45.6840%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  54.9792%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  52.2177%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  40.9706%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.2968%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.7056%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.4726%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.0148%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.4848%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.0764%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  40.1050%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  47.6402%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  45.7591%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  36.7734%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.5951%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.6881%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.6642%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.0769%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.0274%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.3040%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  35.9023%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  42.3456%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  41.2626%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.9259%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.7835%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.3146%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  20.3866%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  20.6475%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.1530%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.9606%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.8627%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  39.9047%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  39.3929%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  32.9129%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.2161%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.8796%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  19.9299%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  20.0600%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.2953%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.7773%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.8181%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.2577%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.6054%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.5239%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  20.6412%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  19.3171%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  19.5296%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.2895%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.5782%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  30.5175%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.7805%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.0776%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.0570%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.6582%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.5960%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  20.2142%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  20.4746%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.3925%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.9615%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  34.2947%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  38.1969%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  37.0851%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  32.0372%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.8071%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.3055%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.7926%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.1718%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.4777%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.7656%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  39.5241%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  44.5079%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  42.6637%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  35.9148%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.4125%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.2817%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.5919%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.1451%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.0185%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  32.4083%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  44.1155%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  50.2912%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  47.6165%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  39.0747%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.3448%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.6496%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.8092%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.5163%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.9019%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  35.3499%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  44.9135%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  51.5045%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  48.5856%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  39.4963%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.4303%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.6007%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.7266%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.4610%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.9526%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  35.6613%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  41.2429%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  47.0774%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  44.7579%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  36.8615%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.6104%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.1668%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.3974%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.0160%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.1349%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  33.1021%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  35.8994%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  40.5444%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  39.0482%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  32.9708%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.0105%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.1849%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.5877%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.0373%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.5959%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.4426%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.5322%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  35.2404%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  34.3227%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.6736%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.7972%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.5121%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  20.0713%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  20.3816%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.4724%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.4048%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.1147%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  32.2994%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.6724%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.8151%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.5721%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  20.6119%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  19.2670%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  19.4972%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.3170%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.7283%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.4368%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.9581%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.7088%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.6050%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  19.6120%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  18.9445%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  30.5852%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.8895%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.3696%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.0901%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  20.0260%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  19.3676%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  20.1152%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.2663%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.6022%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.0755%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  34.0643%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.8732%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.5487%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.6685%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.2975%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  20.5703%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  21.4612%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.9977%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  27.9957%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  32.2414%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  39.6376%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  36.6509%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  30.9516%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.0540%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.1565%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  22.2806%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.3502%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  26.4535%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  31.5170%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  37.1385%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  45.6846%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  41.8283%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  34.5195%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.4564%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.9585%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  23.8874%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.0972%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  28.7495%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  34.9517%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  42.2192%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  48.5114%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  44.3799%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  36.2887%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  29.6148%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  25.7792%
+     Max |d(i,j)-d*(j,i)| =  0.000017
+     Max |d(i,j)-d*(j,i)|/|d(i,j)|:  24.5640%
+
+     MATDYN       :     26.89s CPU     26.78s WALL
+
+
+   This run was terminated on:   1:25:50  31Dec2026            
+
+=------------------------------------------------------------------------------=
+   JOB DONE.
+=------------------------------------------------------------------------------=

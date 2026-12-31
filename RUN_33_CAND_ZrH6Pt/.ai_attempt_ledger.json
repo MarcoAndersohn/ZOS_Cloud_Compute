@@ -1,0 +1,20 @@
+[
+  {
+    "phase": "PHONON_Stabilität",
+    "event": "PHONON_UNSTABLE_CHECK",
+    "action": "INITIAL_FAILED",
+    "scf_hash": "70654eec22c2",
+    "ph_hash": "b10b78408e21",
+    "pair_hash": "831dd72a762c",
+    "reason": "Ausgangszustand vor erstem AI-Patch"
+  },
+  {
+    "phase": "PHONON_Stabilität",
+    "event": "PHONON_UNSTABLE_CHECK",
+    "action": "PATCH_SCF_AND_RESTART",
+    "scf_hash": "479bc132ecd1",
+    "ph_hash": "b10b78408e21",
+    "pair_hash": "34d1c22394b5",
+    "reason": "Negative phonon frequency (~–20 THz) likely due to numerical rather than physical instability—need better k-point sampling and smearing conv"
+  }
+]

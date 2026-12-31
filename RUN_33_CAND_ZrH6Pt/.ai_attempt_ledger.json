@@ -25,5 +25,14 @@
     "ph_hash": "e3b0c44298fc",
     "pair_hash": "64b953093714",
     "reason": "Der Fehler 'Error in routine readpp (1): file /home/marco/ZOS_Cloud_Compute/pseudo/YY not found' bedeutet, dass eine Pseudopotential-Datei f"
+  },
+  {
+    "phase": "SCF",
+    "event": "SCF_CRASH_HARD",
+    "action": "PATCH_SCF_AND_RESTART",
+    "scf_hash": "1b2cf5d5e4d9",
+    "ph_hash": "e3b0c44298fc",
+    "pair_hash": "33a32b801d39",
+    "reason": "Der Fehler ist klar: Die scf.in verwendet '&ATOMIC_SPECIES' (Namelist-Format) ohne abschließendes '/', falsche UPF-Dateinamen (lange PSL-Nam"
   }
 ]

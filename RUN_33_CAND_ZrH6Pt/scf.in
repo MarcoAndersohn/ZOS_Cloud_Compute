@@ -28,13 +28,22 @@
   diagonalization = 'david'
   conv_thr = 1.0d-6
 /
-&ATOMIC_SPECIES
-  Zr  91.224 Zr.pbe-spn-kjpaw_psl.1.0.0.UPF
-  H   1.0079 H.pbe-kjpaw_psl.1.0.0.UPF
-  Pt  195.084 Pt.pbe-dn-kjpaw_psl.1.0.0.UPF
+ATOMIC_SPECIES
+  H    1.00      H.UPF
+  Pt   195.0800  Pt.UPF
+  Zr   91.2240   Zr.UPF
+ATOMIC_POSITIONS (alat)
+  H  0.3583695  0.2069036  0.1439119
+  H  0.7587153  0.2069033  0.1439120
+  H  0.5585424  0.5536120  0.1439120
+  H  0.7973304 -0.1846086  0.4317358
+  H  0.3197557 -0.1846087  0.4317359
+  H  0.5585429 -0.5982024  0.4317359
+  Pt 0.5585425  0.3224727  0.4317362
+  Zr 0.5585430 -0.3224736  0.1439120
 K_POINTS automatic
   12 12 12 0 0 0
-
-! SMART_OOM_LEVEL=0
-
-(Ensure that the listed UPF files exist in /home/marco/ZOS_Cloud_Compute/pseudo/)
+CELL_PARAMETERS (alat)
+  4.675726  -8.098630   0.000000
+  4.675726   8.098630   0.000000
+  0.000000   0.000000   5.456698

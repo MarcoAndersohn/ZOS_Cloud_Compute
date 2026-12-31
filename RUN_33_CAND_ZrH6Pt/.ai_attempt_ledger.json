@@ -16,5 +16,14 @@
     "ph_hash": "b10b78408e21",
     "pair_hash": "34d1c22394b5",
     "reason": "Negative phonon frequency (~–20 THz) likely due to numerical rather than physical instability—need better k-point sampling and smearing conv"
+  },
+  {
+    "phase": "SCF",
+    "event": "SCF_CRASH_HARD",
+    "action": "PATCH_QE_INPUT",
+    "scf_hash": "238a1225be62",
+    "ph_hash": "e3b0c44298fc",
+    "pair_hash": "64b953093714",
+    "reason": "Der Fehler 'Error in routine readpp (1): file /home/marco/ZOS_Cloud_Compute/pseudo/YY not found' bedeutet, dass eine Pseudopotential-Datei f"
   }
 ]

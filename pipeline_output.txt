@@ -298,3 +298,107 @@ To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
       🧠 KI-Entscheidung [PATCH_SCF_AND_RESTART]: Negative phonon frequency (~–20 THz) likely due to numerical rather than physical instability—need better k-point sampling and smearing convergence.
       🌙 Nachtruhe (23:57): Telegram-Nachricht gepuffert.
       🩹 KI-Patch erfolgreich in scf.in geschrieben (Backup erstellt).
+To https://github.com/MarcoAndersohn/ZOS_Cloud_Compute.git
+   1809c27d..ff28461e  main -> main
+
+💎 Job: 33_CAND_ZrH6Pt (AI-Runde 1/6)
+   1️⃣  SCF (8 Cores, OOM-Lvl 0)
+      🆕 Kein gültiger Speicherstand gefunden -> Starte von vorne (From Scratch).
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PWSCF (from_scratch, 8 Cores)...
+      --- QE ERROR LOG ---
+      Program PWSCF v.7.6 starts on 31Dec2026 at 23:57: 3 
+      
+           This program is part of the open-source Quantum ESPRESSO suite
+           for quantum simulation of materials; please cite
+               "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+               "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+               "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+                URL http://www.quantum-espresso.org", 
+           in publications or presentations arising from this work. More details at
+           http://www.quantum-espresso.org/quote
+      
+           Parallel version (MPI), running on     8 processors
+      
+           MPI processes distributed on     1 nodes
+           45790 MiB available memory on the printing compute node when the environment starts
+      
+           Waiting for input...
+           Reading input from standard input
+      
+           Current dimensions of program PWSCF are:
+           Max number of different atomic species (ntypx) = 10
+           Max number of k-points (npk) =  40000
+           Max angular momentum in pseudopotentials (lmaxx) =  4
+      
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine readpp (1):
+           file /home/marco/ZOS_Cloud_Compute/pseudo/YY not found
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 1 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+      [Supraleiter-HPC-Knoten:19628] 7 more processes have sent help message help-mpi-api.txt / mpi-abort
+      [Supraleiter-HPC-Knoten:19628] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+      --------------------
+      ⚠️ Crash (HARD). Versuch 1/3...
+      📉 Setze RAM-Strategie: Standard (david, mix=6, diago_david_ndim=2)
+   1️⃣  SCF (8 Cores, OOM-Lvl 0)
+      🆕 Kein gültiger Speicherstand gefunden -> Starte von vorne (From Scratch).
+      🧹 Bereinige Zombie-Prozesse und Shared Memory (/dev/shm)...
+      ✅ System-RAM und Prozesse sind sauber.
+      ⚙️ Starte PWSCF (from_scratch, 8 Cores)...
+      --- QE ERROR LOG ---
+      Program PWSCF v.7.6 starts on 31Dec2026 at 23:57:11 
+      
+           This program is part of the open-source Quantum ESPRESSO suite
+           for quantum simulation of materials; please cite
+               "P. Giannozzi et al., J. Phys.:Condens. Matter 21 395502 (2009);
+               "P. Giannozzi et al., J. Phys.:Condens. Matter 29 465901 (2017);
+               "P. Giannozzi et al., J. Chem. Phys. 152 154105 (2020);
+                URL http://www.quantum-espresso.org", 
+           in publications or presentations arising from this work. More details at
+           http://www.quantum-espresso.org/quote
+      
+           Parallel version (MPI), running on     8 processors
+      
+           MPI processes distributed on     1 nodes
+           45791 MiB available memory on the printing compute node when the environment starts
+      
+           Waiting for input...
+           Reading input from standard input
+      
+           Current dimensions of program PWSCF are:
+           Max number of different atomic species (ntypx) = 10
+           Max number of k-points (npk) =  40000
+           Max angular momentum in pseudopotentials (lmaxx) =  4
+      
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+           Error in routine readpp (1):
+           file /home/marco/ZOS_Cloud_Compute/pseudo/YY not found
+       %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+      
+           stopping ...
+      --------------------------------------------------------------------------
+      MPI_ABORT was invoked on rank 3 in communicator MPI_COMM_WORLD
+      with errorcode 1.
+      
+      NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+      You may or may not see output from other processes, depending on
+      exactly when Open MPI kills them.
+      --------------------------------------------------------------------------
+      [Supraleiter-HPC-Knoten:19714] 7 more processes have sent help message help-mpi-api.txt / mpi-abort
+      [Supraleiter-HPC-Knoten:19714] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+      --------------------
+      🤖 Frage Foundry-Agent 'supraleiterAI' (SCF_CRASH_HARD)...
+      🧠 KI-Entscheidung [PATCH_QE_INPUT]: Der Fehler 'Error in routine readpp (1): file /home/marco/ZOS_Cloud_Compute/pseudo/YY not found' bedeutet, dass eine Pseudopotential-Datei für das Atom 'YY' fehlt bzw. der Name fehlt oder falsch ist. Wir müssen in der INPUT-Datei &ATOMIC_SPECIES einen gültigen Pseudopotential-Namen für jedes Element angeben und sicherstellen, dass die Datei im pseudo-Verzeichnis existiert.
+      🌙 Nachtruhe (23:57): Telegram-Nachricht gepuffert.
+      🩹 KI-Patch erfolgreich in scf.in geschrieben (Backup erstellt).

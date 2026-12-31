@@ -28,5 +28,13 @@
   diagonalization = 'david'
   conv_thr = 1.0d-6
 /
+&ATOMIC_SPECIES
+  Zr  91.224 Zr.pbe-spn-kjpaw_psl.1.0.0.UPF
+  H   1.0079 H.pbe-kjpaw_psl.1.0.0.UPF
+  Pt  195.084 Pt.pbe-dn-kjpaw_psl.1.0.0.UPF
 K_POINTS automatic
   12 12 12 0 0 0
+
+! SMART_OOM_LEVEL=0
+
+(Ensure that the listed UPF files exist in /home/marco/ZOS_Cloud_Compute/pseudo/)

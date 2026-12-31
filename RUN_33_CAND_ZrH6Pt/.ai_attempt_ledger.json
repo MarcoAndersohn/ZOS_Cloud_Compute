@@ -34,5 +34,14 @@
     "ph_hash": "e3b0c44298fc",
     "pair_hash": "33a32b801d39",
     "reason": "Der Fehler ist klar: Die scf.in verwendet '&ATOMIC_SPECIES' (Namelist-Format) ohne abschließendes '/', falsche UPF-Dateinamen (lange PSL-Nam"
+  },
+  {
+    "phase": "SCF",
+    "event": "SCF_CRASH_HARD",
+    "action": "PATCH_SCF_AND_RESTART",
+    "scf_hash": "17ec6d67cf0b",
+    "ph_hash": "e3b0c44298fc",
+    "pair_hash": "7890f2c50ded",
+    "reason": "Jetzt sehe ich das korrekte Format: ATOMIC_POSITIONS und CELL_PARAMETERS sind in (angstrom) angegeben, und CELL_PARAMETERS steht NACH K_POIN"
   }
 ]

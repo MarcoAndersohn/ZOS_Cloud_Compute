@@ -767,6 +767,28 @@ def apply_ai_qe_patch(input_file, patched_content):
     if not any(nl in upper for nl in valid_namelists) or "/" not in patched_content:
         print("      ⚠️ KI-Input-Patch verworfen (keine gültige QE-Namelist erkannt).")
         return False
+    if os.path.basename(input_file) == "scf.in":
+        if "&ATOMIC_SPECIES" in upper or "ATOMIC_SPECIES" not in upper or "ATOMIC_POSITIONS" not in upper:
+            print("      ⚠️ KI-SCF-Patch verworfen (ATOMIC_SPECIES/ATOMIC_POSITIONS ungültig oder fehlen).")
+            return False
+        if re.search(r"\bibrav\s*=\s*0\b", patched_content, re.IGNORECASE) and "CELL_PARAMETERS" not in upper:
+            print("      ⚠️ KI-SCF-Patch verworfen (ibrav=0 ohne CELL_PARAMETERS).")
+            return False
+        if "CELL_PARAMETERS" in upper and "(ALAT)" in upper and not re.search(r"celldm\(1\)|\bA\s*=", patched_content, re.IGNORECASE):
+            print("      ⚠️ KI-SCF-Patch verworfen (CELL_PARAMETERS (alat) ohne celldm(1)/A).")
+            return False
+        _sp_m = re.search(r"ATOMIC_SPECIES\s*\n((?:[ \t]*[A-Za-z][A-Za-z0-9_]*[ \t]+[-+0-9.eEdD]+[ \t]+\S+[^\n]*\n)+)", patched_content, re.IGNORECASE)
+        if not _sp_m:
+            print("      ⚠️ KI-SCF-Patch verworfen (ATOMIC_SPECIES nicht lesbar).")
+            return False
+        for _ln in _sp_m.group(1).strip().splitlines():
+            _ps = _ln.split()
+            if len(_ps) >= 3 and not os.path.exists(os.path.join(PSEUDO_DIR, _ps[2])):
+                print(f"      ⚠️ KI-SCF-Patch verworfen (UPF fehlt in pseudo/: {_ps[2]}).")
+                return False
+        if "(ENSURE" in upper:
+            print("      ⚠️ KI-SCF-Patch verworfen (Platzhalter-Kommentar erkannt).")
+            return False
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     try:
         if os.path.exists(input_file):
@@ -2064,8 +2086,12 @@ def run_phonon_block(name, work_dir, scf_in, scf_out, ph_in, ph_out, e_fermi, do
             print(f"      🔬 Physik-Stabilität (Gamma-ASR): {_stab_info['reason']}")
 
         if stab == "INSTABIL":
-            print(f"   ⚠️ Negative Phononenfrequenz erkannt (Min Freq: {min_f} THz). Frage supraleiterAI zur Prüfung...")
-            if AI_ENABLED and ai_budget_left > 0:
+            _is_hard_instab = isinstance(min_f, (int, float)) and float(min_f) <= -3.0
+            if _is_hard_instab:
+                print(f"   🛑 Starke dynamische Instabilität (Min Freq: {min_f} THz <= -3.0 THz) -> direkt INSTABIL (kein AI-Tuning).")
+            else:
+                print(f"   ⚠️ Grenzfall-Instabilität (Min Freq: {min_f} THz). Frage supraleiterAI zur Prüfung...")
+            if (not _is_hard_instab) and AI_ENABLED and ai_budget_left > 0:
                 decision = ask_ai_supervisor(
                     event_type="PHONON_UNSTABLE_CHECK",
                     job_name=name,

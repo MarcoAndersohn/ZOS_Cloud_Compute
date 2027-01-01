@@ -1,0 +1,55 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'LiTaH6Ru'
+  outdir = './tmp/'
+  pseudo_dir='/home/marco/ZOS_Cloud_Compute/pseudo/'
+  forc_conv_thr = 1.0d-3
+  tstress = .true.
+  tprnfor = .true.
+/
+&SYSTEM
+  force_symmorphic = .true.,
+  la2F = .true.,
+  ibrav = 0
+  nat = 9
+  ntyp = 4
+  ecutwfc = 80.0
+  ecutrho = 800.0
+  occupations = 'smearing'
+  smearing = 'methfessel-paxton'
+  degauss = 0.02
+/
+&ELECTRONS
+ electron_maxstep = 150,
+ mixing_beta = 0.7,
+ mixing_mode='local-TF',
+ diago_david_ndim = 2,
+ mixing_ndim = 6,
+ diagonalization='david',
+  conv_thr = 1.0d-6
+/
+
+
+ATOMIC_SPECIES
+  H    1.00      H.UPF
+  Li   6.9400    Li.UPF
+  Ru   101.0700  Ru.UPF
+  Ta   180.9500  Ta.UPF
+ATOMIC_POSITIONS (angstrom)
+Ta               4.7957036305        4.7957046129        4.7957036619
+Li               1.5985682148        1.5985682043        1.5985682252
+H                3.1971354189        3.1971364086        4.6642124030
+H                3.1971354189        1.7300584317        3.1971354367
+H                1.7300584510        3.1971364070        3.1971354382
+H                3.1971364263        3.1971364086        1.7300584703
+H                3.1971364263        4.6642133718        3.1971354367
+H                4.6642133943        3.1971364102        3.1971354351
+Ru               0.0000000000       -0.0000000000       -0.0000000000
+K_POINTS automatic
+  8 8 8 0 0 0
+CELL_PARAMETERS (bohr)
+  6.0417122237  6.0417121973  0.0000000132
+  0.0000000000  6.0417122105  6.0417103472
+  6.0417103340  -0.0000000132  6.0417103605
+
+! SMART_OOM_LEVEL=0
